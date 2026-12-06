@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { products, getProductPrice } from '@/data/catalog';
+import { createMercadoPagoOrder, type CreateOrderPayload } from '@/lib/mercadopago';
 
 export const runtime = 'nodejs';
 
@@ -7,9 +8,12 @@ type CheckoutRequest = {
   items?: Array<{ productId?: string; quantity?: number }>;
 };
 
+function moneyFromCents(cents: number) {
+  return (cents / 100).toFixed(2);
+}
+
 export async function POST(request: Request) {
-  const accessToken = process.env.MERCADOPAGO_ACCESS_TOKEN;
-  if (!accessToken) {
+  if (!process.env.MERCADOPAGO_ACCESS_TOKEN) {
     return NextResponse.json(
       { error: 'Checkout ainda não foi ativado. Falta configurar a credencial segura do Mercado Pago na Vercel.' },
       { status: 503 },
@@ -27,55 +31,71 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Seu carrinho está vazio.' }, { status: 400 });
   }
 
-  const preferenceItems = [];
+  const orderItems: CreateOrderPayload['items'] = [];
+  let totalCents = 0;
+
   for (const item of body.items) {
     const product = products.find((candidate) => candidate.id === item.productId);
     const quantity = Number(item.quantity);
+
     if (!product || !product.available || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
-      return NextResponse.json({ error: 'Um dos produtos não está disponível ou tem quantidade inválida. Atualize seu carrinho.' }, { status: 400 });
+      return NextResponse.json(
+        { error: 'Um dos produtos não está disponível ou tem quantidade inválida. Atualize seu carrinho.' },
+        { status: 400 },
+      );
     }
+
     const price = getProductPrice(product);
-    if (!Number.isFinite(price) || price <= 0) {
-      return NextResponse.json({ error: 'Preço inválido para um dos produtos. Entre em contato com a Ollits.' }, { status: 400 });
+    const unitPriceCents = Math.round(price * 100);
+    if (!Number.isFinite(unitPriceCents) || unitPriceCents <= 0) {
+      return NextResponse.json(
+        { error: 'Preço inválido para um dos produtos. Entre em contato com a Ollits.' },
+        { status: 400 },
+      );
     }
-    preferenceItems.push({
-      id: product.id,
+
+    totalCents += unitPriceCents * quantity;
+    orderItems.push({
+      external_code: product.id,
       title: product.name.slice(0, 256),
       quantity,
-      currency_id: 'BRL',
-      unit_price: Number(price.toFixed(2)),
+      unit_price: moneyFromCents(unitPriceCents),
     });
   }
 
   const origin = new URL(request.url).origin;
-  const preferencePayload = {
-    items: preferenceItems,
-    back_urls: {
-      success: `${origin}/pedido/sucesso`,
-      failure: `${origin}/carrinho?pagamento=erro`,
-      pending: `${origin}/carrinho?pagamento=pendente`,
+  const payload: CreateOrderPayload = {
+    type: 'online',
+    processing_mode: 'manual',
+    total_amount: moneyFromCents(totalCents),
+    external_reference: `ollits-${crypto.randomUUID()}`.slice(0, 64),
+    items: orderItems,
+    config: {
+      online: {
+        success_url: `${origin}/pedido/sucesso`,
+        failure_url: `${origin}/carrinho?pagamento=erro`,
+        pending_url: `${origin}/carrinho?pagamento=pendente`,
+        auto_return: 'approved',
+      },
     },
-    auto_return: 'approved',
-    statement_descriptor: 'OLLITS SKATE SHOP',
-    external_reference: `ollits-${crypto.randomUUID()}`,
-    ...(process.env.MERCADOPAGO_WEBHOOK_URL ? { notification_url: process.env.MERCADOPAGO_WEBHOOK_URL } : {}),
   };
 
-  const response = await fetch('https://api.mercadopago.com/checkout/preferences', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(preferencePayload),
-    cache: 'no-store',
-  });
+  try {
+    const { response, result } = await createMercadoPagoOrder(payload, crypto.randomUUID());
+    if (!response.ok || !result.checkout_url) {
+      console.error('Mercado Pago order creation failed:', response.status, result.message || result.error);
+      return NextResponse.json(
+        { error: 'O Mercado Pago não conseguiu iniciar o pagamento. Tente novamente em instantes.' },
+        { status: 502 },
+      );
+    }
 
-  const result = await response.json() as { init_point?: string; message?: string; error?: string };
-  if (!response.ok || !result.init_point) {
-    console.error('Mercado Pago preference creation failed:', response.status, result.message || result.error);
-    return NextResponse.json({ error: 'O Mercado Pago não conseguiu iniciar o pagamento. Tente novamente em instantes.' }, { status: 502 });
+    return NextResponse.json({ checkoutUrl: result.checkout_url });
+  } catch (error) {
+    console.error('Mercado Pago order request failed:', error instanceof Error ? error.message : 'unknown error');
+    return NextResponse.json(
+      { error: 'Não foi possível conectar ao Mercado Pago. Tente novamente em instantes.' },
+      { status: 502 },
+    );
   }
-
-  return NextResponse.json({ checkoutUrl: result.init_point });
 }
