@@ -25,6 +25,26 @@ export type CreateOrderPayload = {
   };
 };
 
+export type CreatePixOrderPayload = {
+  type: 'online';
+  processing_mode: 'automatic';
+  total_amount: string;
+  external_reference: string;
+  payer: {
+    email: string;
+    first_name: string;
+    last_name: string;
+    identification: { type: 'CPF'; number: string };
+  };
+  transactions: {
+    payments: Array<{
+      amount: string;
+      payment_method: { id: 'pix'; type: 'bank_transfer' };
+      expiration_time: string;
+    }>;
+  };
+};
+
 export type MercadoPagoOrder = {
   id: string;
   checkout_url?: string;
@@ -32,18 +52,27 @@ export type MercadoPagoOrder = {
   status_detail?: string;
   external_reference?: string;
   total_amount?: string;
+  transactions?: {
+    payments?: Array<{
+      status?: string;
+      status_detail?: string;
+      payment_method?: {
+        id?: string;
+        type?: string;
+        qr_code?: string;
+        qr_code_base64?: string;
+        ticket_url?: string;
+      };
+    }>;
+  };
 };
 
-type SignatureParts = {
-  timestamp: string;
-  signature: string;
-};
+type SignatureParts = { timestamp: string; signature: string };
 
 function parseSignatureHeader(value: string): SignatureParts | null {
   const parts = value.split(',').map((part) => part.trim());
   const timestamp = parts.find((part) => part.startsWith('ts='))?.slice(3);
   const signature = parts.find((part) => part.startsWith('v1='))?.slice(3);
-
   if (!timestamp || !signature) return null;
   return { timestamp, signature };
 }
@@ -52,12 +81,7 @@ export function buildWebhookManifest(dataId: string, requestId: string, timestam
   return `id:${dataId};request-id:${requestId};ts:${timestamp};`;
 }
 
-export function isValidWebhookSignature({
-  signatureHeader,
-  requestId,
-  dataId,
-  secret,
-}: {
+export function isValidWebhookSignature({ signatureHeader, requestId, dataId, secret }: {
   signatureHeader: string;
   requestId: string;
   dataId: string;
@@ -65,11 +89,9 @@ export function isValidWebhookSignature({
 }) {
   const parts = parseSignatureHeader(signatureHeader);
   if (!parts || !requestId || !dataId || !secret) return false;
-
   const expected = createHmac('sha256', secret)
     .update(buildWebhookManifest(dataId, requestId, parts.timestamp))
     .digest('hex');
-
   const received = Buffer.from(parts.signature, 'utf8');
   const calculated = Buffer.from(expected, 'utf8');
   return received.length === calculated.length && timingSafeEqual(received, calculated);
@@ -81,7 +103,7 @@ function requireAccessToken() {
   return accessToken;
 }
 
-export async function createMercadoPagoOrder(payload: CreateOrderPayload, idempotencyKey: string) {
+async function mercadoPagoRequest(payload: unknown, idempotencyKey: string) {
   const response = await fetch(`${MERCADO_PAGO_API_URL}/v1/orders`, {
     method: 'POST',
     headers: {
@@ -92,21 +114,24 @@ export async function createMercadoPagoOrder(payload: CreateOrderPayload, idempo
     body: JSON.stringify(payload),
     cache: 'no-store',
   });
-
   const result = await response.json() as MercadoPagoOrder & { message?: string; error?: string };
   return { response, result };
+}
+
+export function createMercadoPagoOrder(payload: CreateOrderPayload, idempotencyKey: string) {
+  return mercadoPagoRequest(payload, idempotencyKey);
+}
+
+export function createMercadoPagoPixOrder(payload: CreatePixOrderPayload, idempotencyKey: string) {
+  return mercadoPagoRequest(payload, idempotencyKey);
 }
 
 export async function getMercadoPagoOrder(orderId: string) {
   const response = await fetch(`${MERCADO_PAGO_API_URL}/v1/orders/${encodeURIComponent(orderId)}`, {
     method: 'GET',
-    headers: {
-      Authorization: `Bearer ${requireAccessToken()}`,
-      'Content-Type': 'application/json',
-    },
+    headers: { Authorization: `Bearer ${requireAccessToken()}`, 'Content-Type': 'application/json' },
     cache: 'no-store',
   });
-
   const result = await response.json() as MercadoPagoOrder & { message?: string; error?: string };
   return { response, result };
 }
