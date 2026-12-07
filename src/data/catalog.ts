@@ -7,7 +7,25 @@ const invalidImageUrls = new Set([
 ]);
 
 const apparelNamePattern = /\b(bermuda|blusa|boné|bone|camiseta|camisa|calça|calca|jaqueta|moletom|meia|chinelo|vestido|saia|shorts|gorro|bucket|regata|polo|colete|macacão|macacao)\b/i;
-const footwearNamePattern = /\b(tênis|tenis|sneaker|shoe|shoes)\b/i;
+const footwearNamePattern = /^(tênis|tenis)\b/i;
+
+const verifiedFootwearImages: Record<string, string> = {
+  'Tênis 2K Azul Branco Verde Essencial': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/216734-800-auto-3d5a115bb25918f23217514791310844-480-0.webp',
+  'Tênis Söusa PRT Noite Imperial': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/219252-800-auto-5a0c6bb93851267a4a17514793040202-480-0.webp',
+  'Tenis Say Great Preto e Branco': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/tenis-say-great-89eb47995be16cc23f17501023772364-480-0.webp',
+  'Tenis Say Skills Preto e Natural': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/tenis-say-skills-natura-f7207d0612fb283e2817501038693678-480-0.webp',
+  'Tênis Tesla Vedanta Grey': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/tenis_tesla_vedanta_grey_497_1_94aea5773fa988bbf073d94d746ec5f5-fa58f95781b232317017749802152243-480-0.webp',
+  'Tênis Tesla Coil Pro Black Reflect': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/dsc00790jpg_1600x1600fill_ffffff-1f38b9804c220db03617749785144512-480-0.webp',
+  'Tênis Tesla Nine All White': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/001-tesla_1600x1600fill_ffffff-2b51e533ea38c6c5b017749781688843-480-0.webp',
+  'Tênis Tesla Coil Bruno Silva': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/imagem-do-whatsapp-de-2025-07-02-as-100647-388a27c0-1_1600x1600fill_ffffff-0be81e7abe08ca975617631496973104-480-0.webp',
+  'Tênis Tesla Hertz White Art': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/591-tesla-1_1600x1600fill_ffffff-98c71083925f849b6717537146471448-480-0.webp',
+  'Tênis Tesla Fusion Send': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/shopping-4-ade5ac2734914c7f8a17749794617199-480-0.webp',
+  'Tênis Tesla Fusion All Black': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/shopping-44a743a53239a3d85617749790545337-480-0.webp',
+  'Tênis Tesla Coil Delux Black Tiffany': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/465-tesla_1600x1600fill_ffffff-65c3ab44ead3d2140317749783118224-480-0.webp',
+  'Tênis Tesla Vedanta Black White': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/11-tesla-240704-1_1600x1600fill_ffffff-29903bd9efb157433d17749774757287-480-0.webp',
+  'Tênis Tesla Nine Black Reflect': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/140-tesla-orange-1600x1600fill-ffffff_1600x1600fill_ffffff-258821a91b9fed934e17537158216268-480-0.webp',
+  'Tênis Tesla Fusion Black White': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/011-tesla_1600x1600fill_ffffff-2c01a89d8a8bdf5f4a17537155933238-480-0.webp',
+};
 
 function normalizeImage(image: ProductImage): ProductImage | null {
   if (!image.src || invalidImageUrls.has(image.src)) return null;
@@ -24,7 +42,14 @@ function normalizeProduct(product: Product): Product {
 
   const brand = product.brand && !product.brand.includes('"') && !product.brand.includes('s/>')
     ? product.brand
-    : undefined;
+    : /new balance/i.test(product.name)
+      ? 'New Balance'
+      : undefined;
+
+  const verifiedImage = verifiedFootwearImages[product.name];
+  const normalizedImages = verifiedImage
+    ? [{ src: verifiedImage, alt: product.name, position: 0 }]
+    : images;
 
   const category = product.category === 'Acessórios' && footwearNamePattern.test(product.name)
     ? 'Tênis'
@@ -32,7 +57,7 @@ function normalizeProduct(product: Product): Product {
       ? 'Vestuário'
       : product.category;
 
-  return { ...product, brand, category, images };
+  return { ...product, brand, category, images: normalizedImages };
 }
 
 /** Canonical dataset. The checked-in snapshot is supplier-sourced; future refreshes use the live importer. */
