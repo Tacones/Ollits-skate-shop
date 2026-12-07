@@ -2,7 +2,7 @@
   "source": "Osso Skate Shop",
   "sourceUrl": "https://www.ossoskateshop.com.br",
   "authorized": true,
-  "importedAt": "2026-12-07T16:40:34.389Z",
+  "importedAt": "2026-12-07T17:44:25.173Z",
   "importer": "scripts/import-osso-catalog.mjs",
   "products": [
     {
@@ -24885,7 +24885,7 @@
     },
     {
       "id": "2",
-      "sku": "camiseta-diamond-croc",
+      "sku": "bermuda-diamond-croc",
       "name": "Produtos",
       "brand": "Diamond Suppy",
       "category": "Acessórios",
@@ -24966,16 +24966,16 @@
           "available": true
         }
       ],
-      "description": "CAMISETAS DIAMOND SUPPLY CO As camisetas da Diamond Supply se destacam por seu design e estética. A assinatura Diamond é sinônimo de produtos de alta integri...",
+      "description": "Compre online Bermuda Diamond Swim Croc. por R$99,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_avj2w0avj2w0avj2-1d699ea53d15d0f6a217962159386776-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_ujrnp2ujrnp2ujrn-ca69af31059621690a17962164429525-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/bermuda_chocolate_sarja_gap_walk_twill_marrom_23932_variacao_183160_1_88b6534b9b4bf71e035a093be9cb191b-7cf57b1d679d94a6fc17961552456769-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_avj2w0avj2w0avj2-1d699ea53d15d0f6a217962159386776-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -24986,9 +24986,9 @@
     },
     {
       "id": "3",
-      "sku": "shape-mar-board-raios-8.25",
+      "sku": "bone-wanted-polo-laranja",
       "name": "Produtos",
-      "brand": "Boardline",
+      "brand": "Wanted",
       "category": "Acessórios",
       "department": "produtos",
       "price": 99.9,
@@ -25067,16 +25067,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Shape Marfim Boardline 8.25 por R$99,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Boné Wanted Polo Hat Orange por R$99,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_bap5edbap5edbap5-f8757521fce0a9d52c17960688885795-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/01caa680f3777c6ef3b2da784c5c25b3-7329a3611efd6775b117960709467410-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/bona-chocolate-skateboards-chunk-patch-light-blue-0e9d3238de79ffb8ce17960505721882-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_bap5edbap5edbap5-f8757521fce0a9d52c17960688885795-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -25087,7 +25087,7 @@
     },
     {
       "id": "4",
-      "sku": "shape-map-fac-montro-laranja-8.25",
+      "sku": "shape-map-fac-toys-laranja-8.25",
       "name": "Produtos",
       "brand": "Face Skateboards",
       "category": "Acessórios",
@@ -25172,24 +25172,18 @@
           "name": "variation[0]",
           "value": "8.125",
           "available": true
-        },
-        {
-          "id": "variation-0-9-5",
-          "name": "variation[0]",
-          "value": "9.5",
-          "available": true
         }
       ],
-      "description": "Compre online Shape Maple Face Orange Monster 8.25 por R$239,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Shape Maple Face Toys Serie 8.25 por R$239,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_cerojwcerojwcero-ab134e95dc984762b817958087213625-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_rw5hm8rw5hm8rw5h-830eec46eb8e4a858f17958087790985-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_jkf7x3jkf7x3jkf7-3b1ad3f4a91ff9443917958084658135-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_cerojwcerojwcero-ab134e95dc984762b817958087213625-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -25200,13 +25194,13 @@
     },
     {
       "id": "5",
-      "sku": "lixa-grizz-blurrypink",
+      "sku": "shape-mar-florest-olscholl-9,5",
       "name": "Produtos",
-      "brand": "Grizzly Griptape",
+      "brand": "Florest Skateboard",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 85,
-      "priceRaw": "R$85,00",
+      "price": 189.9,
+      "priceRaw": "R$189,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -25257,6 +25251,12 @@
           "available": true
         },
         {
+          "id": "variation-0-9-5",
+          "name": "variation[0]",
+          "value": "9.5",
+          "available": true
+        },
+        {
           "id": "variation-0-8-0",
           "name": "variation[0]",
           "value": "8.0",
@@ -25275,16 +25275,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Lixa Emborrachada Grizzly Blurry Pink por R$85,00. Faça seu pedido e pague-o online.",
+      "description": "Compre online Shape Marfim Old School Lyons Dennes Ferreira 9.5 por R$189,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_6nzprb6nzprb6nzp-e76987a6b2308a3b6517957836746304-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_e5t8rqe5t8rqe5t8-9797f5cd93bf6bc40c17957850911765-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shape-maple-baker-theotis-13c374da0c5d52e60317647989497167-1024-1024-18fcd700b271ef5d7917957148610204-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_6nzprb6nzprb6nzp-e76987a6b2308a3b6517957836746304-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -25295,7 +25295,7 @@
     },
     {
       "id": "6",
-      "sku": "shp-nine-andre-8.125",
+      "sku": "shp-nine-luck-8.0",
       "name": "Produtos",
       "brand": "Nineclouds",
       "category": "Acessórios",
@@ -25352,6 +25352,12 @@
           "available": true
         },
         {
+          "id": "variation-0-8-0",
+          "name": "variation[0]",
+          "value": "8.0",
+          "available": true
+        },
+        {
           "id": "variation-0-8-125",
           "name": "variation[0]",
           "value": "8.125",
@@ -25400,16 +25406,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Shape Maple Nineclouds Pro Model André Godoy 8.125 por R$339,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Shape Maple Nineclouds Luck 8.0 por R$339,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/godoy-8-1-f9f73d638a98a3ef8c17957001697979-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lucky-8-0-a03cf59a936decc39317957029641819-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_cfm90xcfm90xcfm9-bcbb3eceb814c057df17956379902017-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/godoy-8-1-f9f73d638a98a3ef8c17957001697979-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -25420,13 +25426,13 @@
     },
     {
       "id": "7",
-      "sku": "rolamento-inline-hd-runners",
+      "sku": "chave-cruz-creme",
       "name": "Produtos",
-      "brand": "Hondar",
+      "brand": "Creme",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 219.9,
-      "priceRaw": "R$219,90",
+      "price": 29.9,
+      "priceRaw": "R$29,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -25489,16 +25495,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Rolamentos HD Inline Runners com 16 Unidades por R$219,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Chave para Skate em Cruz Creme por R$29,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/runner3_png-cca21f057221eb0ba217945922206347-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/chave_manutencao_montagem_skate_longboard_creme_1855_2_c273c975267985561e13c7a8a3d65e64-4988ee2316ea01269417945924925617-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_xprgqfxprgqfxprg-e2255283814cc57ee517945111481393-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/runner3_png-cca21f057221eb0ba217945922206347-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -25509,13 +25515,13 @@
     },
     {
       "id": "8",
-      "sku": "shp-maple-sk8roots-7,50",
+      "sku": "skate-in-girl-1",
       "name": "Produtos",
-      "brand": "Sk8Roots",
+      "brand": "Mais Skate",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 229.9,
-      "priceRaw": "R$229,90",
+      "price": 239.9,
+      "priceRaw": "R$239,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -25606,24 +25612,18 @@
           "name": "variation[0]",
           "value": "7.75",
           "available": true
-        },
-        {
-          "id": "variation-0-58mm",
-          "name": "variation[0]",
-          "value": "58MM",
-          "available": true
         }
       ],
-      "description": "Compre online Shape Maple Sk8roots 7.50 por R$229,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Skate Completo Semi Profissional Girl por R$239,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_kubxyikubxyikubx-1-ac9fa4e70c48787be317930374839666-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_mfdge8mfdge8mfdg-2c640482c2f58af33717931221458025-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_kubxyikubxyikubx-1-af3404141df25fd93d17930358762401-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_kubxyikubxyikubx-1-ac9fa4e70c48787be317930374839666-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -25634,13 +25634,13 @@
     },
     {
       "id": "9",
-      "sku": "roda-milk-star-54mm",
+      "sku": "roda-milk-cow-58MM",
       "name": "Produtos",
       "brand": "milk Skateboards",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 134.9,
-      "priceRaw": "R$134,90",
+      "price": 189.9,
+      "priceRaw": "R$189,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -25688,6 +25688,12 @@
           "id": "ordenar-por-destaque",
           "name": "Ordenar por",
           "value": "Destaque",
+          "available": true
+        },
+        {
+          "id": "variation-0-58mm",
+          "name": "variation[0]",
+          "value": "58MM",
           "available": true
         },
         {
@@ -25725,24 +25731,18 @@
           "name": "variation[0]",
           "value": "9.0",
           "available": true
-        },
-        {
-          "id": "variation-0-64mm",
-          "name": "variation[0]",
-          "value": "64mm",
-          "available": true
         }
       ],
-      "description": "Compre online Roda Milk Star 54mm Cônica 101a por R$134,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Roda Milk Cow 58mm 98a por R$189,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_hcdh67hcdh67hcdh-f2cf3f0e538f31759b17927609456733-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_h5bv2sh5bv2sh5bv-e539a87d4bf7c057fe17927628081294-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/photoroom_20260514_140359-2729dae25913c4b4e017787789557805-1024-1024-32ee00a30ca268eda417927593528192-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_hcdh67hcdh67hcdh-f2cf3f0e538f31759b17927609456733-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -25753,13 +25753,13 @@
     },
     {
       "id": "10",
-      "sku": "shape-map-lyon-Xadrez-8.1",
+      "sku": "roda-powell-classic-64mm-black",
       "name": "Produtos",
-      "brand": "Lyons skateboards",
+      "brand": "Powell Peralta",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 249.9,
-      "priceRaw": "R$249,90",
+      "price": 699.9,
+      "priceRaw": "R$699,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -25810,6 +25810,12 @@
           "available": true
         },
         {
+          "id": "variation-0-64mm",
+          "name": "variation[0]",
+          "value": "64mm",
+          "available": true
+        },
+        {
           "id": "variation-0-8-10",
           "name": "variation[0]",
           "value": "8.10",
@@ -25828,16 +25834,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Shape Maple Lyons Xadrez 8.1 por R$249,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Roda Powell Peralta G-Bones 64mm 97a - Black por R$699,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shape-lyons-xadrez-3c75bc3fba6fa28c4517926805935561-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_uy4nlkuy4nlkuy4n-919f6faf143716607e17655026498499-1024-1024-0627644b9be93b5d9a17926825222527-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_6ec6726ec6726ec6-75b2a220e17f305d5217926791428146-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shape-lyons-xadrez-3c75bc3fba6fa28c4517926805935561-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -25848,13 +25854,13 @@
     },
     {
       "id": "11",
-      "sku": "shape-mar-ly-samueldeserto-8.0",
+      "sku": "shape-mar-flo-gump-8.0",
       "name": "Produtos",
-      "brand": "Lyons Skateboards",
+      "brand": "Florest Skateboard",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 129.9,
-      "priceRaw": "R$129,90",
+      "price": 119.9,
+      "priceRaw": "R$119,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -25947,16 +25953,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Shape Marfim Lyons Samuel Pires Deserto 8.0 por R$129,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Shape Marfim Florest Dennes Ferreira 8.0 por R$119,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_ed1iyred1iyred1i-c8c0d469f670b0eef717919918482082-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_mk7l1kmk7l1kmk7l-90a80d2658eaa562eb17920042563835-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_51x54851x54851x5-74298309ee57e3de1317919871766147-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_ed1iyred1iyred1i-c8c0d469f670b0eef717919918482082-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -25967,7 +25973,7 @@
     },
     {
       "id": "12",
-      "sku": "lixa-embo-milk-walkman",
+      "sku": "lixa-embo-milk-Bigflower",
       "name": "Produtos",
       "brand": "Milk Skateboards",
       "category": "Acessórios",
@@ -26078,16 +26084,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Lixa Emborrachada Milk Walkman por R$59,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Lixa Emborrachada Milk Big Flower por R$59,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lixa-milk-retro-monsters-walkman-jpg-c05adfa00be5b2e1cc17918993376920-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lixa-milk-big-flower-3b5ed95f8ddad145b217730876081783-1024-1024-35d08781c14be9899017918994178713-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lixa-milk-misftis-e2c96526714342054c17918986407317-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lixa-milk-retro-monsters-walkman-jpg-c05adfa00be5b2e1cc17918993376920-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -26098,13 +26104,13 @@
     },
     {
       "id": "13",
-      "sku": "lixa-emb-supre-rip",
+      "sku": "lixa-embo-ripndi-Cats",
       "name": "Produtos",
-      "brand": "Supreme",
+      "brand": "Ripndip",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 99.9,
-      "priceRaw": "R$99,90",
+      "price": 79.9,
+      "priceRaw": "R$79,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -26179,16 +26185,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Lixa Emborrachada Supreme X Ripndip por R$99,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Lixa Emborrachada Ripndip Cats por R$79,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/1-ea25d7fb6ef3fab63d17291120127019-1024-1024-87fde9e4485903b61117914839255859-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/img_4761-65eca0e338a0407bd517448159168679-1024-1024-a9bb93bcd68ad40b7817914846887752-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/img_9487-257118fb9648e3852c17556517433013-1024-1024-5cb266ae5d585289ca17914836095004-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/1-ea25d7fb6ef3fab63d17291120127019-1024-1024-87fde9e4485903b61117914839255859-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -26199,13 +26205,13 @@
     },
     {
       "id": "14",
-      "sku": "roda-fai-pra-yellow-53mm",
+      "sku": "shape-map-milk-crazycow-8.25",
       "name": "Produtos",
-      "brand": "Faith Skateboards",
+      "brand": "Milk Skateboards",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 119.9,
-      "priceRaw": "R$119,90",
+      "price": 269.9,
+      "priceRaw": "R$269,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -26256,6 +26262,12 @@
           "available": true
         },
         {
+          "id": "variation-0-8-25",
+          "name": "variation[0]",
+          "value": "8.25",
+          "available": true
+        },
+        {
           "id": "variation-0-53mm",
           "name": "variation[0]",
           "value": "53MM",
@@ -26280,13 +26292,18 @@
           "available": true
         }
       ],
-      "description": "Compre online Roda Faith Pray Yellow 53mm por R$119,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Shape Maple Milk Crazy Cow 8.25 por R$269,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_wea1m0wea1m0wea1-b9b09ef5f7088e10a817897605929446-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_mqp9apmqp9apmqp9-5410c35dbca10cb09a17900202366734-480-0.webp",
           "alt": "Produtos",
           "position": 1
+        },
+        {
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_wea1m0wea1m0wea1-b9b09ef5f7088e10a817897605929446-480-0.webp",
+          "alt": "Produtos",
+          "position": 2
         }
       ],
       "available": true,
@@ -26295,13 +26312,13 @@
     },
     {
       "id": "15",
-      "sku": "fingerbo-deck-dgk",
+      "sku": "skate-com-zoo-city-8.0",
       "name": "Produtos",
-      "brand": "tech deck",
+      "brand": "Zoo York",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 149.9,
-      "priceRaw": "R$149,90",
+      "price": 449.9,
+      "priceRaw": "R$449,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -26386,24 +26403,18 @@
           "name": "variation[0]",
           "value": "M",
           "available": true
-        },
-        {
-          "id": "variation-0-g",
-          "name": "variation[0]",
-          "value": "G",
-          "available": true
         }
       ],
-      "description": "Compre online Fingerboard Tech Deck DGK Sunny Kit 4 Skates por R$149,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Skate Completo Zoo York City 8.0 por R$449,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/tech-deck-dgk-kit-2fe420c7ab74da830d17888708078800-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_3e1jof3e1jof3e1j-40e5dd12526755c52d17888882174382-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_t14vxit14vxit14v-00ec558f3bc8817c2a17884565335869-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/tech-deck-dgk-kit-2fe420c7ab74da830d17888708078800-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -26414,7 +26425,7 @@
     },
     {
       "id": "16",
-      "sku": "corta-ven-rip-diet-gg",
+      "sku": "bermuda-chinoflex-marrom",
       "name": "Produtos",
       "brand": "Diet Skateboard",
       "category": "Acessórios",
@@ -26471,6 +26482,12 @@
           "available": true
         },
         {
+          "id": "variation-0-g",
+          "name": "variation[0]",
+          "value": "G",
+          "available": true
+        },
+        {
           "id": "variation-0-gg",
           "name": "variation[0]",
           "value": "GG",
@@ -26495,16 +26512,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Corta Vento Rip Stop Preta Diet Skateboards por R$199,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Bermuda Chinoflex Diet Skateboards Marrom por R$199,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_uww5d0uww5d0uww5-5a89235349e639d52217871455624268-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_o40fcoo40fcoo40f-5a5139d9fa8abe655717871470115276-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_52zf4l52zf4l52zf-af1883f4d4641da92717870761767369-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_uww5d0uww5d0uww5-5a89235349e639d52217871455624268-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -26515,7 +26532,7 @@
     },
     {
       "id": "17",
-      "sku": "skate-semipro-meninas-1",
+      "sku": "skate-semipro-goku",
       "name": "Produtos",
       "brand": "Mais Skate",
       "category": "Acessórios",
@@ -26590,16 +26607,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Skate Completo Semi Profissional Meninas Super Poderosas por R$239,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Skate Completo Semi Profissional Goku por R$239,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_g97ve2g97ve2g97v-a378c21b03a77971ea17931220786246-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/skate-completo-mais-skate-goku-f247c5d15c3218babe17867302800501-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/watermarked_img_10628195607635295589-61bd18ccbba531edc517867300667483-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_g97ve2g97ve2g97v-a378c21b03a77971ea17931220786246-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -26610,13 +26627,13 @@
     },
     {
       "id": "18",
-      "sku": "shp-sk8mafia-alexis-7,75",
+      "sku": "lixa-grizz-black",
       "name": "Produtos",
-      "brand": "Sk8Mafia",
+      "brand": "Grizzly Griptape",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 309.9,
-      "priceRaw": "R$309,90",
+      "price": 85,
+      "priceRaw": "R$85,00",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -26709,16 +26726,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Shape Maple Sk8Mafia Alexis Ramirez 7,75 por R$309,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Lixa Emborrachada Grizzly Black por R$85,00. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shape-sk8mafia-alexis-ramirez-7-75-6c379bb600bf49e38917865567335404-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lixa-grizzly-black-9533e403709d748a9f17866239123299-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/roda-spitfire-burners-52mm-d79a166c5a8ea6363117865561392115-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shape-sk8mafia-alexis-ramirez-7-75-6c379bb600bf49e38917865567335404-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -26729,13 +26746,13 @@
     },
     {
       "id": "19",
-      "sku": "truck-ind-stage11-149mm",
+      "sku": "truck-lyon-verde-139mm",
       "name": "Produtos",
-      "brand": "Independent Trucks",
+      "brand": "Lyons skateboards",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 799.9,
-      "priceRaw": "R$799,90",
+      "price": 229.9,
+      "priceRaw": "R$229,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -26786,6 +26803,12 @@
           "available": true
         },
         {
+          "id": "variation-0-139mm",
+          "name": "variation[0]",
+          "value": "139MM",
+          "available": true
+        },
+        {
           "id": "variation-0-149mm",
           "name": "variation[0]",
           "value": "149MM",
@@ -26814,24 +26837,18 @@
           "name": "variation[0]",
           "value": "8.0",
           "available": true
-        },
-        {
-          "id": "variation-0-8-5",
-          "name": "variation[0]",
-          "value": "8.5",
-          "available": true
         }
       ],
-      "description": "Compre online Truck Independent Stage XI Polished Standard 149mm por R$799,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Truck Lyons Pro 139 Verde por R$229,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/truck-independent-stage-11-std-139mm-fb9298e47a71c5623c17846563190968-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/photoroom_20260624_185128-f1217c434dca8e15f317824307065625-1024-1024-7a55894078696b727e17846648443969-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/0b5bbc5fd38a4f880070e8f2a31f70cd-12e2e95d16e4fb7c6117297770832857-1024-1024-133c6ae5595b53d0da17846553627518-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/truck-independent-stage-11-std-139mm-fb9298e47a71c5623c17846563190968-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -26842,9 +26859,9 @@
     },
     {
       "id": "20",
-      "sku": "shape-map-lyon-amem-8.0",
+      "sku": "shape-map-orig-bege-8.50",
       "name": "Produtos",
-      "brand": "Lyons skateboards",
+      "brand": "Original G",
       "category": "Acessórios",
       "department": "produtos",
       "price": 249.9,
@@ -26899,6 +26916,12 @@
           "available": true
         },
         {
+          "id": "variation-0-8-5",
+          "name": "variation[0]",
+          "value": "8.5",
+          "available": true
+        },
+        {
           "id": "variation-0-8-10",
           "name": "variation[0]",
           "value": "8.10",
@@ -26923,16 +26946,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Shape Maple Lyons Amém 8.1 por R$249,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Shape Maple Original G Santa Bege 8.50 por R$249,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/photoroom_20251223_130316-9e35c839cb336e675e17665069484673-1024-1024-bdc32cdaaff77c1a4e17842937793342-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shape_original_g_maple_santa_8_25_8806_1_c2d9d6858dd84e3700104b3aa885e852-ad01b15a12f3a4688117845523184383-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/img_4598-8a6fcb4b38384a1ed317819628415921-1024-1024-5addfcd3e44d13d48e17839492396737-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/photoroom_20251223_130316-9e35c839cb336e675e17665069484673-1024-1024-bdc32cdaaff77c1a4e17842937793342-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -26943,13 +26966,13 @@
     },
     {
       "id": "21",
-      "sku": "roda-bone-p5-spf-60mm",
+      "sku": "lixa-emb-msagreen",
       "name": "Produtos",
-      "brand": "Bones Wheels",
+      "brand": "Grizzly Griptape",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 649.9,
-      "priceRaw": "R$649,90",
+      "price": 85,
+      "priceRaw": "R$85,00",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -27048,16 +27071,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Roda Bones SPF Circle Skull Side Cut P5 81b 60mm por R$649,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Lixa Emborrachada Grizzly MSA Green por R$85,00. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/bones-60mm-p5-a65dd7ea3f86a5217117815457450726-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lixa-grizzly-green-bear-msa-6172327921-55e26a30d3935cb42f17815492247251-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/spitfire-formula-4-95d-lil-softies-conical-full-wheels-natural-186185-da9bac07a5cb3a94b517815446866491-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/bones-60mm-p5-a65dd7ea3f86a5217117815457450726-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -27068,13 +27091,13 @@
     },
     {
       "id": "22",
-      "sku": "lixa-jes-trans",
+      "sku": "cinto-bs-largo-preto",
       "name": "Produtos",
-      "brand": "Jessup",
+      "brand": "Black Sheep",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 59.9,
-      "priceRaw": "R$59,90",
+      "price": 29.9,
+      "priceRaw": "R$29,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -27191,16 +27214,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Lixa Jessup Collors Transparente por R$59,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Cinto Black Sheep Lona Preto Largo por R$29,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lixa-jessup-emborrachada-transparente-28844eaca082c9a81e17563265345796-1024-1024-f0933c480be59c9f2517810269512721-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/img_7790-e1f73b54fd1ebe286a17703426361970-1024-1024-f19ff4067fe806769f17810309608736-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/img_1443-b82e8aef1504ee3cdc17268785402288-1024-1024-b93eda77a12899db4f17810266479968-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lixa-jessup-emborrachada-transparente-28844eaca082c9a81e17563265345796-1024-1024-f0933c480be59c9f2517810269512721-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -27211,7 +27234,7 @@
     },
     {
       "id": "23",
-      "sku": "capa-amarelo-pp",
+      "sku": "capa-mostarda-pp",
       "name": "Produtos",
       "brand": "Jumppings",
       "category": "Acessórios",
@@ -27352,16 +27375,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Capacete para esportes radicais Jumppings Amarelo por R$89,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Capacete para esportes radicais Jumppings Mostarda por R$89,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/tmp_b64_58b7f6be-fd18-4137-b8f4-2c38818677b3_4253224_4410613-3ed87851022a87a8fb17804996914065-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/capacete-mostarda-845ef9a5f7aa3ba68c17804998414890-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/capacete-vermelho-200615df671b7abb4e17804987600810-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/tmp_b64_58b7f6be-fd18-4137-b8f4-2c38818677b3_4253224_4410613-3ed87851022a87a8fb17804996914065-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -27372,13 +27395,13 @@
     },
     {
       "id": "24",
-      "sku": "bone-choc-logo",
+      "sku": "meia-sox-faixas",
       "name": "Produtos",
-      "brand": "Chocolate",
+      "brand": "Sox Crue",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 149.9,
-      "priceRaw": "R$149,90",
+      "price": 29.9,
+      "priceRaw": "R$29,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -27445,24 +27468,18 @@
           "name": "variation[0]",
           "value": "159MM",
           "available": true
-        },
-        {
-          "id": "variation-0-8-0",
-          "name": "variation[0]",
-          "value": "8.0",
-          "available": true
         }
       ],
-      "description": "Compre online Boné Chocolate Logo por R$149,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Meia Sox Crue Faixas por R$29,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/img_4109-c53ea232a01287ae4917766996385988-480-0-900efb00038655612517803239314063-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/meia-sox-2a5800e1ea104072ba17803254852543-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/93ce1a66aad2b305d0a9ffa891b8b57d-345837b47a624ee69417364335761163-480-0-0c865f93f52589974b17803226829737-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/img_4109-c53ea232a01287ae4917766996385988-480-0-900efb00038655612517803239314063-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -27473,13 +27490,13 @@
     },
     {
       "id": "25",
-      "sku": "truck-roy-light-149mm",
+      "sku": "shape-map-milk-compton-preto-8.25",
       "name": "Produtos",
-      "brand": "Royal Trucks",
+      "brand": "Milk Skateboards",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 529.9,
-      "priceRaw": "R$529,90",
+      "price": 269.9,
+      "priceRaw": "R$269,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -27527,6 +27544,12 @@
           "id": "ordenar-por-destaque",
           "name": "Ordenar por",
           "value": "Destaque",
+          "available": true
+        },
+        {
+          "id": "variation-0-8-0",
+          "name": "variation[0]",
+          "value": "8.0",
           "available": true
         },
         {
@@ -27560,34 +27583,22 @@
           "available": true
         },
         {
-          "id": "variation-0-8-0",
-          "name": "variation[0]",
-          "value": "8.0",
-          "available": true
-        },
-        {
           "id": "variation-0-54mm",
           "name": "variation[0]",
           "value": "54MM",
           "available": true
-        },
-        {
-          "id": "variation-0-159mm",
-          "name": "variation[0]",
-          "value": "159MM",
-          "available": true
         }
       ],
-      "description": "Compre online Truck Royal Ultra Lights Raw Full Hollow por R$529,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Shape Maple Milk Compton Preto 8.0 por R$269,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/the-royal-ultra-lights-3190be4b424ae34ffa17794572711593-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shape-milk-compton-742f54b67a016e28c217794645612631-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/roda-bones-58mm-spf-4387e4279f63b9ab8e17793836737786-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/the-royal-ultra-lights-3190be4b424ae34ffa17794572711593-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -27598,13 +27609,13 @@
     },
     {
       "id": "26",
-      "sku": "kit-prot-cisco-1",
+      "sku": "roda-mosk-Moska Wheels-54mm.speed",
       "name": "Produtos",
-      "brand": "Cisco Skateboard",
+      "brand": "Moska Wheels",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 199.9,
-      "priceRaw": "R$199,90",
+      "price": 169.9,
+      "priceRaw": "R$169,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -27652,6 +27663,18 @@
           "id": "ordenar-por-destaque",
           "name": "Ordenar por",
           "value": "Destaque",
+          "available": true
+        },
+        {
+          "id": "variation-0-54mm",
+          "name": "variation[0]",
+          "value": "54MM",
+          "available": true
+        },
+        {
+          "id": "variation-0-159mm",
+          "name": "variation[0]",
+          "value": "159MM",
           "available": true
         },
         {
@@ -27679,40 +27702,22 @@
           "available": true
         },
         {
-          "id": "variation-0-54mm",
-          "name": "variation[0]",
-          "value": "54MM",
-          "available": true
-        },
-        {
           "id": "variation-0-8-10",
           "name": "variation[0]",
           "value": "8.10",
           "available": true
-        },
-        {
-          "id": "variation-0-8-25",
-          "name": "variation[0]",
-          "value": "8.25",
-          "available": true
-        },
-        {
-          "id": "variation-0-53mm",
-          "name": "variation[0]",
-          "value": "53MM",
-          "available": true
         }
       ],
-      "description": "Compre online Kit Proteção Cisco por R$199,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Roda Moska Light Speed 54mm por R$169,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/kit_de_proteo_cisco_skate_profissional_joelheira_1_20250908144633_2e1d41aea2ca-dd0dd10f55fe1edd2f17787638787450-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/roda-moska-54mm-882770026cacf40eb817792930696741-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/skate-completo-spiderman-roda-preta-cabc487461d083dd2417781657151823-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/36c424408c-0a76d8f22b6bc992ce17792883711118-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -27723,13 +27728,13 @@
     },
     {
       "id": "27",
-      "sku": "roda-pig-53mm",
+      "sku": "shape-map-gri-camu-8.25",
       "name": "Produtos",
-      "brand": "Pig Wheels",
+      "brand": "Grizzly",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 244.9,
-      "priceRaw": "R$244,90",
+      "price": 289.9,
+      "priceRaw": "R$289,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -27777,6 +27782,12 @@
           "id": "ordenar-por-destaque",
           "name": "Ordenar por",
           "value": "Destaque",
+          "available": true
+        },
+        {
+          "id": "variation-0-8-25",
+          "name": "variation[0]",
+          "value": "8.25",
           "available": true
         },
         {
@@ -27792,12 +27803,6 @@
           "available": true
         },
         {
-          "id": "variation-0-8-25",
-          "name": "variation[0]",
-          "value": "8.25",
-          "available": true
-        },
-        {
           "id": "variation-0-8-5",
           "name": "variation[0]",
           "value": "8.5",
@@ -27808,30 +27813,18 @@
           "name": "variation[0]",
           "value": "7.75",
           "available": true
-        },
-        {
-          "id": "variation-0-xg",
-          "name": "variation[0]",
-          "value": "XG",
-          "available": true
-        },
-        {
-          "id": "variation-0-g",
-          "name": "variation[0]",
-          "value": "G",
-          "available": true
         }
       ],
-      "description": "Compre online Roda Pig Wheels 53mm 101A por R$244,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Shape Maple Grizzly Camu 8.25 por R$289,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/roda-pig-53mm-1-85138ba050d8fa965e17775542002513-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shape-grizzly-camu-e65186d685d8e2959517775607798569-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/roda-spitfire-56mm-vermelha-bea42500c9ecc97cfb17775523722987-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/roda-bones-53mm-x-formula-a7a407a25540489eae17775562505100-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -27842,13 +27835,13 @@
     },
     {
       "id": "28",
-      "sku": "calça-ora-jean-g",
+      "sku": "cami-wante-tag-ros",
       "name": "Produtos",
-      "brand": "Orange Brand",
+      "brand": "Wanted",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 99.9,
-      "priceRaw": "R$99,90",
+      "price": 49.9,
+      "priceRaw": "R$49,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -27899,6 +27892,12 @@
           "available": true
         },
         {
+          "id": "variation-0-xg",
+          "name": "variation[0]",
+          "value": "XG",
+          "available": true
+        },
+        {
           "id": "variation-0-g",
           "name": "variation[0]",
           "value": "G",
@@ -27909,30 +27908,18 @@
           "name": "variation[0]",
           "value": "GG",
           "available": true
-        },
-        {
-          "id": "variation-0-41",
-          "name": "variation[0]",
-          "value": "41",
-          "available": true
-        },
-        {
-          "id": "variation-0-40",
-          "name": "variation[0]",
-          "value": "40",
-          "available": true
         }
       ],
-      "description": "Compre online Calça Jeans Orange Brand por R$99,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Camiseta Wanted Tag Oversized - Rosa por R$49,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/calca-orange-jeans-frente-df91d0277352ce5a9a17751394988157-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/camiseta-orange-rosa-7f66970a7b7c4e70b117751634724699-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/bermuda-veludo-chocolate-frente-44e0db4a78c6cf8ba817751332577043-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/camiseta-wanted-preta-w-e10047767a8a5a3e7817751632996703-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -27943,7 +27930,7 @@
     },
     {
       "id": "29",
-      "sku": "tenis-tes-nin-white-41",
+      "sku": "tenis-tes-ved-gray-41",
       "name": "Produtos",
       "brand": "Tesla",
       "category": "Acessórios",
@@ -28006,6 +27993,12 @@
           "available": true
         },
         {
+          "id": "variation-0-40",
+          "name": "variation[0]",
+          "value": "40",
+          "available": true
+        },
+        {
           "id": "variation-0-g",
           "name": "variation[0]",
           "value": "G",
@@ -28040,24 +28033,18 @@
           "name": "variation[0]",
           "value": "7.75",
           "available": true
-        },
-        {
-          "id": "variation-0-149mm",
-          "name": "variation[0]",
-          "value": "149MM",
-          "available": true
         }
       ],
-      "description": "Compre online Tênis Tesla Nine All White por R$399,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Tênis Tesla Vedanta Grey por R$399,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/001-tesla_1600x1600fill_ffffff-2b51e533ea38c6c5b017749781688843-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/tenis_tesla_vedanta_grey_497_1_94aea5773fa988bbf073d94d746ec5f5-fa58f95781b232317017749802152243-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/bone_grizzly_in_the_kitchen_dad_hat_aba_curva_bege_10719_1_1e14169bb78c501fb9c5a9b3f1dbe660-6b5497b70207c62b0817749602685118-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/dsc00790jpg_1600x1600fill_ffffff-1f38b9804c220db03617749785144512-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -28068,13 +28055,13 @@
     },
     {
       "id": "30",
-      "sku": "shape-mar-com-fibergl-8.125",
+      "sku": "rolamento-Fireball-4uwcy.fireball",
       "name": "Produtos",
-      "brand": "Wood Light",
+      "brand": "Fireball",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 169.9,
-      "priceRaw": "R$169,90",
+      "price": 99.9,
+      "priceRaw": "R$99,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -28122,6 +28109,12 @@
           "id": "ordenar-por-destaque",
           "name": "Ordenar por",
           "value": "Destaque",
+          "available": true
+        },
+        {
+          "id": "variation-0-149mm",
+          "name": "variation[0]",
+          "value": "149MM",
           "available": true
         },
         {
@@ -28141,30 +28134,18 @@
           "name": "variation[0]",
           "value": "8.5",
           "available": true
-        },
-        {
-          "id": "variation-0-8-0",
-          "name": "variation[0]",
-          "value": "8.0",
-          "available": true
-        },
-        {
-          "id": "variation-0-139mm",
-          "name": "variation[0]",
-          "value": "139MM",
-          "available": true
         }
       ],
-      "description": "Compre online Shape Marfim Com Fiberglass Wood Light On Fire 8.125 por R$169,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Rolamento Importado Fireball por R$99,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shape-wood-monster-marfim-c5002ff9d073eb3d6317736695017310-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/rolamento-fireball-3508df50e0e393005817736861321763-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lixa_skate_emborrachada_importada_microfuros_sem_bolha_13233_1_23be9344bda0fecf98d8991d853ae283-b2fc9392e2ba02d97d17449306638783-1024-1024-165cda55089009654d17733502805481-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/photoroom_20260119_184355-1715cf2acbddbd8f1a17688592562575-1024-1024-870ea1a60f6e3ca6f617736737625325-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -28175,13 +28156,13 @@
     },
     {
       "id": "31",
-      "sku": "amort-ind-white-78",
+      "sku": "shape-map-toy--machine--8.0",
       "name": "Produtos",
-      "brand": "Independent Trucks",
+      "brand": "Toy Machine",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 109.9,
-      "priceRaw": "R$109,90",
+      "price": 339.9,
+      "priceRaw": "R$339,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -28232,15 +28213,21 @@
           "available": true
         },
         {
-          "id": "variation-0-8-25",
-          "name": "variation[0]",
-          "value": "8.25",
-          "available": true
-        },
-        {
           "id": "variation-0-8-0",
           "name": "variation[0]",
           "value": "8.0",
+          "available": true
+        },
+        {
+          "id": "variation-0-139mm",
+          "name": "variation[0]",
+          "value": "139MM",
+          "available": true
+        },
+        {
+          "id": "variation-0-8-25",
+          "name": "variation[0]",
+          "value": "8.25",
           "available": true
         },
         {
@@ -28286,16 +28273,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Amortecedor Independent 78 Super Soft White por R$109,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Shape Maple Toy Machine Monster 8.0 por R$339,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/8bf3b6be6ba69a4c516405f779977c2cawsaccesskeyidakiatclmsgfx4j7tu445expires1678993534signaturexl0mw5t1ksby2phlx9dx2bwygulw3d-65f3ec7339ac79fd8a16764015385240-1024-1024-2b77e915aebc69c72e17689999774033-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shape-toy-machine-vermelho-948ef59d992a6396d617779939135685-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shape-lyons-fusca-samuel-pires-2f2628e8083c35f40d17684038422591-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/photoroom_20260119_184355-1715cf2acbddbd8f1a17688592562575-1024-1024-ff47a2133b45c0fe0417690025316405-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -28306,13 +28293,13 @@
     },
     {
       "id": "32",
-      "sku": "meia-dc-s-shoes-ki-kit-3-cano-bran",
+      "sku": "meia-dc-c-cano-al-alto-azul.branco",
       "name": "Produtos",
       "brand": "DC Shoes",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 79.9,
-      "priceRaw": "R$79,90",
+      "price": 35,
+      "priceRaw": "R$35,00",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -28403,24 +28390,18 @@
           "name": "variation[0]",
           "value": "62MM",
           "available": true
-        },
-        {
-          "id": "variation-0-40",
-          "name": "variation[0]",
-          "value": "40",
-          "available": true
         }
       ],
-      "description": "Compre online Meia Dc Shoes Kit 3 Cano Medio Branco por R$79,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Meia DC Cano Alto Azul Branco por R$35,00. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/348281-53f57dda05cdf6298917682248936856-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/meia_dc_shoes_cano_alto_alta_performance_branco_azul_dc23a_13903_1_dc31fabe4a773562602e4f7d459dba83-320b2fe77c6a8fabe717682298098878-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/whatsapp-image-2026-01-05-at-12-42-42-672bc7dacb7404004317676333679717-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/348282-ab13e40e45fb81838917682249292508-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -28431,13 +28412,13 @@
     },
     {
       "id": "33",
-      "sku": "shape-mar-com-fibergl-7.75",
+      "sku": "mochila-s-b-street-black.sheep-",
       "name": "Produtos",
-      "brand": "Wood Light",
+      "brand": "black sheep",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 169.9,
-      "priceRaw": "R$169,90",
+      "price": 219.9,
+      "priceRaw": "R$219,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -28485,6 +28466,12 @@
           "id": "ordenar-por-destaque",
           "name": "Ordenar por",
           "value": "Destaque",
+          "available": true
+        },
+        {
+          "id": "variation-0-40",
+          "name": "variation[0]",
+          "value": "40",
           "available": true
         },
         {
@@ -28540,24 +28527,18 @@
           "name": "variation[0]",
           "value": "52MM",
           "available": true
-        },
-        {
-          "id": "variation-0-53mm",
-          "name": "variation[0]",
-          "value": "53MM",
-          "available": true
         }
       ],
-      "description": "Compre online Shape Marfim Com Fiberglass Wood Light Lixos Tree 7.75 por R$169,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Mochila Skate Bag Street Black Sheep por R$219,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/skate-lixos-tree1-7476ac0d0009345c8016828860075058-1024-1024-71bdcffdc3f179b71f17627840614807-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/mochila_skate_bag_black_sheep_semi_long_2045_2_9ba972eea2fc25dc165d120f44740cbd-1d288862ac0e535b3a17634006493937-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/calca-diet-tactel-cubic-2-20fe840855638e78d517625471315191-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/imagem-do-whatsapp-de-2025-07-02-as-100647-388a27c0-1_1600x1600fill_ffffff-0be81e7abe08ca975617631496973104-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -28568,13 +28549,13 @@
     },
     {
       "id": "34",
-      "sku": "truck-int-t-pr-129MM",
+      "sku": "roda-mosk-sola-55d-53MM",
       "name": "Produtos",
-      "brand": "Intruder Trucks",
+      "brand": "Moska Wheels",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 249.9,
-      "priceRaw": "R$249,90",
+      "price": 169.9,
+      "priceRaw": "R$169,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -28622,6 +28603,18 @@
           "id": "ordenar-por-destaque",
           "name": "Ordenar por",
           "value": "Destaque",
+          "available": true
+        },
+        {
+          "id": "variation-0-53mm",
+          "name": "variation[0]",
+          "value": "53MM",
+          "available": true
+        },
+        {
+          "id": "variation-0-52mm",
+          "name": "variation[0]",
+          "value": "52MM",
           "available": true
         },
         {
@@ -28685,16 +28678,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Truck Intruder Trucks Pro Series II 129MM Polido Mid por R$249,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Roda Moska Light Speed 53mm 55D por R$169,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/36c424408c-fafa55619a9c550f9117829099448996-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/photoroom_20250927_215920-5a2830e82388a0a65317590240273330-1024-1024-ebd316134a4b501ce517601030888203-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/rodaspatinsquadverdes2-2bf6f0752c95d12af717580528022691-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/roda-ricta-52mm-b3a830cd4d13a751f917601024964880-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -28705,13 +28698,13 @@
     },
     {
       "id": "35",
-      "sku": "kit-prot-hd-rosa-m",
+      "sku": "oleo-lub-rolamentos-lyons",
       "name": "Produtos",
-      "brand": "Hondar",
+      "brand": "Lyons skateboards",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 129.9,
-      "priceRaw": "R$129,90",
+      "price": 29.9,
+      "priceRaw": "R$29,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -28792,16 +28785,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Kit Proteção Infantil HD Rosa por R$129,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Oleo Lubrificante de Rolamentos Lyons por R$29,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/kit-de-protecao-hd-inline-rosa-85498-927fbc7090c42a370817567328765000-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/oleo-lyons-387b70cdf45b27806517569097818680-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/meia-gnarly-aliens-purple-caa339e0877c530c7b17569052182027-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/a615e8a724374cb6160d270c5f70e57e6176b5cf687d5-bf3899b13098131e9e17676223472640-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -28812,13 +28805,108 @@
     },
     {
       "id": "36",
-      "sku": "meia-gna-foot-gr-",
+      "sku": "camiseta---black sheep-.g3-logo",
       "name": "Produtos",
-      "brand": "gnarly foot",
+      "brand": "Black Sheep",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 37.9,
-      "priceRaw": "R$37,90",
+      "price": 49.9,
+      "priceRaw": "R$49,90",
+      "variants": [
+        {
+          "id": "ordenar-por-pre-o-menor-ao-maior",
+          "name": "Ordenar por",
+          "value": "Preço: menor ao maior",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-pre-o-maior-ao-menor",
+          "name": "Ordenar por",
+          "value": "Preço: maior ao menor",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-a-z",
+          "name": "Ordenar por",
+          "value": "A - Z",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-z-a",
+          "name": "Ordenar por",
+          "value": "Z - A",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-novo-ao-mais-antigo",
+          "name": "Ordenar por",
+          "value": "Mais novo ao mais antigo",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-antigo-ao-mais-novo",
+          "name": "Ordenar por",
+          "value": "Mais antigo ao mais novo",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-vendidos",
+          "name": "Ordenar por",
+          "value": "Mais vendidos",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-destaque",
+          "name": "Ordenar por",
+          "value": "Destaque",
+          "available": true
+        },
+        {
+          "id": "variation-0-g3",
+          "name": "variation[0]",
+          "value": "G3",
+          "available": true
+        },
+        {
+          "id": "variation-1-cinza",
+          "name": "variation[1]",
+          "value": "Cinza",
+          "available": true
+        },
+        {
+          "id": "variation-0-g",
+          "name": "variation[0]",
+          "value": "G",
+          "available": true
+        }
+      ],
+      "description": "Compre online Camiseta Black Sheep Logo por R$49,90. Faça seu pedido e pague-o online.",
+      "specifications": {},
+      "images": [
+        {
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/29-e597f973f02ac18a8c17121651505567-1024-1024-af884fe668de590cff17539853712879-480-0.webp",
+          "alt": "Produtos",
+          "position": 1
+        },
+        {
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/meia-gnarly-gatos-coloridos-a2016e96ec1c20625717539678752079-480-0.webp",
+          "alt": "Produtos",
+          "position": 2
+        }
+      ],
+      "available": true,
+      "sourceUrl": "https://www.ossoskateshop.com.br/produtos/page/36/",
+      "source": "Osso Skate Shop"
+    },
+    {
+      "id": "37",
+      "sku": "rolament-junt-1",
+      "name": "Produtos",
+      "brand": "Shake Junt!",
+      "category": "Acessórios",
+      "department": "produtos",
+      "price": 129.9,
+      "priceRaw": "R$129,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -28872,83 +28960,6 @@
           "id": "variation-0-g",
           "name": "variation[0]",
           "value": "G",
-          "available": true
-        }
-      ],
-      "description": "Compre online Meia Gnarly Foot Green Alien por R$37,90. Faça seu pedido e pague-o online.",
-      "specifications": {},
-      "images": [
-        {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/meia-gnarly-et-4e51fd580949243ac717569073662428-480-0.webp",
-          "alt": "Produtos",
-          "position": 1
-        },
-        {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/meia-gnarly-et-rosa-2ba7d40b5d96a8aeb217539671968058-480-0.webp",
-          "alt": "Produtos",
-          "position": 2
-        }
-      ],
-      "available": true,
-      "sourceUrl": "https://www.ossoskateshop.com.br/produtos/page/36/",
-      "source": "Osso Skate Shop"
-    },
-    {
-      "id": "37",
-      "sku": "tenis-tes-her-whita-41",
-      "name": "Produtos",
-      "brand": "Tesla",
-      "category": "Acessórios",
-      "department": "produtos",
-      "price": 359.9,
-      "priceRaw": "R$359,90",
-      "variants": [
-        {
-          "id": "ordenar-por-pre-o-menor-ao-maior",
-          "name": "Ordenar por",
-          "value": "Preço: menor ao maior",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-pre-o-maior-ao-menor",
-          "name": "Ordenar por",
-          "value": "Preço: maior ao menor",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-a-z",
-          "name": "Ordenar por",
-          "value": "A - Z",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-z-a",
-          "name": "Ordenar por",
-          "value": "Z - A",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-novo-ao-mais-antigo",
-          "name": "Ordenar por",
-          "value": "Mais novo ao mais antigo",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-antigo-ao-mais-novo",
-          "name": "Ordenar por",
-          "value": "Mais antigo ao mais novo",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-vendidos",
-          "name": "Ordenar por",
-          "value": "Mais vendidos",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-destaque",
-          "name": "Ordenar por",
-          "value": "Destaque",
           "available": true
         },
         {
@@ -29024,12 +29035,6 @@
           "available": true
         },
         {
-          "id": "variation-0-g",
-          "name": "variation[0]",
-          "value": "G",
-          "available": true
-        },
-        {
           "id": "variation-0-m",
           "name": "variation[0]",
           "value": "M",
@@ -29042,16 +29047,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Tênis Tesla Hertz White Art por R$359,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Rolamentos Shake Junt LowRiders por R$129,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/591-tesla-1_1600x1600fill_ffffff-98c71083925f849b6717537146471448-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lowriderbearingspluscap-6868d7fb18f3cae92f17537944650619-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/tugmycd2zya0gcmlwfqrer7v5bsujsmmskby_1600x1600fill_ffffff-6372626dd5cff867b617526869848768-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/camiseta-diamond-branca-flores-frente-a1dd464edeb3d158e217537271124134-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -29062,13 +29067,13 @@
     },
     {
       "id": "38",
-      "sku": "maple-liso-3",
+      "sku": "cueca-dc-branca-g",
       "name": "Produtos",
       "brand": "DC Shoes",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 219.9,
-      "priceRaw": "R$219,90",
+      "price": 49.9,
+      "priceRaw": "R$49,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -29119,6 +29124,18 @@
           "available": true
         },
         {
+          "id": "variation-0-g",
+          "name": "variation[0]",
+          "value": "G",
+          "available": true
+        },
+        {
+          "id": "variation-0-gg",
+          "name": "variation[0]",
+          "value": "GG",
+          "available": true
+        },
+        {
           "id": "variation-0-preto",
           "name": "variation[0]",
           "value": "Preto",
@@ -29146,18 +29163,6 @@
           "id": "variation-0-m",
           "name": "variation[0]",
           "value": "M",
-          "available": true
-        },
-        {
-          "id": "variation-0-g",
-          "name": "variation[0]",
-          "value": "G",
-          "available": true
-        },
-        {
-          "id": "variation-0-gg",
-          "name": "variation[0]",
-          "value": "GG",
           "available": true
         },
         {
@@ -29195,24 +29200,18 @@
           "name": "variation[0]",
           "value": "70MM",
           "available": true
-        },
-        {
-          "id": "variation-0-149mm",
-          "name": "variation[0]",
-          "value": "149MM",
-          "available": true
         }
       ],
-      "description": "Compre online Mochila Esportiva DC Shoes P04 por R$219,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Cueca Boxer DC Shoes Branca por R$49,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/mochila-esportiva-dc-shoes-p04-preto-preto-u-85590e6f5a28b6996917514832525909-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/cueca-dc-branca-5899ce98af7329802117515468790237-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/mochila_esportiva_dc_thunderbolt_preta_14664_22137_1_883f4005f51871efc155c2aca6ace8ee-c603a263a229acf79517514827719498-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/mochila_esportiva_quiksilver_dynamic_preta_14634_22106_1_e7262c91b40f1feee1e10ced9b9e7732-48d17e5d5e42d218c617514843547773-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -29223,414 +29222,9 @@
     },
     {
       "id": "39",
-      "sku": "meia-esz-m-egg",
+      "sku": "shape-mar-con-sem-",
       "name": "Produtos",
-      "brand": "Esze",
-      "category": "Acessórios",
-      "department": "produtos",
-      "price": 37.9,
-      "priceRaw": "R$37,90",
-      "variants": [
-        {
-          "id": "ordenar-por-pre-o-menor-ao-maior",
-          "name": "Ordenar por",
-          "value": "Preço: menor ao maior",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-pre-o-maior-ao-menor",
-          "name": "Ordenar por",
-          "value": "Preço: maior ao menor",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-a-z",
-          "name": "Ordenar por",
-          "value": "A - Z",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-z-a",
-          "name": "Ordenar por",
-          "value": "Z - A",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-novo-ao-mais-antigo",
-          "name": "Ordenar por",
-          "value": "Mais novo ao mais antigo",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-antigo-ao-mais-novo",
-          "name": "Ordenar por",
-          "value": "Mais antigo ao mais novo",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-vendidos",
-          "name": "Ordenar por",
-          "value": "Mais vendidos",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-destaque",
-          "name": "Ordenar por",
-          "value": "Destaque",
-          "available": true
-        },
-        {
-          "id": "variation-0-preto",
-          "name": "variation[0]",
-          "value": "Preto",
-          "available": true
-        },
-        {
-          "id": "variation-0-rosa",
-          "name": "variation[0]",
-          "value": "Rosa",
-          "available": true
-        },
-        {
-          "id": "variation-1-129mm",
-          "name": "variation[1]",
-          "value": "129MM",
-          "available": true
-        },
-        {
-          "id": "variation-0-g1",
-          "name": "variation[0]",
-          "value": "G1",
-          "available": true
-        },
-        {
-          "id": "variation-1-azul",
-          "name": "variation[1]",
-          "value": "Azul",
-          "available": true
-        },
-        {
-          "id": "variation-1-g",
-          "name": "variation[1]",
-          "value": "G",
-          "available": true
-        },
-        {
-          "id": "variation-0-xg",
-          "name": "variation[0]",
-          "value": "XG",
-          "available": true
-        }
-      ],
-      "description": "Compre online Meia Esze Eggs por R$37,90. Faça seu pedido e pague-o online.",
-      "specifications": {},
-      "images": [
-        {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/meia-esze-ovo-0588a172b1843368f417507783296677-480-0.webp",
-          "alt": "Produtos",
-          "position": 1
-        },
-        {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/truck-iniciante-liso-rosa-83ab1041877e068bf817507775199486-480-0.webp",
-          "alt": "Produtos",
-          "position": 2
-        }
-      ],
-      "available": true,
-      "sourceUrl": "https://www.ossoskateshop.com.br/produtos/page/39/",
-      "source": "Osso Skate Shop"
-    },
-    {
-      "id": "40",
-      "sku": "bermuda-c-c-classic-.preto",
-      "name": "Produtos",
-      "brand": "Classic",
-      "category": "Acessórios",
-      "department": "produtos",
-      "price": 159.9,
-      "priceRaw": "R$159,90",
-      "variants": [
-        {
-          "id": "ordenar-por-pre-o-menor-ao-maior",
-          "name": "Ordenar por",
-          "value": "Preço: menor ao maior",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-pre-o-maior-ao-menor",
-          "name": "Ordenar por",
-          "value": "Preço: maior ao menor",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-a-z",
-          "name": "Ordenar por",
-          "value": "A - Z",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-z-a",
-          "name": "Ordenar por",
-          "value": "Z - A",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-novo-ao-mais-antigo",
-          "name": "Ordenar por",
-          "value": "Mais novo ao mais antigo",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-antigo-ao-mais-novo",
-          "name": "Ordenar por",
-          "value": "Mais antigo ao mais novo",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-vendidos",
-          "name": "Ordenar por",
-          "value": "Mais vendidos",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-destaque",
-          "name": "Ordenar por",
-          "value": "Destaque",
-          "available": true
-        },
-        {
-          "id": "variation-0-preto",
-          "name": "variation[0]",
-          "value": "Preto",
-          "available": true
-        },
-        {
-          "id": "variation-1-gg",
-          "name": "variation[1]",
-          "value": "GG",
-          "available": true
-        },
-        {
-          "id": "variation-0-g",
-          "name": "variation[0]",
-          "value": "G",
-          "available": true
-        },
-        {
-          "id": "variation-0-53mm",
-          "name": "variation[0]",
-          "value": "53MM",
-          "available": true
-        },
-        {
-          "id": "variation-0-149mm",
-          "name": "variation[0]",
-          "value": "149MM",
-          "available": true
-        },
-        {
-          "id": "variation-0-139mm",
-          "name": "variation[0]",
-          "value": "139MM",
-          "available": true
-        },
-        {
-          "id": "variation-0-m",
-          "name": "variation[0]",
-          "value": "M",
-          "available": true
-        },
-        {
-          "id": "variation-0-gg",
-          "name": "variation[0]",
-          "value": "GG",
-          "available": true
-        },
-        {
-          "id": "variation-0-xg",
-          "name": "variation[0]",
-          "value": "XG",
-          "available": true
-        }
-      ],
-      "description": "Compre online Bermuda Cargo Classic por R$159,90. Faça seu pedido e pague-o online.",
-      "specifications": {},
-      "images": [
-        {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/whatsapp-image-2025-06-09-at-17-15-32-photoroom-9651bbebe6bcf6057417495585001534-480-0.webp",
-          "alt": "Produtos",
-          "position": 1
-        },
-        {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/1694292690936-97d0a78c999fca5e6817494978602716-480-0.webp",
-          "alt": "Produtos",
-          "position": 2
-        }
-      ],
-      "available": true,
-      "sourceUrl": "https://www.ossoskateshop.com.br/produtos/page/40/",
-      "source": "Osso Skate Shop"
-    },
-    {
-      "id": "41",
-      "sku": "grabber-s-bl-shee-",
-      "name": "Produtos",
-      "brand": "Black Sheep",
-      "category": "Acessórios",
-      "department": "produtos",
-      "price": 74.9,
-      "priceRaw": "R$74,90",
-      "variants": [
-        {
-          "id": "ordenar-por-pre-o-menor-ao-maior",
-          "name": "Ordenar por",
-          "value": "Preço: menor ao maior",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-pre-o-maior-ao-menor",
-          "name": "Ordenar por",
-          "value": "Preço: maior ao menor",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-a-z",
-          "name": "Ordenar por",
-          "value": "A - Z",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-z-a",
-          "name": "Ordenar por",
-          "value": "Z - A",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-novo-ao-mais-antigo",
-          "name": "Ordenar por",
-          "value": "Mais novo ao mais antigo",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-antigo-ao-mais-novo",
-          "name": "Ordenar por",
-          "value": "Mais antigo ao mais novo",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-vendidos",
-          "name": "Ordenar por",
-          "value": "Mais vendidos",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-destaque",
-          "name": "Ordenar por",
-          "value": "Destaque",
-          "available": true
-        },
-        {
-          "id": "variation-0-52mm",
-          "name": "variation[0]",
-          "value": "52MM",
-          "available": true
-        },
-        {
-          "id": "variation-0-139mm",
-          "name": "variation[0]",
-          "value": "139MM",
-          "available": true
-        },
-        {
-          "id": "variation-0-149mm",
-          "name": "variation[0]",
-          "value": "149MM",
-          "available": true
-        },
-        {
-          "id": "variation-0-58mm",
-          "name": "variation[0]",
-          "value": "58MM",
-          "available": true
-        },
-        {
-          "id": "variation-0-azul",
-          "name": "variation[0]",
-          "value": "Azul",
-          "available": true
-        },
-        {
-          "id": "variation-0-rosa",
-          "name": "variation[0]",
-          "value": "Rosa",
-          "available": true
-        },
-        {
-          "id": "variation-0-preto",
-          "name": "variation[0]",
-          "value": "Preto",
-          "available": true
-        },
-        {
-          "id": "variation-0-roxo",
-          "name": "variation[0]",
-          "value": "Roxo",
-          "available": true
-        },
-        {
-          "id": "variation-0-branco",
-          "name": "variation[0]",
-          "value": "Branco",
-          "available": true
-        },
-        {
-          "id": "variation-0-vermelho",
-          "name": "variation[0]",
-          "value": "Vermelho",
-          "available": true
-        },
-        {
-          "id": "variation-0-amarelo",
-          "name": "variation[0]",
-          "value": "Amarelo",
-          "available": true
-        },
-        {
-          "id": "variation-0-verde",
-          "name": "variation[0]",
-          "value": "Verde",
-          "available": true
-        },
-        {
-          "id": "variation-0-laranja",
-          "name": "variation[0]",
-          "value": "Laranja",
-          "available": true
-        }
-      ],
-      "description": "Compre online Grabber Skate Black Sheep Preto Com Parafusos por R$74,90. Faça seu pedido e pague-o online.",
-      "specifications": {},
-      "images": [
-        {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/grabber-skate-black-sheep-preto-com-parafusos-280bce5c1453686b7217144323603873-1024-1024-eb9e3df6e23d11466f17449125684497-480-0.webp",
-          "alt": "Produtos",
-          "position": 1
-        },
-        {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/18-a99aa5e431a9f2eed017092155826497-480-0-1906a2567d8d60e94617449111111190-480-0.webp",
-          "alt": "Produtos",
-          "position": 2
-        }
-      ],
-      "available": true,
-      "sourceUrl": "https://www.ossoskateshop.com.br/produtos/page/41/",
-      "source": "Osso Skate Shop"
-    },
-    {
-      "id": "42",
-      "sku": "roda-lyons-long-70mm-verde",
-      "name": "Produtos",
-      "brand": "Lyons skateboards",
+      "brand": "Concept",
       "category": "Acessórios",
       "department": "produtos",
       "price": 149.9,
@@ -29685,9 +29279,420 @@
           "available": true
         },
         {
+          "id": "variation-0-149mm",
+          "name": "variation[0]",
+          "value": "149MM",
+          "available": true
+        },
+        {
+          "id": "variation-0-preto",
+          "name": "variation[0]",
+          "value": "Preto",
+          "available": true
+        },
+        {
+          "id": "variation-0-rosa",
+          "name": "variation[0]",
+          "value": "Rosa",
+          "available": true
+        },
+        {
+          "id": "variation-1-129mm",
+          "name": "variation[1]",
+          "value": "129MM",
+          "available": true
+        },
+        {
+          "id": "variation-0-g1",
+          "name": "variation[0]",
+          "value": "G1",
+          "available": true
+        },
+        {
+          "id": "variation-1-azul",
+          "name": "variation[1]",
+          "value": "Azul",
+          "available": true
+        }
+      ],
+      "description": "Compre online Shape Marfim Concept Semi-long Simulador Surf por R$149,90. Faça seu pedido e pague-o online.",
+      "specifications": {},
+      "images": [
+        {
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shape-semilong-concept-2f6f2043a2c170471f17507882595217-480-0.webp",
+          "alt": "Produtos",
+          "position": 1
+        },
+        {
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/truck-iniciante-149-10a5bab35f5154b3f117507874865821-480-0.webp",
+          "alt": "Produtos",
+          "position": 2
+        }
+      ],
+      "available": true,
+      "sourceUrl": "https://www.ossoskateshop.com.br/produtos/page/39/",
+      "source": "Osso Skate Shop"
+    },
+    {
+      "id": "40",
+      "sku": "camiseta--a--aacc.esze",
+      "name": "Produtos",
+      "brand": "Esze",
+      "category": "Acessórios",
+      "department": "produtos",
+      "price": 59.9,
+      "priceRaw": "R$59,90",
+      "variants": [
+        {
+          "id": "ordenar-por-pre-o-menor-ao-maior",
+          "name": "Ordenar por",
+          "value": "Preço: menor ao maior",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-pre-o-maior-ao-menor",
+          "name": "Ordenar por",
+          "value": "Preço: maior ao menor",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-a-z",
+          "name": "Ordenar por",
+          "value": "A - Z",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-z-a",
+          "name": "Ordenar por",
+          "value": "Z - A",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-novo-ao-mais-antigo",
+          "name": "Ordenar por",
+          "value": "Mais novo ao mais antigo",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-antigo-ao-mais-novo",
+          "name": "Ordenar por",
+          "value": "Mais antigo ao mais novo",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-vendidos",
+          "name": "Ordenar por",
+          "value": "Mais vendidos",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-destaque",
+          "name": "Ordenar por",
+          "value": "Destaque",
+          "available": true
+        },
+        {
+          "id": "variation-0-preto",
+          "name": "variation[0]",
+          "value": "Preto",
+          "available": true
+        },
+        {
+          "id": "variation-1-g",
+          "name": "variation[1]",
+          "value": "G",
+          "available": true
+        },
+        {
+          "id": "variation-0-xg",
+          "name": "variation[0]",
+          "value": "XG",
+          "available": true
+        },
+        {
+          "id": "variation-1-gg",
+          "name": "variation[1]",
+          "value": "GG",
+          "available": true
+        },
+        {
+          "id": "variation-0-g",
+          "name": "variation[0]",
+          "value": "G",
+          "available": true
+        },
+        {
+          "id": "variation-0-53mm",
+          "name": "variation[0]",
+          "value": "53MM",
+          "available": true
+        },
+        {
+          "id": "variation-0-149mm",
+          "name": "variation[0]",
+          "value": "149MM",
+          "available": true
+        },
+        {
+          "id": "variation-0-139mm",
+          "name": "variation[0]",
+          "value": "139MM",
+          "available": true
+        }
+      ],
+      "description": "Compre online Camiseta Esze Atitude por R$59,90. Faça seu pedido e pague-o online.",
+      "specifications": {},
+      "images": [
+        {
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/whatsapp-image-2025-06-09-at-17-30-19-photoroom-1-cb561dc066038870d117495629805651-480-0.webp",
+          "alt": "Produtos",
+          "position": 1
+        },
+        {
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/whatsapp-image-2025-07-07-at-10-12-28-6b296364586161f9af17518953324956-480-0.webp",
+          "alt": "Produtos",
+          "position": 2
+        }
+      ],
+      "available": true,
+      "sourceUrl": "https://www.ossoskateshop.com.br/produtos/page/40/",
+      "source": "Osso Skate Shop"
+    },
+    {
+      "id": "41",
+      "sku": "bermuda--wear-0",
+      "name": "Produtos",
+      "brand": "Diet Skateboard",
+      "category": "Acessórios",
+      "department": "produtos",
+      "price": 179.9,
+      "priceRaw": "R$179,90",
+      "variants": [
+        {
+          "id": "ordenar-por-pre-o-menor-ao-maior",
+          "name": "Ordenar por",
+          "value": "Preço: menor ao maior",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-pre-o-maior-ao-menor",
+          "name": "Ordenar por",
+          "value": "Preço: maior ao menor",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-a-z",
+          "name": "Ordenar por",
+          "value": "A - Z",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-z-a",
+          "name": "Ordenar por",
+          "value": "Z - A",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-novo-ao-mais-antigo",
+          "name": "Ordenar por",
+          "value": "Mais novo ao mais antigo",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-antigo-ao-mais-novo",
+          "name": "Ordenar por",
+          "value": "Mais antigo ao mais novo",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-vendidos",
+          "name": "Ordenar por",
+          "value": "Mais vendidos",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-destaque",
+          "name": "Ordenar por",
+          "value": "Destaque",
+          "available": true
+        },
+        {
+          "id": "variation-0-m",
+          "name": "variation[0]",
+          "value": "M",
+          "available": true
+        },
+        {
+          "id": "variation-0-g",
+          "name": "variation[0]",
+          "value": "G",
+          "available": true
+        },
+        {
+          "id": "variation-0-gg",
+          "name": "variation[0]",
+          "value": "GG",
+          "available": true
+        },
+        {
+          "id": "variation-0-xg",
+          "name": "variation[0]",
+          "value": "XG",
+          "available": true
+        },
+        {
+          "id": "variation-0-52mm",
+          "name": "variation[0]",
+          "value": "52MM",
+          "available": true
+        },
+        {
+          "id": "variation-0-139mm",
+          "name": "variation[0]",
+          "value": "139MM",
+          "available": true
+        },
+        {
+          "id": "variation-0-149mm",
+          "name": "variation[0]",
+          "value": "149MM",
+          "available": true
+        },
+        {
+          "id": "variation-0-58mm",
+          "name": "variation[0]",
+          "value": "58MM",
+          "available": true
+        }
+      ],
+      "description": "Compre online Bermuda Washed Diet Skateboards por R$179,90. Faça seu pedido e pague-o online.",
+      "specifications": {},
+      "images": [
+        {
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/bermuda-diet-jeans2-a0b31868908d2e3f2317456065307183-480-0.webp",
+          "alt": "Produtos",
+          "position": 1
+        },
+        {
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/bermuda-diet-jeans-carpinter4-cf1a5f8d46bd4fa55917456062890628-480-0.webp",
+          "alt": "Produtos",
+          "position": 2
+        }
+      ],
+      "available": true,
+      "sourceUrl": "https://www.ossoskateshop.com.br/produtos/page/41/",
+      "source": "Osso Skate Shop"
+    },
+    {
+      "id": "42",
+      "sku": "capa-infantil-azul",
+      "name": "Produtos",
+      "brand": "s/\">Marcas",
+      "category": "Acessórios",
+      "department": "produtos",
+      "price": 79.9,
+      "priceRaw": "R$79,90",
+      "variants": [
+        {
+          "id": "ordenar-por-pre-o-menor-ao-maior",
+          "name": "Ordenar por",
+          "value": "Preço: menor ao maior",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-pre-o-maior-ao-menor",
+          "name": "Ordenar por",
+          "value": "Preço: maior ao menor",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-a-z",
+          "name": "Ordenar por",
+          "value": "A - Z",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-z-a",
+          "name": "Ordenar por",
+          "value": "Z - A",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-novo-ao-mais-antigo",
+          "name": "Ordenar por",
+          "value": "Mais novo ao mais antigo",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-antigo-ao-mais-novo",
+          "name": "Ordenar por",
+          "value": "Mais antigo ao mais novo",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-vendidos",
+          "name": "Ordenar por",
+          "value": "Mais vendidos",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-destaque",
+          "name": "Ordenar por",
+          "value": "Destaque",
+          "available": true
+        },
+        {
+          "id": "variation-0-azul",
+          "name": "variation[0]",
+          "value": "Azul",
+          "available": true
+        },
+        {
+          "id": "variation-0-rosa",
+          "name": "variation[0]",
+          "value": "Rosa",
+          "available": true
+        },
+        {
+          "id": "variation-0-preto",
+          "name": "variation[0]",
+          "value": "Preto",
+          "available": true
+        },
+        {
+          "id": "variation-0-roxo",
+          "name": "variation[0]",
+          "value": "Roxo",
+          "available": true
+        },
+        {
+          "id": "variation-0-branco",
+          "name": "variation[0]",
+          "value": "Branco",
+          "available": true
+        },
+        {
+          "id": "variation-0-vermelho",
+          "name": "variation[0]",
+          "value": "Vermelho",
+          "available": true
+        },
+        {
+          "id": "variation-0-amarelo",
+          "name": "variation[0]",
+          "value": "Amarelo",
+          "available": true
+        },
+        {
           "id": "variation-0-verde",
           "name": "variation[0]",
           "value": "Verde",
+          "available": true
+        },
+        {
+          "id": "variation-0-laranja",
+          "name": "variation[0]",
+          "value": "Laranja",
           "available": true
         },
         {
@@ -29707,54 +29712,18 @@
           "name": "variation[0]",
           "value": "P",
           "available": true
-        },
-        {
-          "id": "variation-0-amarelo",
-          "name": "variation[0]",
-          "value": "Amarelo",
-          "available": true
-        },
-        {
-          "id": "variation-0-preto",
-          "name": "variation[0]",
-          "value": "Preto",
-          "available": true
-        },
-        {
-          "id": "variation-0-branco",
-          "name": "variation[0]",
-          "value": "Branco",
-          "available": true
-        },
-        {
-          "id": "variation-0-laranja",
-          "name": "variation[0]",
-          "value": "Laranja",
-          "available": true
-        },
-        {
-          "id": "variation-0-vermelho",
-          "name": "variation[0]",
-          "value": "Vermelho",
-          "available": true
-        },
-        {
-          "id": "variation-0-azul",
-          "name": "variation[0]",
-          "value": "Azul",
-          "available": true
         }
       ],
-      "description": "Compre online Roda Longboard Lyons 70mm Verde por R$149,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Capacete Infantil por R$79,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/roda-lyons-long-verde-18b866a31ea579514717443843534984-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/preto1-14e8d9ed0b0789300717440522923462-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/parafuso_de_base_de_longboard_owl_sports_45mm_809_1_b9692f013b1b44568080bde1b3a7d6b0-78ab3ad40bffc5b12417437025207465-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/amortecedor-vermelho-cbcd232ccfcae82b8817437739451747-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -29765,13 +29734,13 @@
     },
     {
       "id": "43",
-      "sku": "parafuso--base-allen-p-verme",
+      "sku": "parafuso--lo--",
       "name": "Produtos",
-      "brand": "Osso By Street",
+      "brand": "osso by street",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 21.9,
-      "priceRaw": "R$21,90",
+      "price": 25.9,
+      "priceRaw": "R$25,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -29874,36 +29843,18 @@
           "name": "variation[1]",
           "value": "Preto",
           "available": true
-        },
-        {
-          "id": "variation-0-m",
-          "name": "variation[0]",
-          "value": "M",
-          "available": true
-        },
-        {
-          "id": "variation-0-139mm",
-          "name": "variation[0]",
-          "value": "139MM",
-          "available": true
-        },
-        {
-          "id": "variation-0-149mm",
-          "name": "variation[0]",
-          "value": "149MM",
-          "available": true
         }
       ],
-      "description": "Compre online Parafuso de Base Allen Porca 10mm Osso By Street Vermelho por R$21,90. Faça seu pedido e pague-o online.",
+      "description": "Obtenha resistência e segurança com o Parafuso Base Longboard Allen 8 Osso By Street. Ideal para skatistas! Compre agora e melhore seu desempenho!",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/br-11134201-22120-1k3xbo7oltkvf7-e9b8c1edffbbe9c89617435201441751-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/parafuso_de_base_de_longboard_owl_sports_45mm_809_1_b9692f013b1b44568080bde1b3a7d6b0-0d106488cee65df78b17435219619702-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/br-11134201-22120-5v6utgosltkvcb-b944c293b1de7e4d2c17435201095242-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/sg-11134201-7qvfq-ljo8oavv9v3o7b-a86716cc57d3bb5cb917435213673973-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -29914,13 +29865,13 @@
     },
     {
       "id": "44",
-      "sku": "meia-soxcrue-azul",
+      "sku": "calça-carp-bs-m",
       "name": "Produtos",
-      "brand": "Sox Crue",
+      "brand": "Black Sheep",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 29.9,
-      "priceRaw": "R$29,90",
+      "price": 199.9,
+      "priceRaw": "R$199,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -29971,6 +29922,24 @@
           "available": true
         },
         {
+          "id": "variation-0-m",
+          "name": "variation[0]",
+          "value": "M",
+          "available": true
+        },
+        {
+          "id": "variation-0-139mm",
+          "name": "variation[0]",
+          "value": "139MM",
+          "available": true
+        },
+        {
+          "id": "variation-0-149mm",
+          "name": "variation[0]",
+          "value": "149MM",
+          "available": true
+        },
+        {
           "id": "variation-0-azul-claro",
           "name": "variation[0]",
           "value": "Azul claro",
@@ -30007,16 +29976,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Meia Sox Crue Azul por R$29,90. Faça seu pedido e pague-o online.",
+      "description": "Descubra a Calça Jeans Carpinteiro Black Sheep: conforto, design moderno e versatilidade para qualquer ocasião. Adquira já a sua e eleve seu estilo!",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/3716456978_1-57df9c1475411b600317431079433317-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/calca-carpinteiro1-614e92e531a173bb1c17431875271336-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/4af2f994-32c7-49e0-926b-ad9dd5c831401-4ee0817a7f62d3ee5516954938828567-480-0-a3ed6b165984914e3d17431076337019-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/photoroom_20220509_203051-21-14cbfa487fe1871ac316531513509922-640-0-photoroom-png-photoroom-png-442aff244418864c6517431683640045-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -30027,13 +29996,13 @@
     },
     {
       "id": "45",
-      "sku": "porcas-roda-by-10",
+      "sku": "espacado-by-10",
       "name": "Produtos",
       "brand": "s/\">Marcas",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 4,
-      "priceRaw": "R$4,00",
+      "price": 12.9,
+      "priceRaw": "R$12,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -30168,16 +30137,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Porcas Para Rodas Osso By Street por R$4,00. Faça seu pedido e pague-o online.",
+      "description": "Compre online Espaçador de Rolamentos Osso By Street. por R$12,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/d_891343-mlb73159576566_122023-c-1db1467892f449c02017430994768970-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/espacador_skate_your_face_silver_4727_2_6d316f4c9b6c46022ebebc02bdcdb2bd-02d643c02d4452fe1917430997280113-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/porca_independent_para_parafuso_central_3521_1_90688dca0284dd68888993d42f4ed266-01af9b3b9779cecf9317430993727764-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/arruelas_para_amortecedor_truck_6103_1_9223c6d814bb572c972d1bd68570c4b2-c00888db52c585943117430995479767-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -30188,13 +30157,144 @@
     },
     {
       "id": "46",
-      "sku": "abec11",
+      "sku": "pads-oss-reto-10-ver",
       "name": "Produtos",
-      "brand": "s/\">Marcas",
+      "brand": "black sheep",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 39.9,
-      "priceRaw": "R$39,90",
+      "price": 49.9,
+      "priceRaw": "R$49,90",
+      "variants": [
+        {
+          "id": "ordenar-por-pre-o-menor-ao-maior",
+          "name": "Ordenar por",
+          "value": "Preço: menor ao maior",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-pre-o-maior-ao-menor",
+          "name": "Ordenar por",
+          "value": "Preço: maior ao menor",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-a-z",
+          "name": "Ordenar por",
+          "value": "A - Z",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-z-a",
+          "name": "Ordenar por",
+          "value": "Z - A",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-novo-ao-mais-antigo",
+          "name": "Ordenar por",
+          "value": "Mais novo ao mais antigo",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-antigo-ao-mais-novo",
+          "name": "Ordenar por",
+          "value": "Mais antigo ao mais novo",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-vendidos",
+          "name": "Ordenar por",
+          "value": "Mais vendidos",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-destaque",
+          "name": "Ordenar por",
+          "value": "Destaque",
+          "available": true
+        },
+        {
+          "id": "variation-0-amarelo",
+          "name": "variation[0]",
+          "value": "Amarelo",
+          "available": true
+        },
+        {
+          "id": "variation-0-azul",
+          "name": "variation[0]",
+          "value": "Azul",
+          "available": true
+        },
+        {
+          "id": "variation-0-rosa",
+          "name": "variation[0]",
+          "value": "Rosa",
+          "available": true
+        },
+        {
+          "id": "variation-0-roxo",
+          "name": "variation[0]",
+          "value": "Roxo",
+          "available": true
+        },
+        {
+          "id": "variation-0-verde",
+          "name": "variation[0]",
+          "value": "Verde",
+          "available": true
+        },
+        {
+          "id": "variation-0-preto",
+          "name": "variation[0]",
+          "value": "Preto",
+          "available": true
+        },
+        {
+          "id": "variation-0-laranja",
+          "name": "variation[0]",
+          "value": "Laranja",
+          "available": true
+        },
+        {
+          "id": "variation-1-53mm",
+          "name": "variation[1]",
+          "value": "53MM",
+          "available": true
+        },
+        {
+          "id": "variation-0-149mm",
+          "name": "variation[0]",
+          "value": "149MM",
+          "available": true
+        }
+      ],
+      "description": "Descubra a Roda Iniciante Black Sheep 51mm, ideal para skatistas. Com dureza 90A e material PU, oferece controle e durabilidade. Compre agora!",
+      "specifications": {},
+      "images": [
+        {
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/captura-de-tela-2024-03-25-a-s-16-00-52-xg6rsx74id-bb9ee75dbe34a8be5a17430098077432-480-0.webp",
+          "alt": "Produtos",
+          "position": 1
+        },
+        {
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/jogo_de_rolamento_abec_13_1585_1_20180307161427-80ddc6e35b971cbae517430087153675-480-0.webp",
+          "alt": "Produtos",
+          "position": 2
+        }
+      ],
+      "available": true,
+      "sourceUrl": "https://www.ossoskateshop.com.br/produtos/page/46/",
+      "source": "Osso Skate Shop"
+    },
+    {
+      "id": "47",
+      "sku": "truck-int-t-bra-149MM",
+      "name": "Produtos",
+      "brand": "Intruder Trucks",
+      "category": "Acessórios",
+      "department": "produtos",
+      "price": 249.9,
+      "priceRaw": "R$249,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -30248,83 +30348,6 @@
           "id": "variation-0-149mm",
           "name": "variation[0]",
           "value": "149MM",
-          "available": true
-        }
-      ],
-      "description": "Compre online Rolamentos Abec 11 por R$39,90. Faça seu pedido e pague-o online.",
-      "specifications": {},
-      "images": [
-        {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/jogo_de_rolamento_abec_11_1583_1_20180307161408-34816c6e329b0bb92817430086717661-480-0.webp",
-          "alt": "Produtos",
-          "position": 1
-        },
-        {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/br-11134207-7r98o-m0yo3970qzwkfb-383346739183ff49aa17430085757519-480-0.webp",
-          "alt": "Produtos",
-          "position": 2
-        }
-      ],
-      "available": true,
-      "sourceUrl": "https://www.ossoskateshop.com.br/produtos/page/46/",
-      "source": "Osso Skate Shop"
-    },
-    {
-      "id": "47",
-      "sku": "kit-prot-importado-mentex-p",
-      "name": "Produtos",
-      "brand": "Mentex",
-      "category": "Acessórios",
-      "department": "produtos",
-      "price": 169.9,
-      "priceRaw": "R$169,90",
-      "variants": [
-        {
-          "id": "ordenar-por-pre-o-menor-ao-maior",
-          "name": "Ordenar por",
-          "value": "Preço: menor ao maior",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-pre-o-maior-ao-menor",
-          "name": "Ordenar por",
-          "value": "Preço: maior ao menor",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-a-z",
-          "name": "Ordenar por",
-          "value": "A - Z",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-z-a",
-          "name": "Ordenar por",
-          "value": "Z - A",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-novo-ao-mais-antigo",
-          "name": "Ordenar por",
-          "value": "Mais novo ao mais antigo",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-antigo-ao-mais-novo",
-          "name": "Ordenar por",
-          "value": "Mais antigo ao mais novo",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-vendidos",
-          "name": "Ordenar por",
-          "value": "Mais vendidos",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-destaque",
-          "name": "Ordenar por",
-          "value": "Destaque",
           "available": true
         },
         {
@@ -30424,16 +30447,16 @@
           "available": true
         }
       ],
-      "description": "Garanta a segurança dos pequenos com o Kit Proteção Infantil Mentex! Ideal para skate, bicicleta e patins. Compre agora e aproveite a diversão!",
+      "description": "Compre online Truck Intruder Trucks Pro Series II 149MM Polido High por R$249,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/img_0393-8ec1ecbc1af9faf8ec17183346039974-1024-1024-acf75c883f1fc79cc517598396424644-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/36c424408c-a2e2af41ec3ea3c6c517829099912218-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/img_9266-09391539cf45203a4517405772345041-1024-1024-e282e67fc33fca5a5317429298607664-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/kit_de_protecao_vertical_pro_infantil_juvenil_adulto_6866_1_fcd8f49eec47b6fa4f48596e72764454-b1af6bb01ee1d151a817429911899385-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -30444,13 +30467,13 @@
     },
     {
       "id": "48",
-      "sku": "amortece-hard-inde-92",
+      "sku": "parafusos-b-she-",
       "name": "Produtos",
-      "brand": "Independent Trucks",
+      "brand": "Black Sheep",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 109.9,
-      "priceRaw": "R$109,90",
+      "price": 34.9,
+      "priceRaw": "R$34,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -30513,16 +30536,16 @@
           "available": true
         }
       ],
-      "description": "Experimente o Amortecedor Independent 92 Hard Blue, projetado para skatistas que buscam desempenho e conforto. Melhore suas manobras e compre já!",
+      "description": "Descubra o Parafuso de Base Black Sheep, ideal para montagens seguras e práticas. Adquira já o seu e facilite seus projetos de bricolagem!",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/amortecedores-independent-cylinder-92a1-6db0f828c4c0fc98a016867682818498-1024-1024-a466de640895be3e1917689998509173-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/prancheta-1-copiar-321-f508f8db940baf6b5916808113562531-1024-1024-414aa61e5f2657c77a17425897699170-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/d_nq_np_903389-mlb51622329382_092022-o-3cc370170616f1f3ad17424976385745-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/6-faea35bf380e1091ba17091562390366-1024-1024-8236b1a97d0b3dd73a17689998727305-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -30533,13 +30556,13 @@
     },
     {
       "id": "49",
-      "sku": "roda-spi-burne-55mm",
+      "sku": "rolament-abec-1",
       "name": "Produtos",
-      "brand": "Spitfire Wheels",
+      "brand": "s/\">Marcas",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 329.9,
-      "priceRaw": "R$329,90",
+      "price": 52.9,
+      "priceRaw": "R$52,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -30606,24 +30629,18 @@
           "name": "variation[0]",
           "value": "139MM",
           "available": true
-        },
-        {
-          "id": "variation-0-57mm",
-          "name": "variation[0]",
-          "value": "57MM",
-          "available": true
         }
       ],
-      "description": "Compre online Roda Spitfire Burners 55mm. por R$329,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Rolamento Black Sheep Abec 15 por R$52,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/ruedas-spitfire-burned-55mm-1-1112d79eb5be4e3bdf17440338349808-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/24966958_1-f37886993acce9438717424079131735-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/spt-nnw-001-ctdskcbpem-e2a9da3c800970da8417423285108557-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/rolamento_element_trinity_rasta_4281_2_20200630135947-ac9d986eaf89b7aefa17423938902570-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -30634,13 +30651,13 @@
     },
     {
       "id": "50",
-      "sku": "roda-nex-skate-sam-55mm",
+      "sku": "parafuso--base-black-s-",
       "name": "Produtos",
-      "brand": "Next Skateboard",
+      "brand": "Black Sheep",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 99.9,
-      "priceRaw": "R$99,90",
+      "price": 18.9,
+      "priceRaw": "R$18,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -30691,6 +30708,12 @@
           "available": true
         },
         {
+          "id": "variation-0-57mm",
+          "name": "variation[0]",
+          "value": "57MM",
+          "available": true
+        },
+        {
           "id": "variation-0-55mm",
           "name": "variation[0]",
           "value": "55MM",
@@ -30715,16 +30738,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Roda Next Skate Samurai 55mm 100A por R$99,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Parafuso de Base Black Sheep Allen Porca 10mm por R$18,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/roda-next-55mm-aafbd30dcc9170a54517804031212052-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/parafuso-de-base-black-sheep-skate-2cd722b8fb5c25b4f417157945475743-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/roda-next-54mm-8f92a943d10bd6196e17804030835796-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/r-msk-nw-57-1-8vvxa3uyo0-33f268b255e731c80317772936205695-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -30735,13 +30758,13 @@
     },
     {
       "id": "51",
-      "sku": "rolamento-Red Bones-bearings.bones",
+      "sku": "rolamento-Mini Logo.mini",
       "name": "Produtos",
-      "brand": "Bones Bearings",
+      "brand": "Mini Logo",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 229.9,
-      "priceRaw": "R$229,90",
+      "price": 189.9,
+      "priceRaw": "R$189,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -30858,16 +30881,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Rolamento Reds Bones Bearings por R$229,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Rolamentos Mini Logo por R$189,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/rolamentos_importado_reds_bones_original_309_1_e89365ec75ccce9dfd1c459b57763d85-c5aca82c870554997e17441359047266-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/4-806907068262b7235e17090452745187-1024-1024-3ffa05f466f26e1c3d17828277206529-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/roda-amarela-lisa-aab1c9c88fa53b4e7717436245220439-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/rolamento-everlong-1-829cf21ed248c5dd8217613058666685-1024-1024-603b56c6dd55a774e317625475232443-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -30878,13 +30901,13 @@
     },
     {
       "id": "52",
-      "sku": "shp-nine-wallace-8.125",
+      "sku": "shape-map-bake-reynolds-animals-8.25",
       "name": "Produtos",
-      "brand": "Nineclouds",
+      "brand": "Baker Skateboards",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 339.9,
-      "priceRaw": "R$339,90",
+      "price": 389.9,
+      "priceRaw": "R$389,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -30935,16 +30958,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Shape Maple Nineclouds Pro Model Wallace Gabriel 8.125 por R$339,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Shape Maple Baker Reyolds 8.25 por R$389,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shape-wallace-gabriel-8-1-f0cf214d6141f9a13417957001276719-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shape-baker-reynolds-0d2c81e61ad19cde6517647990242217-1024-1024-46ad1f4e854ca1554917957150117811-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shape-nineclouds-gian-naccarato-8-1-7f40874d0f0f8e5e8117956976648536-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/dices-8-25-8-0-5ea935c3c337a4874d17957120256000-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -30955,13 +30978,13 @@
     },
     {
       "id": "53",
-      "sku": "skate-com-b-she-onepiece",
+      "sku": "rolamento-rolamento-eleme-Thriftwood",
       "name": "Produtos",
-      "brand": "Black Sheep",
+      "brand": "element",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 259.9,
-      "priceRaw": "R$259,90",
+      "price": 99.9,
+      "priceRaw": "R$99,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -31012,16 +31035,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Skate Completo Semi Profissional Black Sheep One Piece por R$259,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Rolamento Element Thriftwood por R$99,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_s9kekbs9kekbs9ke-71602c91abcb4719f817920742474982-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/element-thriftwood-783e8074ee0c80101017926791064732-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_z6fo9uz6fo9uz6fo-20921dc42ffe957c3417920740655253-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lixa-primitive-notorious-299bab1ecde19472c117926774391994-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -31032,13 +31055,13 @@
     },
     {
       "id": "54",
-      "sku": "skate-com-DGK-teddy-7,75",
+      "sku": "shape-maple-liso-made-7.5",
       "name": "Produtos",
-      "brand": "DGK",
+      "brand": "s/\">Marcas",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 449.9,
-      "priceRaw": "R$449,90",
+      "price": 219.9,
+      "priceRaw": "R$219,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -31089,16 +31112,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Skate Completo DGK Teddy Bear 7.75 por R$449,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Shape Liso Maple 7.5 por R$219,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/montado-dgk-jason-dbf68d00ad0b4501eb17677992409082-1024-1024-df8ae6875e06e6fcb517914801533653-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_hc7ox1hc7ox1hc7o-c43aa55cdce21e16f717915688178408-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_21dy2w21dy2w21dy-5bd0fd2503fb228bf817900201194536-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lixa-ripndip-cat-dedo-a3d67d7d6872ea5de917914844131580-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -31109,13 +31132,13 @@
     },
     {
       "id": "55",
-      "sku": "truck-ess-144mm",
+      "sku": "roda-emex-53mm-blue-conica",
       "name": "Produtos",
-      "brand": "Essência Trucks",
+      "brand": "Emex Wheels",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 249.9,
-      "priceRaw": "R$249,90",
+      "price": 149.9,
+      "priceRaw": "R$149,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -31166,16 +31189,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Truck Essência Silver Central Hollow 144mm por R$249,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Roda Emex 53mm Blue Cônica 55D por R$149,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/photoroom_20250205_152526-c3dfb81e6001e7517117387799866432-1024-1024-a10d3aaa36af5dd7ab17867344508086-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/roda-emex-53mm-azul-1-7a8e7e260f679fbfa617876646522400-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/skate-primitive-dirty-p-7a71f35ec35d51ce8817867311109519-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/roda-emex-55mm-vermelha-07457b82b580194f4a17876607519001-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -31186,13 +31209,13 @@
     },
     {
       "id": "56",
-      "sku": "shape-map-plan-b-lil-torey-8.0",
+      "sku": "lixa-milk-ossos",
       "name": "Produtos",
-      "brand": "Plan B",
+      "brand": "Milk Skateboards",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 359.9,
-      "priceRaw": "R$359,90",
+      "price": 59.9,
+      "priceRaw": "R$59,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -31243,16 +31266,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Shape Maple Plan B Lil' Buddies Torey Pudwill 8.0 por R$359,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Lixa Emborrachada Milk Osso por R$59,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/plan-b-lil-buddies-pudwill-8-0-deck-01-b2fad401102a872cfb17842934163882-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lixa-milk-ossos-cec962c44411b2f24817847489598776-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/skate-infantil-mais-skate-completo-stitch-083bd03d56a8f328d517840318195192-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_pu02f5pu02f5pu02-64af9faa7793e5d5f117847300806629-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -31263,7 +31286,161 @@
     },
     {
       "id": "57",
-      "sku": "lixa-emb-smokebear",
+      "sku": "truck-lyons-139-verde",
+      "name": "Produtos",
+      "brand": "Lyons skateboards",
+      "category": "Acessórios",
+      "department": "produtos",
+      "price": 149.9,
+      "priceRaw": "R$149,90",
+      "variants": [
+        {
+          "id": "ordenar-por-pre-o-menor-ao-maior",
+          "name": "Ordenar por",
+          "value": "Preço: menor ao maior",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-pre-o-maior-ao-menor",
+          "name": "Ordenar por",
+          "value": "Preço: maior ao menor",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-a-z",
+          "name": "Ordenar por",
+          "value": "A - Z",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-z-a",
+          "name": "Ordenar por",
+          "value": "Z - A",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-novo-ao-mais-antigo",
+          "name": "Ordenar por",
+          "value": "Mais novo ao mais antigo",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-antigo-ao-mais-novo",
+          "name": "Ordenar por",
+          "value": "Mais antigo ao mais novo",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-vendidos",
+          "name": "Ordenar por",
+          "value": "Mais vendidos",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-destaque",
+          "name": "Ordenar por",
+          "value": "Destaque",
+          "available": true
+        }
+      ],
+      "description": "Compre online Truck Lyons Profissional 139mm Mid Hollow Verde por R$149,90. Faça seu pedido e pague-o online.",
+      "specifications": {},
+      "images": [
+        {
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_9d8hln9d8hln9d8h-154709f9be757ae0a317817070146109-480-0.webp",
+          "alt": "Produtos",
+          "position": 1
+        },
+        {
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/design-sem-nome-9a4620c9710505473b17765455245535-480-0-915faea3785554b87117816212055219-480-0.webp",
+          "alt": "Produtos",
+          "position": 2
+        }
+      ],
+      "available": false,
+      "sourceUrl": "https://www.ossoskateshop.com.br/produtos/page/57/",
+      "source": "Osso Skate Shop"
+    },
+    {
+      "id": "58",
+      "sku": "roda-bs-fund-53mm",
+      "name": "Produtos",
+      "brand": "black sheep",
+      "category": "Acessórios",
+      "department": "produtos",
+      "price": 139.9,
+      "priceRaw": "R$139,90",
+      "variants": [
+        {
+          "id": "ordenar-por-pre-o-menor-ao-maior",
+          "name": "Ordenar por",
+          "value": "Preço: menor ao maior",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-pre-o-maior-ao-menor",
+          "name": "Ordenar por",
+          "value": "Preço: maior ao menor",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-a-z",
+          "name": "Ordenar por",
+          "value": "A - Z",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-z-a",
+          "name": "Ordenar por",
+          "value": "Z - A",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-novo-ao-mais-antigo",
+          "name": "Ordenar por",
+          "value": "Mais novo ao mais antigo",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-antigo-ao-mais-novo",
+          "name": "Ordenar por",
+          "value": "Mais antigo ao mais novo",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-mais-vendidos",
+          "name": "Ordenar por",
+          "value": "Mais vendidos",
+          "available": true
+        },
+        {
+          "id": "ordenar-por-destaque",
+          "name": "Ordenar por",
+          "value": "Destaque",
+          "available": true
+        }
+      ],
+      "description": "Compre online Roda Black Sheep Fundida 53mm 102a por R$139,90. Faça seu pedido e pague-o online.",
+      "specifications": {},
+      "images": [
+        {
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/roda-black-sheep-fundida-53mm-102a-e7b015fba61a104ded17139882159243-1024-1024-08d126b9614f5fda0317810958527382-480-0.webp",
+          "alt": "Produtos",
+          "position": 1
+        },
+        {
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/36-min-ec8abef51d2f26dd7717810310899233-480-0.webp",
+          "alt": "Produtos",
+          "position": 2
+        }
+      ],
+      "available": false,
+      "sourceUrl": "https://www.ossoskateshop.com.br/produtos/page/58/",
+      "source": "Osso Skate Shop"
+    },
+    {
+      "id": "59",
+      "sku": "lixa-emb-logo-verm",
       "name": "Produtos",
       "brand": "Grizzly Griptape",
       "category": "Acessórios",
@@ -31320,165 +31497,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Lixa Emborrachada Grizzly Smoke Bear por R$85,00. Faça seu pedido e pague-o online.",
+      "description": "Compre online Lixa Emborrachada Grizzly Logo Red por R$85,00. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/grizzly-urso-1107a0cc7125c33a2217815488859989-480-0.webp",
-          "alt": "Produtos",
-          "position": 1
-        }
-      ],
-      "available": false,
-      "sourceUrl": "https://www.ossoskateshop.com.br/produtos/page/57/",
-      "source": "Osso Skate Shop"
-    },
-    {
-      "id": "58",
-      "sku": "parafuso--base-black-3mm",
-      "name": "Produtos",
-      "brand": "Black Sheep",
-      "category": "Acessórios",
-      "department": "produtos",
-      "price": 29.9,
-      "priceRaw": "R$29,90",
-      "variants": [
-        {
-          "id": "ordenar-por-pre-o-menor-ao-maior",
-          "name": "Ordenar por",
-          "value": "Preço: menor ao maior",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-pre-o-maior-ao-menor",
-          "name": "Ordenar por",
-          "value": "Preço: maior ao menor",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-a-z",
-          "name": "Ordenar por",
-          "value": "A - Z",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-z-a",
-          "name": "Ordenar por",
-          "value": "Z - A",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-novo-ao-mais-antigo",
-          "name": "Ordenar por",
-          "value": "Mais novo ao mais antigo",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-antigo-ao-mais-novo",
-          "name": "Ordenar por",
-          "value": "Mais antigo ao mais novo",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-vendidos",
-          "name": "Ordenar por",
-          "value": "Mais vendidos",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-destaque",
-          "name": "Ordenar por",
-          "value": "Destaque",
-          "available": true
-        }
-      ],
-      "description": "Compre online Parafuso de Base Black Sheep 30mm Longo Allen Porca 10mm por R$29,90. Faça seu pedido e pague-o online.",
-      "specifications": {},
-      "images": [
-        {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/parafuso-de-base-black-sheep-2-25_-longo-58de2698f09818fd4917568369032910-1024-1024-700c6656a321c9628e17803350127778-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/grizzly-vermelha-d61c712369455ee21717792946214661-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/photoroom_20260514_140455-713292fc20eabcc6b517787788534551-1024-1024-dfe0cc78163d19e66817803257124357-480-0.webp",
-          "alt": "Produtos",
-          "position": 2
-        }
-      ],
-      "available": false,
-      "sourceUrl": "https://www.ossoskateshop.com.br/produtos/page/58/",
-      "source": "Osso Skate Shop"
-    },
-    {
-      "id": "59",
-      "sku": "skate-in-personagens-1",
-      "name": "Produtos",
-      "brand": "Mais Skate",
-      "category": "Acessórios",
-      "department": "produtos",
-      "price": 239.9,
-      "priceRaw": "R$239,90",
-      "variants": [
-        {
-          "id": "ordenar-por-pre-o-menor-ao-maior",
-          "name": "Ordenar por",
-          "value": "Preço: menor ao maior",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-pre-o-maior-ao-menor",
-          "name": "Ordenar por",
-          "value": "Preço: maior ao menor",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-a-z",
-          "name": "Ordenar por",
-          "value": "A - Z",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-z-a",
-          "name": "Ordenar por",
-          "value": "Z - A",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-novo-ao-mais-antigo",
-          "name": "Ordenar por",
-          "value": "Mais novo ao mais antigo",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-antigo-ao-mais-novo",
-          "name": "Ordenar por",
-          "value": "Mais antigo ao mais novo",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-mais-vendidos",
-          "name": "Ordenar por",
-          "value": "Mais vendidos",
-          "available": true
-        },
-        {
-          "id": "ordenar-por-destaque",
-          "name": "Ordenar por",
-          "value": "Destaque",
-          "available": true
-        }
-      ],
-      "description": "Compre online Skate Completo Semi Profissional Personagens por R$239,90. Faça seu pedido e pague-o online.",
-      "specifications": {},
-      "images": [
-        {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/956f6084-04be-4265-b4ae-73e5bc7b7105-ad77678570d3edffc417867275656011-480-0.webp",
-          "alt": "Produtos",
-          "position": 1
-        },
-        {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/7507534973_1_xlarge-020c70b614828489a317781593569956-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/img_0406-c334dda23c303f694e17568369818021-1024-1024-3b23ab4408c8f3c24d17792892190134-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -31489,13 +31517,13 @@
     },
     {
       "id": "60",
-      "sku": "skate-com-b-she-pac",
+      "sku": "tenis-tes-fus-black-41",
       "name": "Produtos",
-      "brand": "Black Sheep",
+      "brand": "Tesla",
       "category": "Acessórios",
       "department": "produtos",
-      "price": 259.9,
-      "priceRaw": "R$259,90",
+      "price": 399.9,
+      "priceRaw": "R$399,90",
       "variants": [
         {
           "id": "ordenar-por-pre-o-menor-ao-maior",
@@ -31546,16 +31574,16 @@
           "available": true
         }
       ],
-      "description": "Compre online Skate Completo Semi Profissional Black Sheep Pac Man por R$259,90. Faça seu pedido e pague-o online.",
+      "description": "Compre online Tênis Tesla Fusion All Black por R$399,90. Faça seu pedido e pague-o online.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/skate-black-sheep-pac-man-befac42bd394a3cab417737589504213-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shopping-44a743a53239a3d85617749790545337-480-0.webp",
           "alt": "Produtos",
           "position": 1
         },
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/img_9488-d8d6fedbd0d353a35e17556516902368-1024-1024-a091307673f717b0c917736679464258-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/465-tesla_1600x1600fill_ffffff-65c3ab44ead3d2140317749783118224-480-0.webp",
           "alt": "Produtos",
           "position": 2
         }
@@ -44809,13 +44837,13 @@
     },
     {
       "id": "rolamentos-black-sheep-black",
-      "sku": "rolamento-rolamento-eleme-oeetr-.black",
+      "sku": "rolamento-bronson-g2",
       "name": "Rolamentos Black Sheep Black",
-      "brand": "element",
+      "brand": "Bronson",
       "category": "Rolamentos",
       "department": "produtos",
-      "price": 99.9,
-      "priceRaw": "R$99,90",
+      "price": 189.9,
+      "priceRaw": "R$189,90",
       "discountPercent": 0,
       "discountPercentRaw": "0% OFF",
       "variants": [],
@@ -44823,7 +44851,7 @@
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/element-black-2_1600x1600fill_ffffff-b341818d049a517ca917756773680012-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/rolamento-bronson-g21-c9ec5826a714cfa42516866847925269-1024-1024-858ee11e373977371b17846550408099-480-0.webp",
           "alt": "Rolamentos Black Sheep Black",
           "position": 1
         },
