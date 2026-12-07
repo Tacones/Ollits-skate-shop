@@ -1,4 +1,5 @@
 import supplierCatalog from './import/supplier-catalog.json' with { type: 'json' };
+import externalProducts from './import/external-products.json' with { type: 'json' };
 import type { Product, ProductCategory, ProductImage } from './catalog-schema.ts';
 import { supplierBrands } from './brands.ts';
 
@@ -94,9 +95,13 @@ function normalizeProduct(product: Product): Product {
 }
 
 /** Canonical dataset. The checked-in snapshot is supplier-sourced; future refreshes use the live importer. */
-export const products = (supplierCatalog.products as Product[])
+const supplierProducts = (supplierCatalog.products as Product[])
   .filter((product) => product.name.trim().toLowerCase() !== 'produtos')
   .map(normalizeProduct);
+
+const externalCatalogProducts = (externalProducts as Product[]).map(normalizeProduct);
+
+export const products = [...supplierProducts, ...externalCatalogProducts];
 
 export const featuredProducts = products.filter((product) => product.available);
 

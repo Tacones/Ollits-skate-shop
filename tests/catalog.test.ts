@@ -14,7 +14,11 @@ test('supplier products keep stable ids and valid monetary fields', () => {
   assert.equal(ids.size, products.length);
   assert.ok(products.every((product) => product.price >= 0));
   assert.ok(products.every((product) => product.promotionalPrice === undefined || product.promotionalPrice >= 0));
-  assert.ok(products.every((product) => product.source === 'Osso Skate Shop'));
+  assert.ok(products.every((product) => product.source === 'Osso Skate Shop' || product.source === 'AliExpress'));
+  const thunder = products.find((product) => product.id === 'ali-1005010137378186-thunder-truck');
+  assert.equal(thunder?.source, 'AliExpress');
+  assert.equal(thunder?.brand, 'Thunder');
+  assert.equal(thunder?.category, 'Trucks');
 });
 
 test('effective product price prefers a promotional price and falls back to regular price', () => {

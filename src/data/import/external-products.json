@@ -1,0 +1,57 @@
+[
+  {
+    "id": "ali-1005010137378186-thunder-truck",
+    "sku": "AE-1005010137378186",
+    "name": "Truck Thunder 5.25 para Skate 8–8.25",
+    "brand": "Thunder",
+    "category": "Trucks",
+    "department": "skate",
+    "price": 201.33,
+    "priceRaw": "R$ 201,33",
+    "promotionalPrice": 176.45,
+    "promotionalPriceRaw": "R$ 176,45",
+    "discountPercent": 12,
+    "discountPercentRaw": "12% OFF",
+    "variants": [
+      {
+        "id": "147mm",
+        "name": "Medida",
+        "value": "147 mm",
+        "available": true
+      },
+      {
+        "id": "148mm",
+        "name": "Medida",
+        "value": "148 mm",
+        "available": true
+      }
+    ],
+    "description": "Truck Thunder de 5,25 polegadas para shapes de skate entre 8 e 8,25 polegadas, com construção em liga de alumínio e conjunto de rolamentos e parafusos em aço cromado. Escolha entre 147 mm e 148 mm.",
+    "specifications": {
+      "Marca": "Thunder",
+      "Medidas": "147 mm e 148 mm",
+      "Indicação": "Shapes de 8 a 8,25 polegadas",
+      "Material informado no anúncio": "Liga de alumínio"
+    },
+    "images": [
+      {
+        "src": "https://ae-pic-a1.aliexpress-media.com/kf/S5df76511197b47d7a69b298c7c2d81e0D.jpg",
+        "alt": "Truck Thunder para skate — vista principal",
+        "position": 1
+      },
+      {
+        "src": "https://ae-pic-a1.aliexpress-media.com/kf/Sf05767824b274c28b6fc4bcf694319d6E.jpg",
+        "alt": "Truck Thunder para skate — variação de medida",
+        "position": 2
+      },
+      {
+        "src": "https://ae-pic-a1.aliexpress-media.com/kf/S23176f441df5450c99906f8d296821c2K.jpg",
+        "alt": "Truck Thunder para skate — imagem adicional",
+        "position": 3
+      }
+    ],
+    "available": true,
+    "sourceUrl": "https://pt.aliexpress.com/item/1005010137378186.html",
+    "source": "AliExpress"
+  }
+]

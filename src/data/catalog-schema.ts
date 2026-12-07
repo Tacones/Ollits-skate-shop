@@ -36,7 +36,7 @@ export type Product = {
   available: boolean;
   stock?: number;
   sourceUrl?: string;
-  source: 'Osso Skate Shop';
+  source: 'Osso Skate Shop' | 'AliExpress';
 };
 
 /** UI taxonomy retained for the existing builder/catalog navigation. */
