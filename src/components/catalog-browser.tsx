@@ -22,6 +22,11 @@ export function CatalogBrowser({ initialCategory = 'Todos' }: { initialCategory?
 
   const brands = useMemo(() => ['Todas as marcas', ...Array.from(new Set(products.map((p) => p.brand).filter((value): value is string => Boolean(value))).values()).sort((a, b) => a.localeCompare(b, 'pt-BR'))], []);
 
+  const quickBrandOptions = useMemo(() => {
+    if (category !== 'Tênis' && category !== 'Vestuário') return [];
+    return Array.from(new Set(products.filter((product) => product.category === category).map((product) => product.brand).filter((value): value is string => Boolean(value)))).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  }, [category]);
+
   const filteredProducts = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase('pt-BR');
     const result = products.filter((product) => {
@@ -54,6 +59,12 @@ export function CatalogBrowser({ initialCategory = 'Todos' }: { initialCategory?
           <option value="relevance">Relevância</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome A–Z</option>
         </select>
       </div>
+      {quickBrandOptions.length > 0 ? <div className="mb-6 border-y border-black/15 py-4" aria-label="Filtrar rapidamente por marca">
+        <div className="mb-3 flex items-center justify-between gap-3"><p className="text-[10px] font-black uppercase tracking-widest">Filtrar por marca</p><span className="text-[9px] font-bold uppercase text-black/45">{quickBrandOptions.length} marcas</span></div>
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          {['Todas as marcas', ...quickBrandOptions].map((item) => <button key={item} type="button" onClick={() => setBrand(item)} className={`shrink-0 rounded-full border border-black px-4 py-2 text-[10px] font-black uppercase transition ${brand === item ? 'bg-black text-white' : 'bg-white text-black hover:bg-[var(--accent)] hover:text-white'}`} aria-pressed={brand === item}>{item}</button>)}
+        </div>
+      </div> : null}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2" aria-label="Filtrar por categoria">
           {categoryLabels.map((item) => <button key={item} type="button" onClick={() => setCategory(item)} className={`border border-black px-3 py-2 text-[10px] font-black uppercase transition ${category === item ? 'bg-[var(--accent)] text-white' : 'bg-white text-black hover:bg-black hover:text-white'}`} aria-pressed={category === item}>{item}</button>)}
