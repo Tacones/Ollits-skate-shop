@@ -62,17 +62,17 @@ export function CatalogBrowser({ initialCategory = 'Todos', showCategoryFilters 
       {quickBrandOptions.length > 0 ? <div className="mb-6 border-y border-black/15 py-4" aria-label="Filtrar rapidamente por marca">
         <div className="mb-3 flex items-center justify-between gap-3"><p className="text-[10px] font-black uppercase tracking-widest">Filtrar por marca</p><span className="text-[9px] font-bold uppercase text-black/45">{quickBrandOptions.length} marcas</span></div>
         <div className="flex gap-2 overflow-x-auto pb-1">
-          {['Todas as marcas', ...quickBrandOptions].map((item) => <button key={item} type="button" onClick={() => setBrand(item)} className={`shrink-0 rounded-full border border-black px-4 py-2 text-[10px] font-black uppercase transition ${brand === item ? 'bg-black text-white' : 'bg-white text-black hover:bg-[var(--accent)] hover:text-white'}`} aria-pressed={brand === item}>{item}</button>)}
+          {['Todas as marcas', ...quickBrandOptions].map((item) => <button key={item} type="button" onClick={() => setBrand(item)} className={`filter-chip shrink-0 rounded-full border border-black px-4 py-2 text-[10px] font-black uppercase transition ${brand === item ? 'bg-black text-white' : 'bg-white text-black hover:bg-[var(--accent)] hover:text-white'}`} aria-pressed={brand === item}>{item}</button>)}
         </div>
       </div> : null}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         {showCategoryFilters ? <div className="flex flex-wrap gap-2" aria-label="Filtrar por categoria">
-          {categoryLabels.map((item) => <button key={item} type="button" onClick={() => setCategory(item)} className={`border border-black px-3 py-2 text-[10px] font-black uppercase transition ${category === item ? 'bg-[var(--accent)] text-white' : 'bg-white text-black hover:bg-black hover:text-white'}`} aria-pressed={category === item}>{item}</button>)}
+          {categoryLabels.map((item) => <button key={item} type="button" onClick={() => setCategory(item)} className={`filter-chip border border-black px-3 py-2 text-[10px] font-black uppercase transition ${category === item ? 'bg-[var(--accent)] text-white' : 'bg-white text-black hover:bg-black hover:text-white'}`} aria-pressed={category === item}>{item}</button>)}
         </div> : <p className="text-[10px] font-black uppercase tracking-widest text-[var(--accent)]">Categoria: {category}</p>}
         <label className="flex items-center gap-2 text-[10px] font-bold uppercase"><input type="checkbox" checked={availability} onChange={(event) => setAvailability(event.target.checked)} className="accent-[var(--accent)]" /> Apenas disponíveis</label>
       </div>
       <div className="mb-4 flex items-center justify-between border-b border-black pb-3"><p className="text-[10px] font-black uppercase tracking-widest">{filteredProducts.length} {filteredProducts.length === 1 ? 'produto encontrado' : 'produtos encontrados'}</p><button onClick={() => { setQuery(''); setCategory('Todos'); setBrand('Todas as marcas'); setAvailability(false); setSort('relevance'); }} className="text-[10px] font-bold uppercase underline">Limpar filtros</button></div>
-      {filteredProducts.length === 0 ? <div className="border border-black bg-white p-8"><p className="text-xs font-black uppercase tracking-widest">Nenhum resultado</p><p className="mt-3 text-sm text-black/65">Tente outro termo ou remova algum filtro.</p></div> : <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div>}
+      {filteredProducts.length === 0 ? <div className="border border-black bg-white p-8"><p className="text-xs font-black uppercase tracking-widest">Nenhum resultado</p><p className="mt-3 text-sm text-black/65">Tente outro termo ou remova algum filtro.</p></div> : <div key={`${category}-${brand}-${query}-${sort}-${availability}`} className="catalog-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div>}
     </section>
   );
 }

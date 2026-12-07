@@ -46,5 +46,5 @@ const structuredData = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="pt-BR"><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><CartProvider><Header/><main>{children}</main><Footer/><WhatsAppFloat/></CartProvider></body></html>;
+  return <html lang="pt-BR"><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><CartProvider><Header/><main className="page-transition">{children}</main><Footer/><WhatsAppFloat/></CartProvider></body></html>;
 }
