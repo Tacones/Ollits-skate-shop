@@ -94,14 +94,37 @@ function normalizeProduct(product: Product): Product {
   return { ...product, brand, category, images: normalizedImages };
 }
 
+function isCatalogPlaceholder(product: Product) {
+  const name = product.name.trim().toLocaleLowerCase('pt-BR');
+  return name === 'produtos' || name === 'descri&ccedil;&atilde;o' || name === 'descrição';
+}
+
+function deduplicateProducts(catalog: Product[]) {
+  const seen = new Set<string>();
+  return catalog.filter((product) => {
+    const variantKey = product.variants.map((variant) => `${variant.name}:${variant.value}`).sort().join('|');
+    const key = [
+      product.name.trim().toLocaleLowerCase('pt-BR'),
+      product.brand?.trim().toLocaleLowerCase('pt-BR') || '',
+      product.category,
+      product.price,
+      product.promotionalPrice ?? '',
+      variantKey,
+    ].join('|');
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 /** Canonical dataset. The checked-in snapshot is supplier-sourced; future refreshes use the live importer. */
 const supplierProducts = (supplierCatalog.products as Product[])
-  .filter((product) => product.name.trim().toLowerCase() !== 'produtos')
+  .filter((product) => !isCatalogPlaceholder(product))
   .map(normalizeProduct);
 
 const externalCatalogProducts = (externalProducts as Product[]).map(normalizeProduct);
 
-export const products = [...supplierProducts, ...externalCatalogProducts];
+export const products = deduplicateProducts([...supplierProducts, ...externalCatalogProducts]);
 
 export const featuredProducts = products.filter((product) => product.available);
 
