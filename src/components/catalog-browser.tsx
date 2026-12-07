@@ -6,7 +6,7 @@ import { categories, products } from '@/data/products';
 
 const categoryLabels = ['Todos', ...categories] as const;
 
-export function CatalogBrowser({ initialCategory = 'Todos' }: { initialCategory?: (typeof categoryLabels)[number] }) {
+export function CatalogBrowser({ initialCategory = 'Todos', showCategoryFilters = true }: { initialCategory?: (typeof categoryLabels)[number]; showCategoryFilters?: boolean }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<(typeof categoryLabels)[number]>(initialCategory);
   const [brand, setBrand] = useState('Todas as marcas');
@@ -66,9 +66,9 @@ export function CatalogBrowser({ initialCategory = 'Todos' }: { initialCategory?
         </div>
       </div> : null}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2" aria-label="Filtrar por categoria">
+        {showCategoryFilters ? <div className="flex flex-wrap gap-2" aria-label="Filtrar por categoria">
           {categoryLabels.map((item) => <button key={item} type="button" onClick={() => setCategory(item)} className={`border border-black px-3 py-2 text-[10px] font-black uppercase transition ${category === item ? 'bg-[var(--accent)] text-white' : 'bg-white text-black hover:bg-black hover:text-white'}`} aria-pressed={category === item}>{item}</button>)}
-        </div>
+        </div> : <p className="text-[10px] font-black uppercase tracking-widest text-[var(--accent)]">Categoria: {category}</p>}
         <label className="flex items-center gap-2 text-[10px] font-bold uppercase"><input type="checkbox" checked={availability} onChange={(event) => setAvailability(event.target.checked)} className="accent-[var(--accent)]" /> Apenas disponíveis</label>
       </div>
       <div className="mb-4 flex items-center justify-between border-b border-black pb-3"><p className="text-[10px] font-black uppercase tracking-widest">{filteredProducts.length} {filteredProducts.length === 1 ? 'produto encontrado' : 'produtos encontrados'}</p><button onClick={() => { setQuery(''); setCategory('Todos'); setBrand('Todas as marcas'); setAvailability(false); setSort('relevance'); }} className="text-[10px] font-bold uppercase underline">Limpar filtros</button></div>

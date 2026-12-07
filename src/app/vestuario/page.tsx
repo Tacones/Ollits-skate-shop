@@ -1,4 +1,5 @@
 import { CatalogBrowser } from '@/components/catalog-browser';
+import { CategoryHero } from '@/components/category-hero';
 
 export const metadata = {
   title: 'Vestuário',
@@ -6,5 +7,5 @@ export const metadata = {
 };
 
 export default function VestuarioPage() {
-  return <main className="container-ollits py-12 md:py-20"><div className="mb-12 grid gap-8 border-b border-black pb-10 md:grid-cols-[1fr_280px] md:items-end"><div><p className="eyebrow text-[var(--accent)]">Ollits Skate Shop / roupas</p><h1 className="display mt-3 text-[clamp(5rem,12vw,9rem)] uppercase leading-[.72]">Vestuário.</h1></div><p className="text-sm leading-relaxed text-black/60">Peças para vestir a cultura do skate, com camisetas, bermudas, calças, moletons, bonés e mais.</p></div><CatalogBrowser initialCategory="Vestuário" /></main>;
+  return <main className="container-ollits py-10 md:py-16"><CategoryHero category="Vestuário" eyebrow="Ollits / identidade na rua" title="Vestuário." description="O skate também se expressa no que você veste. Peças para a sessão, para a rua e para carregar sua identidade sem esforço." detail="Camisetas, bermudas, moletons, bonés e mais." /><CatalogBrowser initialCategory="Vestuário" showCategoryFilters={false} /></main>;
 }

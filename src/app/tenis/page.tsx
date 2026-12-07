@@ -1,4 +1,5 @@
 import { CatalogBrowser } from '@/components/catalog-browser';
+import { CategoryHero } from '@/components/category-hero';
 
 export const metadata = {
   title: 'Tênis',
@@ -6,5 +7,5 @@ export const metadata = {
 };
 
 export default function TenisPage() {
-  return <main className="container-ollits py-12 md:py-20"><div className="mb-12 grid gap-8 border-b border-black pb-10 md:grid-cols-[1fr_280px] md:items-end"><div><p className="eyebrow text-[var(--accent)]">Ollits Skate Shop / calçados</p><h1 className="display mt-3 text-[clamp(5rem,12vw,9rem)] uppercase leading-[.72]">Tênis.</h1></div><p className="text-sm leading-relaxed text-black/60">Tênis para acompanhar sua sessão e o seu dia a dia, com modelos selecionados da nossa curadoria.</p></div><CatalogBrowser initialCategory="Tênis" /></main>;
+  return <main className="container-ollits py-10 md:py-16"><CategoryHero category="Tênis" eyebrow="Ollits / impacto e estilo" title="Tênis." description="Mais do que visual: um bom tênis acompanha impacto, aderência e horas de sessão. Aqui, o calçado entra no setup e na rotina." detail="Modelos selecionados para andar, viver e repetir." /><CatalogBrowser initialCategory="Tênis" showCategoryFilters={false} /></main>;
 }

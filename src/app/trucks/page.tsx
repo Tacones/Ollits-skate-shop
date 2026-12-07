@@ -1,4 +1,5 @@
 import { CatalogBrowser } from '@/components/catalog-browser';
+import { CategoryHero } from '@/components/category-hero';
 
 export const metadata = {
   title: 'Trucks',
@@ -6,5 +7,5 @@ export const metadata = {
 };
 
 export default function TrucksPage() {
-  return <main className="container-ollits py-12 md:py-20"><div className="mb-12 grid gap-8 border-b border-black pb-10 md:grid-cols-[1fr_280px] md:items-end"><div><p className="eyebrow text-[var(--accent)]">Ollits Skate Shop / trucks</p><h1 className="display mt-3 text-[clamp(5rem,12vw,9rem)] uppercase leading-[.72]">Trucks.</h1></div><p className="text-sm leading-relaxed text-black/60">Trucks e eixos para skate em diferentes medidas, marcas e estilos. Escolha o componente certo para o seu setup.</p></div><CatalogBrowser initialCategory="Trucks" /></main>;
+  return <main className="container-ollits py-10 md:py-16"><CategoryHero category="Trucks" eyebrow="Ollits / controle e resposta" title="Trucks." description="O truck é a ponte entre seu corpo e o shape. Ele define estabilidade, curva e a resposta do skate em cada manobra." detail="Escolha largura, altura e construção para o seu jeito de andar." /><CatalogBrowser initialCategory="Trucks" showCategoryFilters={false} /></main>;
 }
