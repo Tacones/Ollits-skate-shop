@@ -1,3 +1,49 @@
-import type { Metadata } from 'next'; import './globals.css'; import { Header } from '@/components/header'; import { Footer } from '@/components/footer'; import { CartProvider } from '@/components/cart-provider';
-export const metadata: Metadata={metadataBase:new URL('https://ollits-skate-shop-zeta.vercel.app'),title:'Ollits Skate Shop — seu próximo rolê começa aqui',description:'Shapes, trucks, rodas, rolamentos e cultura de rua. Monte seu setup na Ollits Skate Shop.',icons:{icon:'/ollits-logo.png'},openGraph:{title:'Ollits Skate Shop',description:'Equipamento e cultura para a próxima sessão.',images:['/ollits-logo.png']}};
-export default function RootLayout({children}:Readonly<{children:React.ReactNode}>){return <html lang="pt-BR"><body><CartProvider><Header/><main>{children}</main><Footer/></CartProvider></body></html>;}
+import type { Metadata } from 'next';
+import './globals.css';
+import { Header } from '@/components/header';
+import { Footer } from '@/components/footer';
+import { CartProvider } from '@/components/cart-provider';
+
+const siteUrl = 'https://ollits-skate-shop-zeta.vercel.app';
+const siteTitle = 'Ollits Skate Shop | Skates, shapes e acessórios';
+const siteDescription = 'Encontre shapes, skates completos, trucks, rodas, rolamentos, peças e roupas para montar seu próximo setup na Ollits Skate Shop.';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: { default: siteTitle, template: '%s | Ollits Skate Shop' },
+  description: siteDescription,
+  applicationName: 'Ollits Skate Shop',
+  keywords: ['skate shop', 'skateboard', 'shape', 'skate completo', 'trucks', 'rodas', 'rolamentos', 'acessórios para skate'],
+  authors: [{ name: 'Ollits Skate Shop' }],
+  creator: 'Ollits Skate Shop',
+  alternates: { canonical: '/' },
+  icons: { icon: '/ollits-logo.png' },
+  openGraph: {
+    type: 'website',
+    locale: 'pt_BR',
+    url: siteUrl,
+    siteName: 'Ollits Skate Shop',
+    title: siteTitle,
+    description: siteDescription,
+    images: [{ url: '/ollits-logo.png', alt: 'Ollits Skate Shop' }],
+  },
+  twitter: {
+    card: 'summary',
+    title: siteTitle,
+    description: siteDescription,
+    images: ['/ollits-logo.png'],
+  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
+};
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: 'Ollits Skate Shop', url: siteUrl, logo: `${siteUrl}/ollits-logo.png`, identifier: { '@type': 'PropertyValue', propertyID: 'CNPJ', value: '20.920.528/0001-96' } },
+    { '@type': 'WebSite', '@id': `${siteUrl}/#website`, name: 'Ollits Skate Shop', url: siteUrl, description: siteDescription, publisher: { '@id': `${siteUrl}/#organization` }, inLanguage: 'pt-BR' },
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="pt-BR"><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><CartProvider><Header/><main>{children}</main><Footer/></CartProvider></body></html>;
+}
