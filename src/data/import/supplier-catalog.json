@@ -2,7 +2,7 @@
   "source": "Osso Skate Shop",
   "sourceUrl": "https://www.ossoskateshop.com.br",
   "authorized": true,
-  "importedAt": "2026-12-07T16:34:21.178Z",
+  "importedAt": "2026-12-07T16:40:34.389Z",
   "importer": "scripts/import-osso-catalog.mjs",
   "products": [
     {
