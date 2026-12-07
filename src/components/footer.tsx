@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { supplierBrands } from '@/data/brands';
 import { BrandMark } from './brand-mark';
+import { whatsappUrl } from '@/lib/whatsapp';
 
 const partnerBrands = [...supplierBrands].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
@@ -10,7 +11,7 @@ export function Footer(){
     <div className="border-b border-black/10 bg-[#efede7]"><div className="container-ollits grid gap-8 py-10 text-sm md:grid-cols-4">
       <div><p className="eyebrow">Institucional</p><div className="mt-4 grid gap-2 text-black/65"><Link href="/quem-somos">Quem somos</Link><Link href="/culture">Nossa cultura</Link><Link href="/como-comprar">Como comprar</Link><Link href="/envio">Envio</Link></div></div>
       <div><p className="eyebrow">Ajuda</p><div className="mt-4 grid gap-2 text-black/65"><Link href="/trocas-e-devolucoes">Trocas e devoluções</Link><Link href="/privacidade">Política de privacidade</Link><Link href="/termos-de-uso">Termos de uso</Link><Link href="/carrinho">Minha sacola</Link></div></div>
-      <div><p className="eyebrow">Atendimento</p><div className="mt-4 grid gap-2 text-black/65"><p>Fale com a Ollits</p><p>Segunda a sexta · 9h às 18h</p><p>Resposta rápida sobre seu setup</p></div></div>
+      <div><p className="eyebrow">Atendimento</p><div className="mt-4 grid gap-2 text-black/65"><a href={whatsappUrl()} target="_blank" rel="noreferrer" className="font-black text-[var(--accent)] underline underline-offset-4">Fale com a Ollits no WhatsApp ↗</a><p>Segunda a sexta · 9h às 18h</p><p>Ajuda rápida para escolher seu setup</p></div></div>
       <div><p className="eyebrow">Pagamento e segurança</p><div className="mt-4 grid gap-2 text-black/65"><p>Pix e Mercado Pago</p><p>Cartão de crédito com checkout protegido</p><p>Ambiente com conexão segura (SSL)</p></div></div>
     </div></div>
     <div className="border-b border-black/10 bg-white py-5"><div className="container-ollits mb-3 flex items-center justify-between gap-4"><p className="eyebrow">Marcas do fornecedor e da nossa curadoria</p><span className="text-[9px] font-bold uppercase text-black/45">{partnerBrands.length} marcas</span></div><div className="marquee" aria-label="Marcas do fornecedor Osso Skate Shop"><div className="marquee-track">{[...partnerBrands, ...partnerBrands].map((brand, index) => <span key={`${brand}-${index}`}><BrandMark brand={brand} /></span>)}</div></div></div>
