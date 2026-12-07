@@ -6,7 +6,7 @@ const invalidImageUrls = new Set([
   'https://acdn-us.mitiendanube.com/tmp/stores/004/253/224/products/calca-orange-jeans-detalhe-costa-6381686a3c5afc72c217751394987782.png',
 ]);
 
-const apparelNamePattern = /\b(bermuda|blusa|boné|bone|camiseta|camisa|calça|calca|jaqueta|moletom|meia|chinelo|vestido|saia|shorts|gorro|bucket|regata|polo|colete|macacão|macacao)\b/i;
+const apparelNamePattern = /\b(bermuda|blusa|boné|bone|camiseta|camisa|calça|calca|jaqueta|moletom|meia|chinelo|vestido|saia|shorts|gorro|bucket|regata|polo|colete|macacão|macacao|cueca)\b/i;
 const footwearNamePattern = /^(tênis|tenis)\b/i;
 
 const verifiedFootwearImages: Record<string, string> = {
@@ -47,9 +47,12 @@ function normalizeProduct(product: Product): Product {
       : undefined;
 
   const verifiedImage = verifiedFootwearImages[product.name];
+  const apparelImages = apparelNamePattern.test(product.name) && images.length > 0
+    ? [images[images.length - 1]]
+    : images;
   const normalizedImages = verifiedImage
     ? [{ src: verifiedImage, alt: product.name, position: 0 }]
-    : images;
+    : apparelImages;
 
   const category = product.category === 'Acessórios' && footwearNamePattern.test(product.name)
     ? 'Tênis'
