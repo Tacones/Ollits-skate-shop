@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: '**.cloudfront.net' },
       { protocol: 'https', hostname: 'dcdn-us.mitiendanube.com' },
       { protocol: 'https', hostname: '**.mitiendanube.com' },
+      { protocol: 'https', hostname: 'ae-pic-a1.aliexpress-media.com' },
     ],
   },
 };
