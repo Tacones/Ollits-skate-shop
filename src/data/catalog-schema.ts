@@ -47,6 +47,7 @@ export const categories = [
   'Rolamentos',
   'Acessórios',
   'Vestuário',
+  'Tênis',
   'Skate Completo',
   'Longboard',
 ] as const;

@@ -6,7 +6,8 @@ const invalidImageUrls = new Set([
   'https://acdn-us.mitiendanube.com/tmp/stores/004/253/224/products/calca-orange-jeans-detalhe-costa-6381686a3c5afc72c217751394987782.png',
 ]);
 
-const apparelNamePattern = /\b(bermuda|blusa|boné|bone|camiseta|camisa|calça|calca|jaqueta|moletom|meia|tênis|tenis|chinelo|vestido|saia|shorts|gorro|bucket|regata|polo|colete|macacão|macacao)\b/i;
+const apparelNamePattern = /\b(bermuda|blusa|boné|bone|camiseta|camisa|calça|calca|jaqueta|moletom|meia|chinelo|vestido|saia|shorts|gorro|bucket|regata|polo|colete|macacão|macacao)\b/i;
+const footwearNamePattern = /\b(tênis|tenis|sneaker|shoe|shoes)\b/i;
 
 function normalizeImage(image: ProductImage): ProductImage | null {
   if (!image.src || invalidImageUrls.has(image.src)) return null;
@@ -25,9 +26,11 @@ function normalizeProduct(product: Product): Product {
     ? product.brand
     : undefined;
 
-  const category = product.category === 'Acessórios' && apparelNamePattern.test(product.name)
-    ? 'Vestuário'
-    : product.category;
+  const category = product.category === 'Acessórios' && footwearNamePattern.test(product.name)
+    ? 'Tênis'
+    : product.category === 'Acessórios' && apparelNamePattern.test(product.name)
+      ? 'Vestuário'
+      : product.category;
 
   return { ...product, brand, category, images };
 }
