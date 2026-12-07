@@ -24,6 +24,14 @@ function decodeHtml(value) {
 function stripHtml(value) { return decodeHtml(value.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()); }
 function normalizeText(value) { return stripHtml(String(value || '')).toLowerCase().replace(/\s+/g, ' ').trim(); }
 
+function extractProductDescription(html) {
+  const block = html.match(/<div[^>]+class=["'][^"']*product-description[^"']*user-content[^"']*["'][^>]*>([\s\S]*?)<\/div>/i)
+    || html.match(/<div[^>]+class=["'][^"']*user-content[^"']*product-description[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
+  if (!block) return undefined;
+  const description = stripHtml(block[1]);
+  return description || undefined;
+}
+
 function parseMoney(value) {
   if (typeof value === 'number') return value;
   if (value === undefined || value === null || value === '') return undefined;
@@ -237,7 +245,7 @@ async function parseProduct(url) {
   const price = currentPrice ?? parseMoney(visiblePair.promotionalPriceRaw) ?? parseMoney(visiblePair.priceRaw) ?? 0;
   const promotionalPrice = visiblePair.promotionalPriceRaw ? parseMoney(visiblePair.promotionalPriceRaw) : undefined;
   const discountPercent = extractDiscount(html);
-  const description = jsonLd?.description ? stripHtml(String(jsonLd.description)) : undefined;
+  const description = extractProductDescription(html) || (jsonLd?.description ? stripHtml(String(jsonLd.description)) : undefined);
   const images = extractImageUrls(html, jsonLd, name).map((src, index) => ({ src, alt: name, position: index + 1 }));
   const sku = jsonLd?.sku || jsonLd?.mpn || undefined;
   const parsedUrl = new URL(url);
