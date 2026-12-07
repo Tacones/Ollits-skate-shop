@@ -4,8 +4,12 @@
 import { useState } from 'react';
 import { BrandMark } from './brand-mark';
 
-// Only use a remote mark when its slug was verified in the public icon catalog.
-const logoSlugOverrides: Record<string, string> = { Element: 'element' };
+// Slugs conferidos no catálogo público Simple Icons; as demais marcas usam wordmark seguro.
+const logoSlugOverrides: Record<string, string> = {
+  Cisco: 'cisco',
+  Element: 'element',
+  'New Balance': 'newbalance',
+};
 
 export function BrandLogo({ brand }: { brand: string }) {
   const [failed, setFailed] = useState(false);
@@ -13,5 +17,5 @@ export function BrandLogo({ brand }: { brand: string }) {
 
   if (!slug || failed) return <BrandMark brand={brand} />;
 
-  return <span className="brand-logo" title={`Logo ${brand}`}><img src={`https://cdn.simpleicons.org/${slug}/171614`} alt={`Logo ${brand}`} loading="lazy" onError={() => setFailed(true)} /> <span className="sr-only">{brand}</span></span>;
+  return <span className="brand-logo" title={`Logo ${brand}`}><img src={`https://cdn.simpleicons.org/${slug}/171614`} alt={`Logo ${brand}`} loading="lazy" onError={() => setFailed(true)} /><span className="sr-only">{brand}</span></span>;
 }
