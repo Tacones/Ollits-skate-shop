@@ -4,7 +4,7 @@ import { categories, products } from '../src/data/products.ts';
 import { getProductPrice } from '../src/data/catalog.ts';
 
 test('catalog exposes the scalable storefront taxonomy', () => {
-  assert.deepEqual(categories, ['Shapes', 'Trucks', 'Rodas', 'Rolamentos', 'Acessórios', 'Vestuário', 'Skate Completo', 'Longboard']);
+  assert.deepEqual(categories, ['Shapes', 'Trucks', 'Rodas', 'Rolamentos', 'Acessórios', 'Vestuário', 'Tênis', 'Skate Completo', 'Longboard']);
   assert.ok(Array.isArray(products));
   assert.ok(products.length > 0);
 });

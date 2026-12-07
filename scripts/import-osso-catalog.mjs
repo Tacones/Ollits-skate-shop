@@ -220,7 +220,13 @@ async function crawlListing(path) {
   const links = new Set();
   for (let page = 1; page <= MAX_LISTING_PAGES; page += 1) {
     const url = page === 1 ? `${BASE_URL}${path}` : `${BASE_URL}${path}${path.includes('?') ? '&' : '?'}page=${page}`;
-    const html = await fetchHtml(url);
+    let html;
+    try {
+      html = await fetchHtml(url);
+    } catch (error) {
+      console.warn(`Listing discovery stopped for ${path} at page ${page}: ${error.message}`);
+      break;
+    }
     if (page === 1) {
       const hrefSamples = [...html.matchAll(/href\s*=\s*["']([^"']+)["']/gi)].map((match) => match[1]).filter((href) => /osso|produt|skate|\.com\.br/i.test(href)).slice(0, 35);
       console.log('Listing diagnostic ' + path + ': ' + html.length + ' chars; title=' + (html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1] || 'no title') + '; hrefs=' + JSON.stringify(hrefSamples));

@@ -1,5 +1,6 @@
 import supplierCatalog from './import/supplier-catalog.json' with { type: 'json' };
 import type { Product, ProductCategory, ProductImage } from './catalog-schema.ts';
+import { supplierBrands } from './brands.ts';
 
 const invalidImageUrls = new Set([
   'https://acdn-us.mitiendanube.com/assets/themes/amazonas/static/images/empty-placeholder.png',
@@ -34,17 +35,46 @@ function normalizeImage(image: ProductImage): ProductImage | null {
   return { ...image, src };
 }
 
+const brandAliases: Array<[RegExp, string]> = [
+  [/new balance/i, 'New Balance'],
+  [/thrasher/i, 'Thrasher Magazine'],
+  [/footprint/i, 'Footprint'],
+  [/super charger/i, 'Super Charger'],
+  [/osso by street/i, 'Osso By Street'],
+  [/black sheep/i, 'Black Sheep'],
+  [/independent/i, 'Independent'],
+  [/diamond/i, 'Diamond Supply'],
+  [/baker/i, 'Baker'],
+  [/cisco/i, 'Cisco'],
+  [/april/i, 'April Skateboards'],
+  [/toy machine/i, 'Toy Machine'],
+  [/shake junt/i, 'Shake Junt'],
+  [/say (?:great|skills)/i, 'Say Skateboards'],
+  [/tesla/i, 'Tesla'],
+  [/vontz/i, 'Vontz'],
+];
+
+function inferBrandFromName(name: string) {
+  const alias = brandAliases.find(([pattern]) => pattern.test(name));
+  if (alias) return alias[1];
+
+  const normalizedName = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  return [...supplierBrands]
+    .sort((a, b) => b.length - a.length)
+    .find((brand) => {
+      const normalizedBrand = brand.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      return normalizedName.includes(normalizedBrand);
+    });
+}
+
 function normalizeProduct(product: Product): Product {
   const images = product.images
     .map(normalizeImage)
     .filter((image): image is ProductImage => Boolean(image))
     .filter((image, index, all) => all.findIndex((item) => item.src === image.src) === index);
 
-  const brand = product.brand && !product.brand.includes('"') && !product.brand.includes('s/>')
-    ? product.brand
-    : /new balance/i.test(product.name)
-      ? 'New Balance'
-      : undefined;
+  const rawBrandIsUsable = Boolean(product.brand && !product.brand.includes('"') && !product.brand.includes('s/>'));
+  const brand = inferBrandFromName(product.name) || (rawBrandIsUsable ? product.brand : undefined);
 
   const verifiedImage = verifiedFootwearImages[product.name];
   const apparelImages = apparelNamePattern.test(product.name) && images.length > 0
@@ -64,7 +94,9 @@ function normalizeProduct(product: Product): Product {
 }
 
 /** Canonical dataset. The checked-in snapshot is supplier-sourced; future refreshes use the live importer. */
-export const products = (supplierCatalog.products as Product[]).map(normalizeProduct);
+export const products = (supplierCatalog.products as Product[])
+  .filter((product) => product.name.trim().toLowerCase() !== 'produtos')
+  .map(normalizeProduct);
 
 export const featuredProducts = products.filter((product) => product.available);
 
