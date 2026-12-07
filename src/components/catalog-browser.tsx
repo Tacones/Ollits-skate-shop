@@ -6,9 +6,9 @@ import { categories, products } from '@/data/products';
 
 const categoryLabels = ['Todos', ...categories] as const;
 
-export function CatalogBrowser() {
+export function CatalogBrowser({ initialCategory = 'Todos' }: { initialCategory?: (typeof categoryLabels)[number] }) {
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<(typeof categoryLabels)[number]>('Todos');
+  const [category, setCategory] = useState<(typeof categoryLabels)[number]>(initialCategory);
   const [brand, setBrand] = useState('Todas as marcas');
   const [availability, setAvailability] = useState(false);
   const [sort, setSort] = useState('relevance');
@@ -18,7 +18,7 @@ export function CatalogBrowser() {
     if (requestedCategory && categoryLabels.includes(requestedCategory as (typeof categoryLabels)[number])) {
       setCategory(requestedCategory as (typeof categoryLabels)[number]);
     }
-  }, []);
+  }, [initialCategory]);
 
   const brands = useMemo(() => ['Todas as marcas', ...Array.from(new Set(products.map((p) => p.brand).filter((value): value is string => Boolean(value))).values()).sort((a, b) => a.localeCompare(b, 'pt-BR'))], []);
 
