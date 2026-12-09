@@ -14,13 +14,10 @@ export function CatalogBrowser({ initialCategory = 'Todos', showCategoryFilters 
   const [sort, setSort] = useState('relevance');
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const requestedCategory = params.get('categoria');
-    const requestedSearch = params.get('busca');
+    const requestedCategory = new URLSearchParams(window.location.search).get('categoria');
     if (requestedCategory && categoryLabels.includes(requestedCategory as (typeof categoryLabels)[number])) {
       setCategory(requestedCategory as (typeof categoryLabels)[number]);
     }
-    if (requestedSearch) setQuery(requestedSearch);
   }, [initialCategory]);
 
   const brands = useMemo(() => ['Todas as marcas', ...Array.from(new Set(products.map((p) => p.brand).filter((value): value is string => Boolean(value))).values()).sort((a, b) => a.localeCompare(b, 'pt-BR'))], []);
