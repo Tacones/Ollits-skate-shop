@@ -9,6 +9,11 @@ export type MercadoPagoOrderItem = {
   unit_price: string;
 };
 
+/** O código enviado ao Mercado Pago é externo ao catálogo e deve ser curto. */
+export function buildMercadoPagoExternalCode(product: { id: string; sku?: string }) {
+  return (product.sku || product.id).slice(0, 32);
+}
+
 export type CreateOrderPayload = {
   type: 'online';
   processing_mode: 'manual';

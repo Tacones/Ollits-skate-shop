@@ -1,6 +1,10 @@
 import { NextResponse } from 'next/server';
 import { products, getProductPrice } from '@/data/catalog';
-import { createMercadoPagoOrder, type CreateOrderPayload } from '@/lib/mercadopago';
+import {
+  buildMercadoPagoExternalCode,
+  createMercadoPagoOrder,
+  type CreateOrderPayload,
+} from '@/lib/mercadopago';
 
 export const runtime = 'nodejs';
 
@@ -56,7 +60,7 @@ export async function POST(request: Request) {
 
     totalCents += unitPriceCents * quantity;
     orderItems.push({
-      external_code: product.id,
+      external_code: buildMercadoPagoExternalCode(product),
       title: product.name.slice(0, 256),
       quantity,
       unit_price: moneyFromCents(unitPriceCents),

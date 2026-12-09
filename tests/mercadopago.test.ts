@@ -1,7 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
-import { buildWebhookManifest, isValidWebhookSignature } from '../src/lib/mercadopago.ts';
+import {
+  buildMercadoPagoExternalCode,
+  buildWebhookManifest,
+  isValidWebhookSignature,
+} from '../src/lib/mercadopago.ts';
 
 const dataId = 'ORD01TEST';
 const requestId = 'request-test-123';
@@ -9,6 +13,17 @@ const timestamp = '1704908010';
 const secret = 'webhook-secret-test';
 const manifest = buildWebhookManifest(dataId, requestId, timestamp);
 const digest = createHmac('sha256', secret).update(manifest).digest('hex');
+
+test('uses the short product SKU for Mercado Pago external_code', () => {
+  assert.equal(buildMercadoPagoExternalCode({
+    id: 'ali-1005011526081279-bwart-sneaker',
+    sku: 'AE-1005011526081279',
+  }), 'AE-1005011526081279');
+});
+
+test('caps fallback Mercado Pago external_code at 32 characters', () => {
+  assert.equal(buildMercadoPagoExternalCode({ id: 'a'.repeat(40) }).length, 32);
+});
 
  test('builds the Mercado Pago webhook manifest in the documented format', () => {
   assert.equal(manifest, 'id:ORD01TEST;request-id:request-test-123;ts:1704908010;');
