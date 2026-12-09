@@ -62,3 +62,12 @@ test('catalog images are normalized for storefront rendering', () => {
   assert.ok(imageUrls.every((url) => !url.includes('empty-placeholder')));
   assert.ok(products.every((product) => !product.brand || (!product.brand.includes('s/>') && !product.brand.includes('"'))));
 });
+
+test('catalog does not repeat the same product or mix clear departments', () => {
+  const fold = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]+/g, ' ').trim();
+  const productKeys = products.map((product) => `${fold(product.name)}|${fold(product.brand || '')}|${product.category}`);
+  assert.equal(new Set(productKeys).size, productKeys.length);
+  assert.ok(products.filter((product) => product.category === 'Trucks').every((product) => /^truck\b/i.test(product.name)));
+  assert.ok(products.filter((product) => /\b(bermuda|blusa|bone|camiseta|camisa|calca|jaqueta|moletom|meia|short|jorts|jogger)\b/i.test(fold(product.name))).every((product) => product.category === 'Vestuário'));
+  assert.ok(products.filter((product) => /\btenis\b/i.test(fold(product.name))).every((product) => product.category === 'Tênis'));
+});

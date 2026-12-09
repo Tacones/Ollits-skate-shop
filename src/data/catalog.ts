@@ -8,8 +8,9 @@ const invalidImageUrls = new Set([
   'https://acdn-us.mitiendanube.com/tmp/stores/004/253/224/products/calca-orange-jeans-detalhe-costa-6381686a3c5afc72c217751394987782.png',
 ]);
 
-const apparelNamePattern = /\b(bermuda|blusa|boné|bone|camiseta|camisa|calça|calca|jaqueta|moletom|meia|chinelo|vestido|saia|shorts|gorro|bucket|regata|polo|colete|macacão|macacao|cueca)\b/i;
-const footwearNamePattern = /^(tênis|tenis)\b/i;
+const apparelNamePattern = /\b(bermuda|blusa|bone|camiseta|camisa|calca|jaqueta|moletom|meia|chinelo|vestido|saia|shorts|short|gorro|bucket|regata|polo|colete|macacao|cueca|jorts|jogger)\b/i;
+const footwearNamePattern = /\b(tenis)\b/i;
+const truckAccessoryPattern = /\b(amortecedor|arruela|arruelas|chupeta|parafuso|parafusos|pivot cup|kit truck.*rodas|rodas.*rolamentos)\b/i;
 
 const verifiedFootwearImages: Record<string, string> = {
   'Tênis 2K Azul Branco Verde Essencial': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/216734-800-auto-3d5a115bb25918f23217514791310844-480-0.webp',
@@ -85,11 +86,7 @@ function normalizeProduct(product: Product): Product {
     ? [{ src: verifiedImage, alt: product.name, position: 0 }]
     : apparelImages;
 
-  const category = product.category === 'Acessórios' && footwearNamePattern.test(product.name)
-    ? 'Tênis'
-    : product.category === 'Acessórios' && apparelNamePattern.test(product.name)
-      ? 'Vestuário'
-      : product.category;
+  const category = inferCategory({ ...product, images: normalizedImages });
 
   return { ...product, brand, category, images: normalizedImages };
 }
@@ -99,18 +96,27 @@ function isCatalogPlaceholder(product: Product) {
   return name === 'produtos' || name === 'descri&ccedil;&atilde;o' || name === 'descrição';
 }
 
+function inferCategory(product: Product) {
+  const name = product.name.trim();
+  const description = product.description || '';
+  const normalizedName = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const normalizedDescription = description.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  if (footwearNamePattern.test(normalizedName)) return 'Tênis';
+  if (apparelNamePattern.test(normalizedName) || (name.length < 16 && apparelNamePattern.test(normalizedDescription))) return 'Vestuário';
+  if (product.category === 'Trucks' && truckAccessoryPattern.test(name)) return 'Acessórios';
+  if (product.category === 'Acessórios' && /^(truck|trucks)\b/i.test(name) && !truckAccessoryPattern.test(name)) return 'Trucks';
+  if (product.category === 'Acessórios' && /\b(skate montado|skate completo|completo infantil)\b/i.test(name)) return 'Skate Completo';
+  if (product.category === 'Acessórios' && /\bshape\b/i.test(name)) return /\b(marfim|fiber|fiberglass)\b/i.test(name) ? 'Shape Marfim / Fiber' : 'Shape Maple';
+  if (product.category === 'Acessórios' && /\b(rolamento|rolamentos|bearing|bearings)\b/i.test(name)) return 'Rolamentos';
+  if (product.category === 'Acessórios' && /\b(roda|rodas|wheel|wheels)\b/i.test(name)) return 'Rodas';
+  return product.category;
+}
+
 function deduplicateProducts(catalog: Product[]) {
   const seen = new Set<string>();
   return catalog.filter((product) => {
-    const variantKey = product.variants.map((variant) => `${variant.name}:${variant.value}`).sort().join('|');
-    const key = [
-      product.name.trim().toLocaleLowerCase('pt-BR'),
-      product.brand?.trim().toLocaleLowerCase('pt-BR') || '',
-      product.category,
-      product.price,
-      product.promotionalPrice ?? '',
-      variantKey,
-    ].join('|');
+    const key = [product.name.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR'), product.brand?.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR') || '', product.category].join('|');
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
