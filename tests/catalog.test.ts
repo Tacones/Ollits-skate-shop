@@ -54,6 +54,16 @@ test('supplier image URLs are absolute when present', () => {
   assert.ok(products.every((product) => product.images.every((image) => /^https?:\/\//.test(image.src))));
 });
 
+test('AliExpress sneaker import keeps the agreed price rule and footwear category', () => {
+  const sneaker = products.find((product) => product.id === 'ali-1005011526081279-bwart-sneaker');
+  assert.ok(sneaker);
+  assert.equal(sneaker.category, 'Tênis');
+  assert.equal(sneaker.source, 'AliExpress');
+  assert.equal(sneaker.price, 214.89);
+  assert.equal(sneaker.images.length, 6);
+  assert.ok(sneaker.variants.some((variant) => variant.name === 'Numeração' && variant.value === '39 (EU)'));
+});
+
 test('catalog images are normalized for storefront rendering', () => {
   const imageUrls = products.flatMap((product) => product.images.map((image) => image.src));
   assert.ok(imageUrls.length > 0);

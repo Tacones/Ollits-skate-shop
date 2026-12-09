@@ -162,7 +162,7 @@ const supplierProducts = (supplierCatalog.products as Product[])
   .filter((product) => !isCatalogPlaceholder(product))
   .map(normalizeProduct);
 
-const externalCatalogProducts = (externalProducts as Product[]).map(normalizeProduct);
+const externalCatalogProducts = (externalProducts as unknown as Product[]).map(normalizeProduct);
 
 export const products = prioritizeDistinctCoverImages(
   deduplicateProducts([...supplierProducts, ...externalCatalogProducts]),

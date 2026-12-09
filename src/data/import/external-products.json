@@ -53,5 +53,140 @@
     "available": true,
     "sourceUrl": "https://pt.aliexpress.com/item/1005010137378186.html",
     "source": "AliExpress"
+  },
+  {
+    "id": "ali-1005011526081279-bwart-sneaker",
+    "sku": "AE-1005011526081279",
+    "name": "Tênis Casual BWart Geométrico Preto e Branco",
+    "brand": "BWart",
+    "category": "Tênis",
+    "department": "calçados",
+    "price": 214.89,
+    "priceRaw": "R$ 214,89",
+    "variants": [
+      {
+        "id": "black",
+        "name": "Cor",
+        "value": "Preto e branco",
+        "available": true
+      },
+      {
+        "id": "blue",
+        "name": "Cor",
+        "value": "Azul e branco",
+        "available": true
+      },
+      {
+        "id": "light-green",
+        "name": "Cor",
+        "value": "Verde-claro e branco",
+        "available": true
+      },
+      {
+        "id": "eu-39",
+        "name": "Numeração",
+        "value": "39 (EU)",
+        "available": true
+      },
+      {
+        "id": "eu-40",
+        "name": "Numeração",
+        "value": "40 (EU)",
+        "available": true
+      },
+      {
+        "id": "eu-41",
+        "name": "Numeração",
+        "value": "41 (EU)",
+        "available": true
+      },
+      {
+        "id": "eu-42",
+        "name": "Numeração",
+        "value": "42 (EU)",
+        "available": true
+      },
+      {
+        "id": "eu-43",
+        "name": "Numeração",
+        "value": "43 (EU)",
+        "available": true
+      },
+      {
+        "id": "eu-44",
+        "name": "Numeração",
+        "value": "44 (EU)",
+        "available": true
+      },
+      {
+        "id": "eu-45",
+        "name": "Numeração",
+        "value": "45 (EU)",
+        "available": true
+      },
+      {
+        "id": "eu-46",
+        "name": "Numeração",
+        "value": "46 (EU)",
+        "available": true
+      },
+      {
+        "id": "eu-47",
+        "name": "Numeração",
+        "value": "47 (EU)",
+        "available": true
+      },
+      {
+        "id": "eu-48",
+        "name": "Numeração",
+        "value": "48 (EU)",
+        "available": true
+      }
+    ],
+    "description": "Tênis casual masculino BWart com estampa geométrica e visual inspirado na cultura urbana. Possui cabedal em material sintético, forro em malha respirável e solado em PVC. Disponível nas cores preto, azul e verde-claro, com numeração do 39 ao 48. Indicado para uso diário, caminhadas e produções casuais.",
+    "specifications": {
+      "Marca": "BWart",
+      "Cores": "Preto, azul e verde-claro",
+      "Numeração": "39 a 48 (EU)",
+      "Cabedal": "Material sintético",
+      "Forro": "Malha respirável",
+      "Solado": "PVC",
+      "Indicação": "Uso casual e caminhadas"
+    },
+    "images": [
+      {
+        "src": "https://ae-pic-a1.aliexpress-media.com/kf/S3b249c4c40f34b20b1c46c1c2a3754e5i.jpg",
+        "alt": "Tênis casual BWart geométrico preto e branco",
+        "position": 1
+      },
+      {
+        "src": "https://ae-pic-a1.aliexpress-media.com/kf/Se418bb2311b443558525face76283547H.jpg",
+        "alt": "Tênis casual BWart geométrico azul e branco",
+        "position": 2
+      },
+      {
+        "src": "https://ae-pic-a1.aliexpress-media.com/kf/S69feb14cba774885ac503359b89057ffO.jpg",
+        "alt": "Tênis casual BWart geométrico verde-claro e branco",
+        "position": 3
+      },
+      {
+        "src": "https://ae-pic-a1.aliexpress-media.com/kf/S6f3d4897dde346b8b4963857286ca1039.jpg",
+        "alt": "Tênis casual BWart em ângulo lateral preto e branco",
+        "position": 4
+      },
+      {
+        "src": "https://ae-pic-a1.aliexpress-media.com/kf/S517026887fa446a983daac7896d9d599q.png",
+        "alt": "Tênis casual BWart em ângulo lateral azul e branco",
+        "position": 5
+      },
+      {
+        "src": "https://ae-pic-a1.aliexpress-media.com/kf/S1ce831a78038488585d4f06f8b0cbf09U.png",
+        "alt": "Tênis casual BWart em ângulo lateral verde-claro e branco",
+        "position": 6
+      }
+    ],
+    "available": true,
+    "sourceUrl": "https://pt.aliexpress.com/item/1005011526081279.html",
+    "source": "AliExpress"
   }
 ]
