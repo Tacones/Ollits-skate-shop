@@ -14,15 +14,22 @@ const secret = 'webhook-secret-test';
 const manifest = buildWebhookManifest(dataId, requestId, timestamp);
 const digest = createHmac('sha256', secret).update(manifest).digest('hex');
 
-test('uses the short product SKU for Mercado Pago external_code', () => {
-  assert.equal(buildMercadoPagoExternalCode({
+test('uses a short deterministic external_code for Mercado Pago', () => {
+  const code = buildMercadoPagoExternalCode({
     id: 'ali-1005011526081279-bwart-sneaker',
     sku: 'AE-1005011526081279',
-  }), 'AE-1005011526081279');
+  });
+  assert.match(code, /^ollits-[a-f0-9]{16}$/);
+  assert.equal(code, buildMercadoPagoExternalCode({
+    id: 'ali-1005011526081279-bwart-sneaker',
+    sku: 'AE-1005011526081279',
+  }));
 });
 
-test('caps fallback Mercado Pago external_code at 32 characters', () => {
-  assert.equal(buildMercadoPagoExternalCode({ id: 'a'.repeat(40) }).length, 32);
+test('external_code remains short for long or accented catalog IDs', () => {
+  const code = buildMercadoPagoExternalCode({ id: 'simulador-surf-lyons-leão-amarelo'.repeat(3) });
+  assert.ok(code.length <= 32);
+  assert.match(code, /^[a-z0-9-]+$/);
 });
 
  test('builds the Mercado Pago webhook manifest in the documented format', () => {

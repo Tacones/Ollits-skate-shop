@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
 const MERCADO_PAGO_API_URL = 'https://api.mercadopago.com';
 
@@ -9,9 +9,10 @@ export type MercadoPagoOrderItem = {
   unit_price: string;
 };
 
-/** O código enviado ao Mercado Pago é externo ao catálogo e deve ser curto. */
+/** O código do Mercado Pago é externo ao catálogo e deve ser curto, ASCII e estável. */
 export function buildMercadoPagoExternalCode(product: { id: string; sku?: string }) {
-  return (product.sku || product.id).slice(0, 32);
+  const source = product.sku || product.id;
+  return `ollits-${createHash('sha256').update(source).digest('hex').slice(0, 16)}`;
 }
 
 export type CreateOrderPayload = {
