@@ -123,6 +123,40 @@ function deduplicateProducts(catalog: Product[]) {
   });
 }
 
+function prioritizeDistinctCoverImages(catalog: Product[]) {
+  const usedCoverImagesByCategory = new Map<string, Set<string>>();
+  const productsWithDistinctCovers = catalog.map((product) => {
+    const usedCoverImages = usedCoverImagesByCategory.get(product.category) ?? new Set<string>();
+    usedCoverImagesByCategory.set(product.category, usedCoverImages);
+
+    // Importações antigas colocaram uma capa genérica na posição 0. Procuramos
+    // de trás para frente a primeira foto ainda não usada na mesma categoria,
+    // mantendo todas as fotos restantes para a galeria do produto.
+    const coverIndex = [...product.images.keys()]
+      .reverse()
+      .find((index) => !usedCoverImages.has(product.images[index].src));
+    const selectedCoverIndex = coverIndex ?? Math.max(product.images.length - 1, 0);
+    const cover = product.images[selectedCoverIndex];
+    if (cover) usedCoverImages.add(cover.src);
+
+    return cover
+      ? { ...product, images: [cover, ...product.images.filter((_, index) => index !== selectedCoverIndex)] }
+      : product;
+  });
+
+  // Se a origem não trouxe nenhuma outra foto, não exibimos dois cards com a
+  // mesma imagem dentro da categoria. O primeiro cadastro é preservado.
+  const seenCoverImages = new Set<string>();
+  return productsWithDistinctCovers.filter((product) => {
+    const cover = product.images[0]?.src;
+    if (!cover) return true;
+    const key = `${product.category}|${cover}`;
+    if (seenCoverImages.has(key)) return false;
+    seenCoverImages.add(key);
+    return true;
+  });
+}
+
 /** Canonical dataset. The checked-in snapshot is supplier-sourced; future refreshes use the live importer. */
 const supplierProducts = (supplierCatalog.products as Product[])
   .filter((product) => !isCatalogPlaceholder(product))
@@ -130,7 +164,9 @@ const supplierProducts = (supplierCatalog.products as Product[])
 
 const externalCatalogProducts = (externalProducts as Product[]).map(normalizeProduct);
 
-export const products = deduplicateProducts([...supplierProducts, ...externalCatalogProducts]);
+export const products = prioritizeDistinctCoverImages(
+  deduplicateProducts([...supplierProducts, ...externalCatalogProducts]),
+);
 
 export const featuredProducts = products.filter((product) => product.available);
 

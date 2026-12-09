@@ -71,3 +71,15 @@ test('catalog does not repeat the same product or mix clear departments', () => 
   assert.ok(products.filter((product) => /\b(bermuda|blusa|bone|camiseta|camisa|calca|jaqueta|moletom|meia|short|jorts|jogger)\b/i.test(fold(product.name))).every((product) => product.category === 'Vestuário'));
   assert.ok(products.filter((product) => /\btenis\b/i.test(fold(product.name))).every((product) => product.category === 'Tênis'));
 });
+
+test('catalog does not reuse the same cover image inside a category', () => {
+  const coversByCategory = new Map<string, Set<string>>();
+  for (const product of products) {
+    const cover = product.images[0]?.src;
+    if (!cover) continue;
+    const covers = coversByCategory.get(product.category) ?? new Set<string>();
+    assert.equal(covers.has(cover), false, `${product.category} repete a capa ${cover}`);
+    covers.add(cover);
+    coversByCategory.set(product.category, covers);
+  }
+});
