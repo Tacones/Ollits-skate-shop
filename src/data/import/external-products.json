@@ -188,5 +188,83 @@
     "available": true,
     "sourceUrl": "https://pt.aliexpress.com/item/1005011526081279.html",
     "source": "AliExpress"
+  },
+  {
+    "id": "ali-1005013517235191-red-bull-hoodie",
+    "sku": "AE-1005013517235191",
+    "name": "Moletom Red Bull Nisex com Capuz",
+    "brand": "Red Bull",
+    "category": "Vestuário",
+    "department": "vestuário",
+    "price": 137.36,
+    "priceRaw": "R$ 137,36",
+    "variants": [
+      {
+        "id": "size-s",
+        "name": "Tamanho",
+        "value": "S",
+        "available": true
+      },
+      {
+        "id": "size-m",
+        "name": "Tamanho",
+        "value": "M",
+        "available": true
+      },
+      {
+        "id": "size-l",
+        "name": "Tamanho",
+        "value": "L",
+        "available": true
+      },
+      {
+        "id": "size-xl",
+        "name": "Tamanho",
+        "value": "XL",
+        "available": true
+      },
+      {
+        "id": "size-xxl",
+        "name": "Tamanho",
+        "value": "XXL",
+        "available": true
+      },
+      {
+        "id": "size-xxxl",
+        "name": "Tamanho",
+        "value": "XXXL",
+        "available": true
+      }
+    ],
+    "description": "Moletom com capuz Red Bull Nisex, com visual streetwear e modelagem unissex para uso casual. Confeccionado em poliéster, com opções de tamanho do S ao XXXL. Produto importado; confira a tabela de medidas antes de escolher a variante.",
+    "specifications": {
+      "Marca": "Red Bull",
+      "Modelo": "Moletom com capuz Nisex",
+      "Material informado no anúncio": "Poliéster",
+      "Tamanhos": "S a XXXL",
+      "Indicação": "Uso casual e streetwear",
+      "Origem do cadastro": "AliExpress",
+      "Regra de preço": "R$ 76,31 × 1,8 (acréscimo de 80%)"
+    },
+    "images": [
+      {
+        "src": "/products/ali-1005013517235191-red-bull-hoodie/hoodie-front.webp",
+        "alt": "Moletom Red Bull com capuz — vista frontal",
+        "position": 1
+      },
+      {
+        "src": "/products/ali-1005013517235191-red-bull-hoodie/hoodie-detail.webp",
+        "alt": "Moletom Red Bull — detalhe do produto",
+        "position": 2
+      },
+      {
+        "src": "/products/ali-1005013517235191-red-bull-hoodie/hoodie-variants.webp",
+        "alt": "Moletom Red Bull — opções visuais",
+        "position": 3
+      }
+    ],
+    "available": true,
+    "sourceUrl": "https://pt.aliexpress.com/item/1005013517235191.html",
+    "source": "AliExpress"
   }
 ]

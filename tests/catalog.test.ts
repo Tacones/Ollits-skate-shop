@@ -51,7 +51,7 @@ test('variants and images follow the scalable catalog contract', () => {
 });
 
 test('supplier image URLs are absolute when present', () => {
-  assert.ok(products.every((product) => product.images.every((image) => /^https?:\/\//.test(image.src))));
+  assert.ok(products.every((product) => product.images.every((image) => /^(https?:\/\/|\/products\/)/.test(image.src))));
 });
 
 test('AliExpress sneaker import keeps the agreed price rule and footwear category', () => {
@@ -64,10 +64,21 @@ test('AliExpress sneaker import keeps the agreed price rule and footwear categor
   assert.ok(sneaker.variants.some((variant) => variant.name === 'Numeração' && variant.value === '39 (EU)'));
 });
 
+test('AliExpress hoodie import keeps the agreed price rule and apparel category', () => {
+  const hoodie = products.find((product) => product.id === 'ali-1005013517235191-red-bull-hoodie');
+  assert.ok(hoodie);
+  assert.equal(hoodie.category, 'Vestuário');
+  assert.equal(hoodie.source, 'AliExpress');
+  assert.equal(hoodie.brand, 'Red Bull');
+  assert.equal(hoodie.price, 137.36);
+  assert.equal(hoodie.images.length, 3);
+  assert.ok(hoodie.variants.some((variant) => variant.name === 'Tamanho' && variant.value === 'XXXL'));
+});
+
 test('catalog images are normalized for storefront rendering', () => {
   const imageUrls = products.flatMap((product) => product.images.map((image) => image.src));
   assert.ok(imageUrls.length > 0);
-  assert.ok(imageUrls.every((url) => url.startsWith('https://')));
+  assert.ok(imageUrls.every((url) => url.startsWith('https://') || url.startsWith('/products/')));
   assert.ok(imageUrls.every((url) => !url.includes('-50-0.webp')));
   assert.ok(imageUrls.every((url) => !url.includes('empty-placeholder')));
   assert.ok(products.every((product) => !product.brand || (!product.brand.includes('s/>') && !product.brand.includes('"'))));

@@ -80,7 +80,7 @@ function normalizeProduct(product: Product): Product {
 
   const verifiedImage = verifiedFootwearImages[product.name];
   const apparelImages = apparelNamePattern.test(product.name) && images.length > 0
-    ? [images[images.length - 1]]
+    ? images.every((image) => image.src.startsWith('/products/')) ? images : [images[images.length - 1]]
     : images;
   const normalizedImages = verifiedImage
     ? [{ src: verifiedImage, alt: product.name, position: 0 }]
