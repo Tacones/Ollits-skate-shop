@@ -104,3 +104,13 @@ test('catalog does not reuse the same cover image inside a category', () => {
     coversByCategory.set(product.category, covers);
   }
 });
+
+test('catalog text is decoded and does not expose adjacent repeated words', () => {
+  const entityPattern = /&[a-z][a-z0-9]+;/i;
+  const repeatedWordPattern = /\b([\p{L}\d][\p{L}\d-]*)\s+\1\b/iu;
+  for (const product of products) {
+    const text = [product.name, product.description || '', ...Object.values(product.specifications)].join(' ');
+    assert.equal(entityPattern.test(text), false, `${product.id} expõe entidade HTML`);
+    assert.equal(repeatedWordPattern.test(product.name), false, `${product.id} repete palavra no nome`);
+  }
+});

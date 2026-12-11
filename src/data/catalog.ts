@@ -15,16 +15,19 @@ const truckAccessoryPattern = /\b(amortecedor|arruela|arruelas|chupeta|parafuso|
 const htmlEntities: Record<string, string> = {
   '&amp;': '&', '&nbsp;': ' ', '&ndash;': '–', '&mdash;': '—', '&quot;': '"',
   '&apos;': "'", '&ccedil;': 'ç', '&Ccedil;': 'Ç', '&atilde;': 'ã', '&Atilde;': 'Ã',
-  '&aacute;': 'á', '&Aacute;': 'Á', '&eacute;': 'é', '&Eacute;': 'É', '&iacute;': 'í',
+  '&aacute;': 'á', '&Aacute;': 'Á', '&eacute;': 'é', '&Eacute;': 'É', '&iacute;': 'í', '&Iacute;': 'Í', '&Egrave;': 'È',
   '&oacute;': 'ó', '&Oacute;': 'Ó', '&ocirc;': 'ô', '&uacute;': 'ú', '&Uacute;': 'Ú',
-  '&uuml;': 'ü', '&ordm;': 'º', '&reg;': '®', '&copy;': '©',
+  '&uuml;': 'ü', '&ecirc;': 'ê', '&Ecirc;': 'Ê', '&agrave;': 'à', '&Agrave;': 'À',
+  '&acirc;': 'â', '&Acirc;': 'Â', '&otilde;': 'õ', '&Otilde;': 'Õ', '&Ocirc;': 'Ô',
+  '&bull;': '•', '&deg;': '°', '&sup2;': '²', '&ldquo;': '“', '&rdquo;': '”',
+  '&ordm;': 'º', '&reg;': '®', '&copy;': '©',
 };
 
 function cleanCatalogText(value: string) {
   return value
     .replace(/<br\s*\/?>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&(?:#(\d+)|#x([\da-f]+)|[a-z]+);/gi, (entity, decimal, hexadecimal) => {
+    .replace(/&(?:#(\d+)|#x([\da-f]+)|[a-z0-9]+);/gi, (entity, decimal, hexadecimal) => {
       if (htmlEntities[entity]) return htmlEntities[entity];
       if (decimal) return String.fromCodePoint(Number(decimal));
       if (hexadecimal) return String.fromCodePoint(parseInt(hexadecimal, 16));
