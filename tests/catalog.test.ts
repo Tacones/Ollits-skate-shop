@@ -114,3 +114,12 @@ test('catalog text is decoded and does not expose adjacent repeated words', () =
     assert.equal(repeatedWordPattern.test(product.name), false, `${product.id} repete palavra no nome`);
   }
 });
+
+test('every product variation has a unique usable id and readable label', () => {
+  for (const product of products) {
+    const ids = product.variants.map((variant) => variant.id);
+    assert.equal(new Set(ids).size, ids.length, `${product.id} repete IDs de variação`);
+    assert.ok(product.variants.every((variant) => variant.id && variant.name && variant.value));
+    assert.ok(product.variants.every((variant) => !/^variation\[\d+\]$/i.test(variant.name)));
+  }
+});

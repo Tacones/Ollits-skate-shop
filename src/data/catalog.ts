@@ -118,17 +118,30 @@ function normalizeProduct(product: Product): Product {
 
   const category = inferCategory({ ...product, images: normalizedImages });
 
+  const usedVariantIds = new Set<string>();
+  const variants = product.variants.map((variant, index) => {
+    const rawVariantId = cleanCatalogText(variant.id).toLocaleLowerCase('pt-BR').replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '') || `variant-${index + 1}`;
+    let variantId = rawVariantId;
+    let suffix = 2;
+    while (usedVariantIds.has(variantId)) variantId = `${rawVariantId}-${suffix++}`;
+    usedVariantIds.add(variantId);
+    const cleanedName = cleanCatalogText(variant.name);
+    const optionMatch = cleanedName.match(/^variation\[(\d+)\]$/i);
+    return {
+      ...variant,
+      id: variantId,
+      name: optionMatch ? `Opção ${Number(optionMatch[1]) + 1}` : cleanedName,
+      value: cleanCatalogText(variant.value),
+    };
+  });
+
   return {
     ...product,
     name: cleanCatalogText(product.name),
     brand: brand ? cleanCatalogText(brand) : undefined,
     description: product.description ? cleanCatalogText(product.description) : undefined,
     specifications: cleanedSpecifications,
-    variants: product.variants.map((variant) => ({
-      ...variant,
-      name: cleanCatalogText(variant.name),
-      value: cleanCatalogText(variant.value),
-    })),
+    variants,
     images: normalizedImages.map((image) => ({ ...image, alt: image.alt ? cleanCatalogText(image.alt) : image.alt })),
     category,
   };
