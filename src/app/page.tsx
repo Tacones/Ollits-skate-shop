@@ -4,19 +4,22 @@ import { ProductCard } from '@/components/product-card';
 import { featuredProducts } from '@/data/products';
 
 const categories = [
-  { name: 'MARFIM', label: 'Shapes de marfim', filter: 'Shapes', tone: 'bg-[#ebe8dc]' },
-  { name: 'MAPLE', label: 'Shapes de maple', filter: 'Shapes', tone: 'bg-[#e2e8d8]' },
-  { name: 'FIBER GLASS', label: 'Tecnologia e resistência', filter: 'Shapes', tone: 'bg-[#e7e3e0]' },
-  { name: 'SKATES', label: 'Montados para andar', filter: 'Skate Completo', tone: 'bg-[#dfe5e8]' },
-  { name: 'PEÇAS', label: 'Manutenção e setup', filter: 'Acessórios', tone: 'bg-[#eee3d7]' },
-  { name: 'ROUPAS', label: 'Vista a cultura', filter: 'Vestuário', tone: 'bg-[#e4e1eb]' },
+  { name: 'SHAPES', label: 'A base do seu skate', filter: 'Shapes', tone: 'bg-[#ebe8dc]' },
+  { name: 'TRUCKS', label: 'Controle e estabilidade', filter: 'Trucks', tone: 'bg-[#e2e8d8]' },
+  { name: 'RODAS', label: 'Velocidade e aderência', filter: 'Rodas', tone: 'bg-[#e7e3e0]' },
+  { name: 'ROLAMENTOS', label: 'Giro mais suave', filter: 'Rolamentos', tone: 'bg-[#dfe5e8]' },
+  { name: 'ACESSÓRIOS', label: 'Peças para seu setup', filter: 'Acessórios', tone: 'bg-[#eee3d7]' },
+  { name: 'VESTUÁRIO', label: 'Vista a cultura', filter: 'Vestuário', tone: 'bg-[#e4e1eb]' },
+  { name: 'TÊNIS', label: 'Conforto para o rolê', filter: 'Tênis', tone: 'bg-[#e6ded7]' },
+  { name: 'SKATE COMPLETO', label: 'Pronto para andar', filter: 'Skate Completo', tone: 'bg-[#dfe4dc]' },
+  { name: 'LONGBOARD', label: 'Para deslizar longe', filter: 'Longboard', tone: 'bg-[#e4e0eb]' },
 ];
 
-const categoriesWithImages = categories.map((item, index) => ({
+const categoriesWithImages = categories.map((item) => ({
   ...item,
-  image: featuredProducts.filter((product) => product.images[0] && (item.filter === 'Shapes'
+  image: featuredProducts.find((product) => product.images[0] && (item.filter === 'Shapes'
     ? product.category.startsWith('Shape ')
-    : product.category === item.filter))[index % 4]?.images[0],
+    : product.category === item.filter))?.images[0],
 }));
 
 const picked = ['Shapes', 'Trucks', 'Rodas', 'Rolamentos', 'Acessórios', 'Vestuário']
@@ -76,7 +79,7 @@ export default function Home() {
     </section>
 
     <section className="container-ollits py-12 md:py-20">
-      <div className="mb-8 flex items-end justify-between"><div><p className="eyebrow text-[var(--accent)]">Encontre o que procura</p><h2 className="display mt-3 text-5xl uppercase leading-[.8] md:text-7xl">Escolha por<br />categoria</h2></div><Link href="/loja" className="text-[10px] font-black uppercase underline">Ver todas ↗</Link></div>
+      <div className="mb-8 flex items-end justify-between"><div><p className="eyebrow text-[var(--accent)]">Navegue por categoria</p><h2 className="display mt-3 text-5xl uppercase leading-[.8] md:text-7xl">Encontre seu<br />setup</h2></div><Link href="/loja" className="text-[10px] font-black uppercase underline">Ver todas ↗</Link></div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">{categoriesWithImages.map((item) => <Link key={item.name} href={`/loja?categoria=${encodeURIComponent(item.filter)}`} className={`group flex min-h-[225px] flex-col overflow-hidden ${item.tone} md:min-h-[270px]`}><div className="relative flex min-h-[150px] flex-1 items-center justify-center overflow-hidden md:min-h-[180px]">{item.image && <ResilientImage src={item.image.src} alt={item.label} fill sizes="(max-width:768px) 50vw,33vw" className="object-contain p-5 opacity-85 mix-blend-multiply transition duration-500 group-hover:scale-105 md:p-8" />}</div><div className="flex items-start justify-between gap-3 border-t border-black/10 bg-white/50 px-4 py-4 md:px-7 md:py-5"><div><span className="eyebrow">{item.name}</span><p className="mt-2 max-w-[170px] text-xs font-bold uppercase leading-tight">{item.label}</p></div><span className="shrink-0 text-xl transition group-hover:translate-x-1">↗</span></div></Link>)}</div>
     </section>
 
