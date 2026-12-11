@@ -1,20 +1,21 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import type { Product } from "@/data/catalog-schema";
+import type { Product, ProductVariant } from "@/data/catalog-schema";
 import { getProductPrice } from "@/data/catalog";
 
 type CartLine = {
   product: Product;
   quantity: number;
+  variant?: ProductVariant;
 };
 
 type CartContextValue = {
   lines: CartLine[];
   count: number;
   total: number;
-  add: (product: Product) => void;
-  remove: (productId: string) => void;
+  add: (product: Product, variant?: ProductVariant) => void;
+  remove: (productId: string, variantId?: string) => void;
   clear: () => void;
 };
 
@@ -43,28 +44,28 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [lines]);
 
-  const add = (product: Product) => {
+  const add = (product: Product, variant?: ProductVariant) => {
     if (!product.available) return;
 
     setLines((current) => {
-      const existing = current.find((line) => line.product.id === product.id);
+      const existing = current.find((line) => line.product.id === product.id && line.variant?.id === variant?.id);
       if (existing) {
         return current.map((line) =>
-          line.product.id === product.id
+          line.product.id === product.id && line.variant?.id === variant?.id
             ? { ...line, quantity: line.quantity + 1 }
             : line,
         );
       }
 
-      return [...current, { product, quantity: 1 }];
+      return [...current, { product, variant, quantity: 1 }];
     });
   };
 
-  const remove = (productId: string) => {
+  const remove = (productId: string, variantId?: string) => {
     setLines((current) =>
       current
         .map((line) =>
-          line.product.id === productId
+          line.product.id === productId && line.variant?.id === variantId
             ? { ...line, quantity: line.quantity - 1 }
             : line,
         )

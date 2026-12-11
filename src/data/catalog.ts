@@ -12,6 +12,30 @@ const apparelNamePattern = /\b(bermuda|blusa|bone|camiseta|camisa|calca|jaqueta|
 const footwearNamePattern = /\b(tenis)\b/i;
 const truckAccessoryPattern = /\b(amortecedor|arruela|arruelas|chupeta|parafuso|parafusos|pivot cup|kit truck.*rodas|rodas.*rolamentos)\b/i;
 
+const htmlEntities: Record<string, string> = {
+  '&amp;': '&', '&nbsp;': ' ', '&ndash;': '–', '&mdash;': '—', '&quot;': '"',
+  '&apos;': "'", '&ccedil;': 'ç', '&Ccedil;': 'Ç', '&atilde;': 'ã', '&Atilde;': 'Ã',
+  '&aacute;': 'á', '&Aacute;': 'Á', '&eacute;': 'é', '&Eacute;': 'É', '&iacute;': 'í',
+  '&oacute;': 'ó', '&Oacute;': 'Ó', '&ocirc;': 'ô', '&uacute;': 'ú', '&Uacute;': 'Ú',
+  '&uuml;': 'ü', '&ordm;': 'º', '&reg;': '®', '&copy;': '©',
+};
+
+function cleanCatalogText(value: string) {
+  return value
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&(?:#(\d+)|#x([\da-f]+)|[a-z]+);/gi, (entity, decimal, hexadecimal) => {
+      if (htmlEntities[entity]) return htmlEntities[entity];
+      if (decimal) return String.fromCodePoint(Number(decimal));
+      if (hexadecimal) return String.fromCodePoint(parseInt(hexadecimal, 16));
+      return entity;
+    })
+    .replace(/\b([\p{L}\d][\p{L}\d-]*)\s+\1\b/giu, '$1')
+    .replace(/\s+([,.;:!?])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 const verifiedFootwearImages: Record<string, string> = {
   'Tênis 2K Azul Branco Verde Essencial': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/216734-800-auto-3d5a115bb25918f23217514791310844-480-0.webp',
   'Tênis Söusa PRT Noite Imperial': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/219252-800-auto-5a0c6bb93851267a4a17514793040202-480-0.webp',
@@ -70,6 +94,9 @@ function inferBrandFromName(name: string) {
 }
 
 function normalizeProduct(product: Product): Product {
+  const cleanedSpecifications = Object.fromEntries(
+    Object.entries(product.specifications).map(([key, value]) => [cleanCatalogText(key), cleanCatalogText(value)]),
+  );
   const images = product.images
     .map(normalizeImage)
     .filter((image): image is ProductImage => Boolean(image))
@@ -88,7 +115,20 @@ function normalizeProduct(product: Product): Product {
 
   const category = inferCategory({ ...product, images: normalizedImages });
 
-  return { ...product, brand, category, images: normalizedImages };
+  return {
+    ...product,
+    name: cleanCatalogText(product.name),
+    brand: brand ? cleanCatalogText(brand) : undefined,
+    description: product.description ? cleanCatalogText(product.description) : undefined,
+    specifications: cleanedSpecifications,
+    variants: product.variants.map((variant) => ({
+      ...variant,
+      name: cleanCatalogText(variant.name),
+      value: cleanCatalogText(variant.value),
+    })),
+    images: normalizedImages.map((image) => ({ ...image, alt: image.alt ? cleanCatalogText(image.alt) : image.alt })),
+    category,
+  };
 }
 
 function isCatalogPlaceholder(product: Product) {
