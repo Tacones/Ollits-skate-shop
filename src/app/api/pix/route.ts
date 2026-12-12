@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { products, getProductPrice } from '@/data/catalog';
 import { createMercadoPagoPixOrder, type CreatePixOrderPayload } from '@/lib/mercadopago';
+import { attachProviderOrder, createPendingOrder } from '@/lib/reviews';
 
 export const runtime = 'nodejs';
 
@@ -31,6 +32,7 @@ export async function POST(request: Request) {
   if (!Array.isArray(body.items) || body.items.length === 0) return NextResponse.json({ error: 'Seu carrinho está vazio.' }, { status: 400 });
 
   let totalCents = 0;
+  const purchasedProductIds: string[] = [];
   for (const item of body.items) {
     const product = products.find((candidate) => candidate.id === item.productId);
     const quantity = Number(item.quantity);
@@ -40,13 +42,18 @@ export async function POST(request: Request) {
     const unitPriceCents = Math.round(getProductPrice(product) * 100);
     if (!Number.isFinite(unitPriceCents) || unitPriceCents <= 0) return NextResponse.json({ error: 'Preço inválido para um dos produtos.' }, { status: 400 });
     totalCents += unitPriceCents * quantity;
+    purchasedProductIds.push(product.id);
   }
+
+  const pendingOrder = process.env.DATABASE_URL || process.env.POSTGRES_URL
+    ? await createPendingOrder({ productIds: purchasedProductIds, paymentMethod: 'pix' })
+    : null;
 
   const payload: CreatePixOrderPayload = {
     type: 'online',
     processing_mode: 'automatic',
     total_amount: moneyFromCents(totalCents),
-    external_reference: `ollits-pix-${crypto.randomUUID()}`.slice(0, 64),
+    external_reference: pendingOrder?.orderId || `ollits-pix-${crypto.randomUUID()}`.slice(0, 64),
     payer: { email, first_name: firstName, last_name: lastName, identification: { type: 'CPF', number: cpf } },
     transactions: {
       payments: [{ amount: moneyFromCents(totalCents), payment_method: { id: 'pix', type: 'bank_transfer' }, expiration_time: 'P1D' }],
@@ -62,7 +69,8 @@ export async function POST(request: Request) {
       console.error('Mercado Pago Pix order creation failed:', response.status, result.message || result.error);
       return NextResponse.json({ error: 'O Mercado Pago não conseguiu gerar o Pix. Tente novamente em instantes.' }, { status: 502 });
     }
-    return NextResponse.json({ orderId: result.id, status: result.status, statusDetail: result.status_detail, qrCode, qrCodeBase64, amount: moneyFromCents(totalCents) });
+    if (pendingOrder) await attachProviderOrder(pendingOrder.orderId, result.id);
+    return NextResponse.json({ orderId: result.id, status: result.status, statusDetail: result.status_detail, qrCode, qrCodeBase64, amount: moneyFromCents(totalCents), reviewUrl: pendingOrder ? `/pedido/sucesso?orderId=${encodeURIComponent(pendingOrder.orderId)}&reviewToken=${encodeURIComponent(pendingOrder.reviewToken)}` : undefined });
   } catch (error) {
     console.error('Mercado Pago Pix request failed:', error instanceof Error ? error.message : 'unknown error');
     return NextResponse.json({ error: 'Não foi possível conectar ao Mercado Pago. Tente novamente em instantes.' }, { status: 502 });

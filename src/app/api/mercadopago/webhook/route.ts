@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getMercadoPagoOrder, isValidWebhookSignature } from '@/lib/mercadopago';
+import { markOrderFromMercadoPago } from '@/lib/reviews';
 
 export const runtime = 'nodejs';
 
@@ -47,6 +48,11 @@ export async function POST(request: Request) {
     if (!response.ok) {
       console.error('Mercado Pago order lookup failed:', response.status, result.message || result.error);
       return NextResponse.json({ error: 'Não foi possível consultar a order.' }, { status: 502 });
+    }
+
+    if (process.env.DATABASE_URL || process.env.POSTGRES_URL) {
+      const paymentStatus = result.transactions?.payments?.[0]?.status;
+      await markOrderFromMercadoPago(dataId, result.status || 'pending', paymentStatus);
     }
 
     console.info('Mercado Pago order notification processed:', {

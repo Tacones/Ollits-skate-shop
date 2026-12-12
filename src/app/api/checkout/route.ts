@@ -5,6 +5,7 @@ import {
   createMercadoPagoOrder,
   type CreateOrderPayload,
 } from '@/lib/mercadopago';
+import { attachProviderOrder, createPendingOrder } from '@/lib/reviews';
 
 export const runtime = 'nodejs';
 
@@ -36,6 +37,7 @@ export async function POST(request: Request) {
   }
 
   const orderItems: CreateOrderPayload['items'] = [];
+  const purchasedProductIds: string[] = [];
   let totalCents = 0;
 
   for (const item of body.items) {
@@ -59,6 +61,7 @@ export async function POST(request: Request) {
     }
 
     totalCents += unitPriceCents * quantity;
+    purchasedProductIds.push(product.id);
     orderItems.push({
       external_code: buildMercadoPagoExternalCode(product),
       title: product.name.slice(0, 256),
@@ -68,15 +71,20 @@ export async function POST(request: Request) {
   }
 
   const origin = new URL(request.url).origin;
+  const pendingOrder = process.env.DATABASE_URL || process.env.POSTGRES_URL
+    ? await createPendingOrder({ productIds: purchasedProductIds, paymentMethod: 'checkout' })
+    : null;
   const payload: CreateOrderPayload = {
     type: 'online',
     processing_mode: 'manual',
     total_amount: moneyFromCents(totalCents),
-    external_reference: `ollits-${crypto.randomUUID()}`.slice(0, 64),
+    external_reference: pendingOrder?.orderId || `ollits-${crypto.randomUUID()}`.slice(0, 64),
     items: orderItems,
     config: {
       online: {
-        success_url: `${origin}/pedido/sucesso`,
+        success_url: pendingOrder
+          ? `${origin}/pedido/sucesso?orderId=${encodeURIComponent(pendingOrder.orderId)}&reviewToken=${encodeURIComponent(pendingOrder.reviewToken)}`
+          : `${origin}/pedido/sucesso`,
         failure_url: `${origin}/carrinho?pagamento=erro`,
         pending_url: `${origin}/carrinho?pagamento=pendente`,
         auto_return: 'approved',
@@ -93,6 +101,8 @@ export async function POST(request: Request) {
         { status: 502 },
       );
     }
+
+    if (pendingOrder) await attachProviderOrder(pendingOrder.orderId, result.id);
 
     return NextResponse.json({ checkoutUrl: result.checkout_url });
   } catch (error) {
