@@ -75,6 +75,17 @@ test('AliExpress hoodie import keeps the agreed price rule and apparel category'
   assert.ok(hoodie.variants.some((variant) => variant.name === 'Tamanho' && variant.value === 'XXXL'));
 });
 
+test('AliExpress casual shoes import keeps the agreed price rule and footwear category', () => {
+  const shoes = products.find((product) => product.id === 'ali-1005013455440529-casual-shoes');
+  assert.ok(shoes);
+  assert.equal(shoes.category, 'Tênis');
+  assert.equal(shoes.source, 'AliExpress');
+  assert.equal(shoes.price, 200.86);
+  assert.equal(shoes.images.length, 3);
+  assert.ok(shoes.variants.some((variant) => variant.name === 'Cor' && variant.value === 'Preto'));
+  assert.ok(shoes.variants.some((variant) => variant.name === 'Numeração' && variant.value === '48 (US 12,5)'));
+});
+
 test('catalog images are normalized for storefront rendering', () => {
   const imageUrls = products.flatMap((product) => product.images.map((image) => image.src));
   assert.ok(imageUrls.length > 0);

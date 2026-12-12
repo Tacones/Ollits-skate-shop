@@ -266,5 +266,119 @@
     "available": true,
     "sourceUrl": "https://pt.aliexpress.com/item/1005013517235191.html",
     "source": "AliExpress"
+  },
+  {
+    "id": "ali-1005013455440529-casual-shoes",
+    "sku": "AE-1005013455440529",
+    "name": "Tênis Casual Masculino Plus Size com Solado de PVC",
+    "category": "Tênis",
+    "department": "calçados",
+    "price": 200.86,
+    "priceRaw": "R$ 200,86",
+    "variants": [
+      {
+        "id": "color-black",
+        "name": "Cor",
+        "value": "Preto",
+        "available": true
+      },
+      {
+        "id": "color-khaki",
+        "name": "Cor",
+        "value": "Cáqui",
+        "available": true
+      },
+      {
+        "id": "us-39",
+        "name": "Numeração",
+        "value": "39 (US 7,5)",
+        "available": true
+      },
+      {
+        "id": "us-40",
+        "name": "Numeração",
+        "value": "40 (US 8)",
+        "available": true
+      },
+      {
+        "id": "us-41",
+        "name": "Numeração",
+        "value": "41 (US 8,5)",
+        "available": true
+      },
+      {
+        "id": "us-42",
+        "name": "Numeração",
+        "value": "42 (US 9)",
+        "available": true
+      },
+      {
+        "id": "us-43",
+        "name": "Numeração",
+        "value": "43 (US 9,5)",
+        "available": true
+      },
+      {
+        "id": "us-44",
+        "name": "Numeração",
+        "value": "44 (US 10,5)",
+        "available": true
+      },
+      {
+        "id": "us-45",
+        "name": "Numeração",
+        "value": "45 (US 11)",
+        "available": true
+      },
+      {
+        "id": "us-46",
+        "name": "Numeração",
+        "value": "46 (US 11,5)",
+        "available": true
+      },
+      {
+        "id": "us-47",
+        "name": "Numeração",
+        "value": "47 (US 12)",
+        "available": true
+      },
+      {
+        "id": "us-48",
+        "name": "Numeração",
+        "value": "48 (US 12,5)",
+        "available": true
+      }
+    ],
+    "description": "Tênis casual masculino com modelagem plus size, visual moderno e confortável para caminhadas ao ar livre e uso diário. Possui cabedal em couro sintético, forro de malha respirável, palmilha de tecido e solado de PVC com boa aderência. Disponível nas cores preto e cáqui e nos tamanhos 39 a 48. Confira a tabela de medidas antes de escolher a numeração.",
+    "specifications": {
+      "Cores": "Preto e cáqui",
+      "Numeração": "39 a 48",
+      "Cabedal": "Couro sintético",
+      "Forro": "Malha respirável",
+      "Palmilha": "Tecido",
+      "Solado": "PVC",
+      "Indicação": "Caminhadas ao ar livre e uso diário",
+      "Regra de preço": "R$ 111,59 × 1,8 (acréscimo de 80%)"
+    },
+    "images": [
+      {
+        "src": "/products/ali-1005013455440529-casual-shoes/casual-shoes-1.webp",
+        "alt": "Tênis casual masculino preto — vista principal",
+        "position": 1
+      },
+      {
+        "src": "/products/ali-1005013455440529-casual-shoes/casual-shoes-2.webp",
+        "alt": "Tênis casual masculino — vista lateral",
+        "position": 2
+      },
+      {
+        "src": "/products/ali-1005013455440529-casual-shoes/casual-shoes-3.webp",
+        "alt": "Tênis casual masculino cáqui — detalhe",
+        "position": 3
+      }
+    ],
+    "available": true,
+    "sourceUrl": "https://pt.aliexpress.com/item/1005013455440529.html",
+    "source": "AliExpress"
   }
 ]
