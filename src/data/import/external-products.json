@@ -521,5 +521,97 @@
     "available": true,
     "sourceUrl": "https://pt.aliexpress.com/item/1005008038998136.html",
     "source": "AliExpress"
+  },
+  {
+    "id": "ali-1005007406753757-evil-smile-set",
+    "sku": "AE-1005007406753757",
+    "name": "Conjunto Infantil Evil Smile com Camiseta e Short",
+    "brand": "Evil Smile",
+    "category": "Vestuário",
+    "department": "vestuário",
+    "price": 148.12,
+    "priceRaw": "R$ 148,12",
+    "variants": [
+      {
+        "id": "age-1-2",
+        "name": "Idade",
+        "value": "1–2 anos",
+        "available": true
+      },
+      {
+        "id": "age-3-4",
+        "name": "Idade",
+        "value": "3–4 anos",
+        "available": true
+      },
+      {
+        "id": "age-5-6",
+        "name": "Idade",
+        "value": "5–6 anos",
+        "available": true
+      },
+      {
+        "id": "age-7-8",
+        "name": "Idade",
+        "value": "7–8 anos",
+        "available": true
+      },
+      {
+        "id": "age-9-10",
+        "name": "Idade",
+        "value": "9–10 anos",
+        "available": true
+      },
+      {
+        "id": "age-11-12",
+        "name": "Idade",
+        "value": "11–12 anos",
+        "available": true
+      }
+    ],
+    "description": "Conjunto infantil de verão com camiseta de manga curta e short, estampa Evil Smile e visual casual para crianças. Modelo leve para dias quentes, brincadeiras e uso cotidiano. Disponível em faixas etárias de 1 a 12 anos; confira as medidas do anúncio antes de escolher.",
+    "specifications": {
+      "Marca": "Evil Smile",
+      "Composição": "Conjunto com camiseta e short",
+      "Estilo": "Casual infantil de verão",
+      "Tamanhos": "1 a 12 anos",
+      "Indicação": "Uso cotidiano e dias quentes",
+      "Regra de preço": "R$ 82,29 × 1,8 (acréscimo de 80%)"
+    },
+    "images": [
+      {
+        "src": "/products/ali-1005007406753757-evil-smile-set/kids-set-1.webp",
+        "alt": "Conjunto infantil Evil Smile — vista principal",
+        "position": 1
+      },
+      {
+        "src": "/products/ali-1005007406753757-evil-smile-set/kids-set-2.webp",
+        "alt": "Conjunto infantil Evil Smile — segunda opção visual",
+        "position": 2
+      },
+      {
+        "src": "/products/ali-1005007406753757-evil-smile-set/kids-set-3.webp",
+        "alt": "Conjunto infantil Evil Smile — detalhe da estampa",
+        "position": 3
+      },
+      {
+        "src": "/products/ali-1005007406753757-evil-smile-set/kids-set-4.webp",
+        "alt": "Conjunto infantil Evil Smile — vista do conjunto",
+        "position": 4
+      },
+      {
+        "src": "/products/ali-1005007406753757-evil-smile-set/kids-set-5.webp",
+        "alt": "Conjunto infantil Evil Smile — composição",
+        "position": 5
+      },
+      {
+        "src": "/products/ali-1005007406753757-evil-smile-set/kids-set-6.webp",
+        "alt": "Conjunto infantil Evil Smile — imagem adicional",
+        "position": 6
+      }
+    ],
+    "available": true,
+    "sourceUrl": "https://pt.aliexpress.com/item/1005007406753757.html",
+    "source": "AliExpress"
   }
 ]

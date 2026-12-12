@@ -97,6 +97,17 @@ test('AliExpress skate shoes import keeps the agreed price rule and footwear cat
   assert.ok(shoes.variants.some((variant) => variant.name === 'Numeração' && variant.value === '46 (EU 45,5)'));
 });
 
+test('AliExpress Evil Smile kids set keeps the agreed price rule and apparel category', () => {
+  const set = products.find((product) => product.id === 'ali-1005007406753757-evil-smile-set');
+  assert.ok(set);
+  assert.equal(set.category, 'Vestuário');
+  assert.equal(set.source, 'AliExpress');
+  assert.equal(set.brand, 'Evil Smile');
+  assert.equal(set.price, 148.12);
+  assert.equal(set.images.length, 6);
+  assert.ok(set.variants.some((variant) => variant.name === 'Idade' && variant.value === '11–12 anos'));
+});
+
 test('catalog images are normalized for storefront rendering', () => {
   const imageUrls = products.flatMap((product) => product.images.map((image) => image.src));
   assert.ok(imageUrls.length > 0);
