@@ -86,6 +86,17 @@ test('AliExpress casual shoes import keeps the agreed price rule and footwear ca
   assert.ok(shoes.variants.some((variant) => variant.name === 'Numeração' && variant.value === '48 (US 12,5)'));
 });
 
+test('AliExpress skate shoes import keeps the agreed price rule and footwear category', () => {
+  const shoes = products.find((product) => product.id === 'ali-1005008038998136-skate-shoes');
+  assert.ok(shoes);
+  assert.equal(shoes.category, 'Tênis');
+  assert.equal(shoes.source, 'AliExpress');
+  assert.equal(shoes.price, 171.31);
+  assert.equal(shoes.images.length, 6);
+  assert.ok(shoes.variants.some((variant) => variant.name === 'Cor' && variant.value.includes('Baihulan')));
+  assert.ok(shoes.variants.some((variant) => variant.name === 'Numeração' && variant.value === '46 (EU 45,5)'));
+});
+
 test('catalog images are normalized for storefront rendering', () => {
   const imageUrls = products.flatMap((product) => product.images.map((image) => image.src));
   assert.ok(imageUrls.length > 0);
