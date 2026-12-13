@@ -1,13 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { categories, products } from '../src/data/products.ts';
-import { getProductPrice } from '../src/data/catalog.ts';
+import { getProductPrice, productsByCategory, rotatingProductByCategory } from '../src/data/catalog.ts';
 import { validateProductVariants } from '../src/lib/product-variants.ts';
 
 test('catalog exposes the scalable storefront taxonomy', () => {
   assert.deepEqual(categories, ['Shapes', 'Trucks', 'Rodas', 'Rolamentos', 'Acessórios', 'Vestuário', 'Tênis', 'Skate Completo', 'Longboard']);
   assert.ok(Array.isArray(products));
   assert.ok(products.length > 0);
+});
+
+test('homepage rotation selects an available product with an image for every department', () => {
+  for (const category of categories) {
+    const selected = rotatingProductByCategory(category, '2026-12-13');
+    assert.ok(selected, `não encontrou produto para ${category}`);
+    assert.equal(selected?.available, true);
+    assert.ok(selected?.images[0]?.src);
+    assert.ok(productsByCategory(category).some((product) => product.id === selected?.id));
+  }
 });
 
 test('supplier products keep stable ids and valid monetary fields', () => {

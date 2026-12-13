@@ -3,7 +3,7 @@ import { ResilientImage } from '@/components/resilient-image';
 import { ProductCard } from '@/components/product-card';
 import { CustomerTestimonials } from '@/components/customer-testimonials';
 import { NewsCarousel } from '@/components/news-carousel';
-import { featuredProducts, productsByCategory } from '@/data/catalog';
+import { productsByCategory, rotatingProductByCategory } from '@/data/catalog';
 import { editorialNews } from '@/data/editorial-news';
 
 const categories = [
@@ -18,10 +18,10 @@ const categories = [
   { name: 'LONGBOARD', label: 'Para deslizar longe', filter: 'Longboard', tone: 'bg-[#e4e0eb]' },
 ] as const;
 
-const categoryProducts = categories.map((category) => ({
-  ...category,
-  product: productsByCategory(category.filter)[0],
-})).filter((item) => item.product?.available && item.product.images[0]);
+const categoryProducts = categories.flatMap((category) => {
+  const product = rotatingProductByCategory(category.filter);
+  return product ? [{ ...category, product }] : [];
+});
 
 const categoriesWithImages = categories.map((item) => ({
   ...item,

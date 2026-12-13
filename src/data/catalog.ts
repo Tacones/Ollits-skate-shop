@@ -233,6 +233,15 @@ export function productsByCategory(category: ProductCategory) {
   return products.filter((product) => product.category === category);
 }
 
+export function rotatingProductByCategory(category: ProductCategory, seed = new Date().toISOString().slice(0, 10)) {
+  const available = productsByCategory(category).filter((product) => product.available && product.images[0]);
+  if (available.length === 0) return undefined;
+
+  const key = `${seed}:${category}`;
+  const hash = [...key].reduce((value, character) => ((value * 31) + character.charCodeAt(0)) >>> 0, 7);
+  return available[hash % available.length];
+}
+
 export function productsByBrand(brand: string) {
   return products.filter((product) => product.brand === brand);
 }
