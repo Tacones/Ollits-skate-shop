@@ -33,13 +33,6 @@ const bestSellerProducts = [
   categoryProducts.find((item) => item.filter === 'Vestuário')?.product,
 ].filter((product): product is NonNullable<typeof product> => Boolean(product));
 
-const heroMain = featuredProducts.find((product) => product.category === 'Skate Completo' && !/black sheep/i.test(product.name))
-  ?? featuredProducts.find((product) => product.category.startsWith('Shape '))
-  ?? featuredProducts[0];
-const heroSideProducts = featuredProducts
-  .filter((product) => product.id !== heroMain?.id && !/black sheep/i.test(product.name) && product.images[0] && ['Tênis', 'Shapes', 'Skate Completo'].includes(product.category))
-  .slice(0, 2);
-
 const benefits = [
   ['▣', 'Frete para todo Brasil', 'Consulte as condições'],
   ['✓', 'Compra segura', 'Pagamento protegido'],
@@ -70,8 +63,8 @@ export default function Home() {
 
     <section className="container-ollits py-5 md:py-8">
       <div className="home-hero grid gap-4 overflow-hidden bg-[#242321] text-white md:grid-cols-[1.05fr_.95fr]">
-        <div className="flex flex-col justify-between p-6 sm:p-8 md:p-10"><div><p className="eyebrow text-white/65">Produtos reais do catálogo Ollits</p><h1 className="display mt-8 max-w-xl text-5xl uppercase leading-[.82] text-white sm:text-6xl md:text-8xl">Seu próximo<br /><span className="text-[var(--acid)]">rolê começa</span><br />aqui.</h1><p className="mt-6 max-w-md text-sm leading-relaxed text-white/70">Shapes, skates, tênis e peças escolhidos para acompanhar sua próxima sessão.</p></div><Link href={`/produto/${heroMain.id}`} className="mt-8 inline-block w-fit border border-white px-5 py-3 text-[10px] font-black uppercase tracking-widest text-white transition hover:bg-white hover:text-black">Ver produto em destaque ↗</Link></div>
-        <div className="home-hero-products relative min-h-[340px] bg-[#e8e5dc] p-4 sm:p-6"><div className="home-hero-main relative h-full min-h-[300px] overflow-hidden bg-white"><ResilientImage src={heroMain.images[0].src} alt={heroMain.name} fill sizes="(max-width:768px) 90vw, 48vw" className="object-contain p-8 transition duration-700 hover:scale-105 sm:p-12" /><div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-white/90 p-4 text-black backdrop-blur-sm sm:p-5"><div className="min-w-0"><p className="eyebrow text-[var(--accent)]">{heroMain.category}</p><p className="mt-1 truncate text-sm font-black uppercase">{heroMain.name}</p></div><span className="shrink-0 text-sm font-black">R$ {heroMain.price.toFixed(2).replace('.', ',')}</span></div></div>{heroSideProducts.length > 0 && <div className="home-hero-side absolute right-7 top-7 hidden w-24 gap-2 sm:grid">{heroSideProducts.map((product) => <Link key={product.id} href={`/produto/${product.id}`} className="relative aspect-square overflow-hidden border-2 border-white bg-white shadow-lg transition hover:-translate-y-1"><ResilientImage src={product.images[0].src} alt={product.name} fill sizes="96px" className="object-contain p-2" /></Link>)}</div>}</div>
+        <div className="flex flex-col justify-between p-6 sm:p-8 md:p-10"><div><p className="eyebrow text-white/65">Produtos reais do catálogo Ollits</p><h1 className="display mt-8 max-w-xl text-5xl uppercase leading-[.82] text-white sm:text-6xl md:text-8xl">Seu próximo<br /><span className="text-[var(--acid)]">rolê começa</span><br />aqui.</h1><p className="mt-6 max-w-md text-sm leading-relaxed text-white/70">Shapes, skates, tênis e peças escolhidos para acompanhar sua próxima sessão.</p></div><Link href="/monte-seu-skate" className="mt-8 inline-block w-fit border border-white px-5 py-3 text-[10px] font-black uppercase tracking-widest text-white transition hover:bg-white hover:text-black">Montar meu skate ↗</Link></div>
+        <div className="home-hero-products relative min-h-[340px] overflow-hidden bg-[#e8e5dc] p-4 sm:p-6"><div className="home-hero-art flex h-full min-h-[300px] flex-col justify-between bg-[#d8d5ca] p-7 text-[#242321] sm:p-10"><div className="flex items-start justify-between"><p className="eyebrow">Ollits / 001</p><span className="text-3xl font-black text-[var(--accent)]">↗</span></div><div><p className="display text-7xl uppercase leading-[.72] sm:text-8xl">Rua.<br /><span className="text-[var(--accent)]">Setup.</span><br />Cultura.</p><p className="mt-6 max-w-xs text-xs font-bold uppercase leading-relaxed text-black/55">Escolha suas peças, monte seu setup e faça a próxima sessão acontecer.</p></div><div className="flex items-center justify-between border-t border-black/20 pt-4"><span className="eyebrow">Skate shop independente</span><span className="text-[10px] font-black uppercase">Desde agora.</span></div></div></div>
       </div>
     </section>
 
