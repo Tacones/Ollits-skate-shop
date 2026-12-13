@@ -16,3 +16,7 @@
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .page-transition,.category-hero,.category-hero-copy,.category-hero-image,.catalog-grid,.catalog-grid > article,.benefits-track,.offers-track { animation:none!important; } * { transition-duration:.01ms!important; } }
 .prose-ollits p { margin-top: 1rem; }
 .prose-ollits strong { color: var(--foreground); }
+.category-name-row { position:relative; display:flex; min-height:32px; align-items:center; gap:5px; overflow:visible; }
+.category-skater { width:28px; height:31px; flex:none; opacity:0; transform:translateX(-34px) translateY(10px) rotate(-12deg); transform-origin:bottom center; transition:opacity .15s ease; }
+.group:hover .category-skater,.group:focus-visible .category-skater,.group:focus-within .category-skater,.group:active .category-skater { opacity:1; animation:categoryOllie .72s cubic-bezier(.2,.85,.25,1) both; }
+@keyframes categoryOllie { 0% { opacity:0; transform:translateX(-34px) translateY(10px) rotate(-18deg); } 38% { opacity:1; transform:translateX(-8px) translateY(-12px) rotate(8deg); } 70% { opacity:1; transform:translateX(0) translateY(-2px) rotate(-3deg); } 100% { opacity:1; transform:translateX(0) translateY(0) rotate(0deg); } }

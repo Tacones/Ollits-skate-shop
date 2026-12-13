@@ -4,7 +4,7 @@ export type NewsCategory =
   | 'Atletas'
   | 'Competições'
   | 'Moda e estilo'
-  | 'Lançamentos de marcas';
+  | 'Lançamento de produtos das marcas que trabalhamos';
 
 export type EditorialNews = {
   slug: string;
@@ -26,7 +26,7 @@ export const newsCategories: NewsCategory[] = [
   'Atletas',
   'Competições',
   'Moda e estilo',
-  'Lançamentos de marcas',
+  'Lançamento de produtos das marcas que trabalhamos',
 ];
 
 export const editorialNews: EditorialNews[] = [
