@@ -3,7 +3,7 @@ import { ResilientImage } from '@/components/resilient-image';
 import { ProductCard } from '@/components/product-card';
 import { CustomerTestimonials } from '@/components/customer-testimonials';
 import { NewsCarousel } from '@/components/news-carousel';
-import { productsByCategory, rotatingProductByCategory } from '@/data/catalog';
+import { getProductPrice, productsByCategory, rotatingProductByCategory } from '@/data/catalog';
 import { editorialNews } from '@/data/editorial-news';
 
 const categories = [
@@ -57,7 +57,7 @@ export default function Home() {
         <div className="offers-track">
           {[...offerSlides, ...offerSlides].map((item, index) => <Link key={`${item.product.id}-${index}`} href={`/produto/${item.product.id}`} className="offer-slide group">
             <div className="offer-slide-image"><ResilientImage src={item.product.images[0].src} alt={item.product.name} fill sizes="(max-width:640px) 78vw, 330px" className="object-contain p-7 transition duration-500 group-hover:scale-105" /></div>
-            <div className="flex min-w-0 flex-1 flex-col justify-between p-5 sm:p-6"><div><span className="inline-flex bg-[var(--accent)] px-2 py-1 text-[9px] font-black uppercase tracking-wider text-white">Até 40% OFF*</span><p className="eyebrow mt-5 text-white/50">{item.name}</p><h3 className="mt-2 line-clamp-2 text-lg font-black uppercase leading-tight">{item.product.name}</h3></div><div className="mt-5 flex items-end justify-between gap-3"><div><p className="text-[10px] uppercase tracking-wider text-white/45">A partir de</p><p className="mt-1 text-xl font-black">R$ {item.product.price.toFixed(2).replace('.', ',')}</p></div><span className="text-2xl transition group-hover:translate-x-1">↗</span></div></div>
+            <div className="flex min-w-0 flex-1 flex-col justify-between p-5 sm:p-6"><div><span className="inline-flex bg-[var(--accent)] px-2 py-1 text-[9px] font-black uppercase tracking-wider text-white">Até 40% OFF*</span><p className="eyebrow mt-5 text-white/50">{item.name}</p><h3 className="mt-2 line-clamp-2 text-lg font-black uppercase leading-tight">{item.product.name}</h3></div><div className="mt-5 flex items-end justify-between gap-3"><div><p className="text-[10px] uppercase tracking-wider text-white/45">Preço atual</p>{item.product.promotionalPrice !== undefined && <p className="text-[10px] text-white/40 line-through">{item.product.priceRaw}</p>}<p className="mt-1 text-xl font-black">R$ {getProductPrice(item.product).toFixed(2).replace('.', ',')}</p></div><span className="text-2xl transition group-hover:translate-x-1">↗</span></div></div>
           </Link>)}
         </div>
       </div>
