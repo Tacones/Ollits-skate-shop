@@ -716,5 +716,97 @@
     "available": true,
     "sourceUrl": "https://pt.aliexpress.com/item/1005011878478008.html",
     "source": "AliExpress"
+  },
+  {
+    "id": "ali-1005010579185494-knitted-beanie",
+    "sku": "AE-1005010579185494",
+    "name": "Gorro de Tricô Unissex com Letras",
+    "category": "Acessórios",
+    "department": "acessórios",
+    "price": 35.98,
+    "priceRaw": "R$ 35,98",
+    "variants": [
+      {
+        "id": "color-white",
+        "name": "Cor",
+        "value": "Branco",
+        "available": true
+      },
+      {
+        "id": "color-black",
+        "name": "Cor",
+        "value": "Preto",
+        "available": true
+      },
+      {
+        "id": "color-ginger-yellow",
+        "name": "Cor",
+        "value": "Amarelo-gengibre",
+        "available": true
+      },
+      {
+        "id": "color-khaki",
+        "name": "Cor",
+        "value": "Cáqui",
+        "available": true
+      },
+      {
+        "id": "color-brown",
+        "name": "Cor",
+        "value": "Marrom",
+        "available": true
+      },
+      {
+        "id": "size-56-58",
+        "name": "Tamanho",
+        "value": "56–58 cm",
+        "available": true
+      }
+    ],
+    "description": "Gorro de tricô unissex com letras, desenvolvido para manter a cabeça aquecida em dias frios. O modelo tem caimento confortável, estilo urbano e tamanho de 56 a 58 cm. Disponível em branco, preto, amarelo-gengibre, cáqui e marrom para combinar com diferentes produções casuais.",
+    "specifications": {
+      "Modelo": "Gorro de tricô unissex",
+      "Cores": "Branco, preto, amarelo-gengibre, cáqui e marrom",
+      "Tamanho": "56–58 cm",
+      "Material informado no anúncio": "Poliéster",
+      "Característica": "Aquecimento",
+      "Indicação": "Uso casual e atividades ao ar livre",
+      "Regra de preço": "R$ 19,99 × 1,8 (acréscimo de 80%)"
+    },
+    "images": [
+      {
+        "src": "https://ae-pic-a1.aliexpress-media.com/kf/S086d528555594dd8a6ae43946098d884U.jpg",
+        "alt": "Gorro de tricô unissex — vista principal",
+        "position": 1
+      },
+      {
+        "src": "https://ae-pic-a1.aliexpress-media.com/kf/Sd45977eb16464076bd7b78c299ba2ecds.jpg",
+        "alt": "Gorro de tricô — opção de cor",
+        "position": 2
+      },
+      {
+        "src": "https://ae-pic-a1.aliexpress-media.com/kf/Sad7bbd83ec624fc99eff65c203125ad6K.jpg",
+        "alt": "Gorro de tricô — detalhe do modelo",
+        "position": 3
+      },
+      {
+        "src": "https://ae-pic-a1.aliexpress-media.com/kf/Sa3bc6811c8934806aceef289b61fa64ci.jpg",
+        "alt": "Gorro de tricô — outra opção de cor",
+        "position": 4
+      },
+      {
+        "src": "https://ae-pic-a1.aliexpress-media.com/kf/S74dfcd38da69483cabcda411ddc74480B.jpg",
+        "alt": "Gorro de tricô — composição de cores",
+        "position": 5
+      },
+      {
+        "src": "https://ae-pic-a1.aliexpress-media.com/kf/Sdcad4edc372e4b3b8dd4e3d5de7100969.jpg",
+        "alt": "Gorro de tricô — imagem adicional",
+        "position": 6
+      }
+    ],
+    "available": true,
+    "sourceUrl": "https://pt.aliexpress.com/item/1005010579185494.html",
+    "source": "AliExpress"
   }
 ]
