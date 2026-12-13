@@ -108,6 +108,17 @@ test('AliExpress Evil Smile kids set keeps the agreed price rule and apparel cat
   assert.ok(set.variants.some((variant) => variant.name === 'Idade' && variant.value === '11–12 anos'));
 });
 
+test('AliExpress hooded set keeps the agreed price rule and apparel category', () => {
+  const set = products.find((product) => product.id === 'ali-1005011878478008-hooded-set');
+  assert.ok(set);
+  assert.equal(set.category, 'Vestuário');
+  assert.equal(set.source, 'AliExpress');
+  assert.equal(set.price, 113.96);
+  assert.equal(set.images.length, 6);
+  assert.ok(set.variants.some((variant) => variant.name === 'Cor' && variant.value === 'Cinza'));
+  assert.ok(set.variants.some((variant) => variant.name === 'Tamanho' && variant.value === 'XXXL'));
+});
+
 test('catalog images are normalized for storefront rendering', () => {
   const imageUrls = products.flatMap((product) => product.images.map((image) => image.src));
   assert.ok(imageUrls.length > 0);

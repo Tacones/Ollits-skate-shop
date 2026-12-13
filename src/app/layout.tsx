@@ -5,6 +5,7 @@ import { Footer } from '@/components/footer';
 import { CartProvider } from '@/components/cart-provider';
 import { WhatsAppFloat } from '@/components/whatsapp-float';
 import { AnalyticsScripts } from '@/components/analytics-scripts';
+import { AuthProvider } from '@/components/auth-provider';
 
 const siteUrl = 'https://ollits-skate-shop-zeta.vercel.app';
 const siteTitle = 'Ollits Skate Shop | Skates, shapes e acessórios';
@@ -34,5 +35,5 @@ const structuredData = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="pt-BR"><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><AnalyticsScripts /><CartProvider><Header /><main className="page-transition">{children}</main><Footer /><WhatsAppFloat /></CartProvider></body></html>;
+  return <html lang="pt-BR"><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><AnalyticsScripts /><AuthProvider><CartProvider><Header /><main className="page-transition">{children}</main><Footer /><WhatsAppFloat /></CartProvider></AuthProvider></body></html>;
 }

@@ -613,5 +613,108 @@
     "available": true,
     "sourceUrl": "https://pt.aliexpress.com/item/1005007406753757.html",
     "source": "AliExpress"
+  },
+  {
+    "id": "ali-1005011878478008-hooded-set",
+    "sku": "AE-1005011878478008",
+    "name": "Conjunto Moletom Masculino com Capuz e Calça",
+    "category": "Vestuário",
+    "department": "vestuário",
+    "price": 113.96,
+    "priceRaw": "R$ 113,96",
+    "variants": [
+      {
+        "id": "color-black",
+        "name": "Cor",
+        "value": "Preto",
+        "available": true
+      },
+      {
+        "id": "color-gray",
+        "name": "Cor",
+        "value": "Cinza",
+        "available": true
+      },
+      {
+        "id": "size-s",
+        "name": "Tamanho",
+        "value": "S",
+        "available": true
+      },
+      {
+        "id": "size-m",
+        "name": "Tamanho",
+        "value": "M",
+        "available": true
+      },
+      {
+        "id": "size-l",
+        "name": "Tamanho",
+        "value": "L",
+        "available": true
+      },
+      {
+        "id": "size-xl",
+        "name": "Tamanho",
+        "value": "XL",
+        "available": true
+      },
+      {
+        "id": "size-xxl",
+        "name": "Tamanho",
+        "value": "XXL",
+        "available": true
+      },
+      {
+        "id": "size-xxxl",
+        "name": "Tamanho",
+        "value": "XXXL",
+        "available": true
+      }
+    ],
+    "description": "Conjunto masculino com moletom de capuz e calça combinando, estampa na frente e nas costas e visual urbano para uso casual. Modelo confortável para dias frios, passeios e streetwear. Disponível nas cores preto e cinza e nos tamanhos S a XXXL; confira a tabela de medidas antes de escolher.",
+    "specifications": {
+      "Modelo": "Conjunto com moletom de capuz e calça",
+      "Cores": "Preto e cinza",
+      "Tamanhos": "S a XXXL",
+      "Estampa": "Frontal e traseira",
+      "Indicação": "Uso casual, dias frios e streetwear",
+      "Regra de preço": "R$ 63,31 × 1,8 (acréscimo de 80%)"
+    },
+    "images": [
+      {
+        "src": "/products/ali-1005011878478008-hooded-set/hooded-set-1.webp",
+        "alt": "Conjunto moletom masculino — vista principal",
+        "position": 1
+      },
+      {
+        "src": "/products/ali-1005011878478008-hooded-set/hooded-set-2.webp",
+        "alt": "Conjunto moletom masculino — segunda cor",
+        "position": 2
+      },
+      {
+        "src": "/products/ali-1005011878478008-hooded-set/hooded-set-3.webp",
+        "alt": "Conjunto moletom masculino — detalhe frontal",
+        "position": 3
+      },
+      {
+        "src": "/products/ali-1005011878478008-hooded-set/hooded-set-4.webp",
+        "alt": "Conjunto moletom masculino — vista traseira",
+        "position": 4
+      },
+      {
+        "src": "/products/ali-1005011878478008-hooded-set/hooded-set-5.webp",
+        "alt": "Conjunto moletom masculino — detalhe do capuz",
+        "position": 5
+      },
+      {
+        "src": "/products/ali-1005011878478008-hooded-set/hooded-set-6.webp",
+        "alt": "Conjunto moletom masculino — imagem adicional",
+        "position": 6
+      }
+    ],
+    "available": true,
+    "sourceUrl": "https://pt.aliexpress.com/item/1005011878478008.html",
+    "source": "AliExpress"
   }
 ]
