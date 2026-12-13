@@ -1,12 +1,13 @@
 import { NextResponse } from 'next/server';
 import { products, getProductPrice } from '@/data/catalog';
+import { validateProductVariants } from '@/lib/product-variants';
 import { createMercadoPagoPixOrder, type CreatePixOrderPayload } from '@/lib/mercadopago';
 import { attachProviderOrder, createPendingOrder } from '@/lib/reviews';
 
 export const runtime = 'nodejs';
 
 type PixRequest = {
-  items?: Array<{ productId?: string; quantity?: number }>;
+  items?: Array<{ productId?: string; quantity?: number; variantIds?: string[] }>;
   payer?: { email?: string; firstName?: string; lastName?: string; cpf?: string };
 };
 
@@ -39,6 +40,10 @@ export async function POST(request: Request) {
     if (!product || !product.available || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
       return NextResponse.json({ error: 'Um dos produtos não está disponível ou tem quantidade inválida.' }, { status: 400 });
     }
+
+    const variantResult = validateProductVariants(product, item.variantIds);
+    if (!variantResult.ok) return NextResponse.json({ error: variantResult.error }, { status: 400 });
+
     const unitPriceCents = Math.round(getProductPrice(product) * 100);
     if (!Number.isFinite(unitPriceCents) || unitPriceCents <= 0) return NextResponse.json({ error: 'Preço inválido para um dos produtos.' }, { status: 400 });
     totalCents += unitPriceCents * quantity;

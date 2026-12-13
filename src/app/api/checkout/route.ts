@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { products, getProductPrice } from '@/data/catalog';
+import { validateProductVariants } from '@/lib/product-variants';
 import {
   buildMercadoPagoExternalCode,
   createMercadoPagoOrder,
@@ -10,7 +11,7 @@ import { attachProviderOrder, createPendingOrder } from '@/lib/reviews';
 export const runtime = 'nodejs';
 
 type CheckoutRequest = {
-  items?: Array<{ productId?: string; quantity?: number }>;
+  items?: Array<{ productId?: string; quantity?: number; variantIds?: string[] }>;
 };
 
 function moneyFromCents(cents: number) {
@@ -51,6 +52,9 @@ export async function POST(request: Request) {
       );
     }
 
+    const variantResult = validateProductVariants(product, item.variantIds);
+    if (!variantResult.ok) return NextResponse.json({ error: variantResult.error }, { status: 400 });
+
     const price = getProductPrice(product);
     const unitPriceCents = Math.round(price * 100);
     if (!Number.isFinite(unitPriceCents) || unitPriceCents <= 0) {
@@ -64,7 +68,7 @@ export async function POST(request: Request) {
     purchasedProductIds.push(product.id);
     orderItems.push({
       external_code: buildMercadoPagoExternalCode(product),
-      title: product.name.slice(0, 256),
+      title: `${product.name}${variantResult.label ? ` — ${variantResult.label}` : ''}`.slice(0, 256),
       quantity,
       unit_price: moneyFromCents(unitPriceCents),
     });

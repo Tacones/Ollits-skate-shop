@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { categories, products } from '../src/data/products.ts';
 import { getProductPrice } from '../src/data/catalog.ts';
+import { validateProductVariants } from '../src/lib/product-variants.ts';
 
 test('catalog exposes the scalable storefront taxonomy', () => {
   assert.deepEqual(categories, ['Shapes', 'Trucks', 'Rodas', 'Rolamentos', 'Acessórios', 'Vestuário', 'Tênis', 'Skate Completo', 'Longboard']);
@@ -166,4 +167,24 @@ test('every product variation has a unique usable id and readable label', () => 
     assert.ok(product.variants.every((variant) => variant.id && variant.name && variant.value));
     assert.ok(product.variants.every((variant) => !/^variation\[\d+\]$/i.test(variant.name)));
   }
+});
+
+test('variant validation requires one available option in every group', () => {
+  const product = products.find((item) => item.id === 'ali-1005011878478008-hooded-set');
+  assert.ok(product);
+  const color = product.variants.find((variant) => variant.name === 'Cor' && variant.value === 'Preto');
+  const size = product.variants.find((variant) => variant.name === 'Tamanho' && variant.value === 'M');
+  assert.ok(color && size);
+  const valid = validateProductVariants(product, [color.id, size.id]);
+  assert.equal(valid.ok, true);
+  if (valid.ok) assert.match(valid.label, /Cor: Preto/);
+  assert.equal(validateProductVariants(product, [color.id]).ok, false);
+  assert.equal(validateProductVariants(product, ['variant-from-another-product', size.id]).ok, false);
+});
+
+test('products without variants reject forged selections', () => {
+  const product = products.find((item) => item.variants.length === 0);
+  assert.ok(product);
+  assert.equal(validateProductVariants(product).ok, true);
+  assert.equal(validateProductVariants(product, ['forged-id']).ok, false);
 });
