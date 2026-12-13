@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ResilientImage } from '@/components/resilient-image';
 import { ProductCard } from '@/components/product-card';
-import { featuredProducts } from '@/data/products';
+import { featuredProducts, productsByCategory } from '@/data/catalog';
 
 const categories = [
   { name: 'SHAPES', label: 'A base do seu skate', filter: 'Shapes', tone: 'bg-[#ebe8dc]' },
@@ -13,22 +13,25 @@ const categories = [
   { name: 'TÊNIS', label: 'Conforto para o rolê', filter: 'Tênis', tone: 'bg-[#e6ded7]' },
   { name: 'SKATE COMPLETO', label: 'Pronto para andar', filter: 'Skate Completo', tone: 'bg-[#dfe4dc]' },
   { name: 'LONGBOARD', label: 'Para deslizar longe', filter: 'Longboard', tone: 'bg-[#e4e0eb]' },
-];
+] as const;
+
+const categoryProducts = categories.map((category) => ({
+  ...category,
+  product: productsByCategory(category.filter)[0],
+})).filter((item) => item.product?.available && item.product.images[0]);
 
 const categoriesWithImages = categories.map((item) => ({
   ...item,
-  image: featuredProducts.find((product) => product.images[0] && (item.filter === 'Shapes'
-    ? product.category.startsWith('Shape ')
-    : product.category === item.filter))?.images[0],
+  image: productsByCategory(item.filter).find((product) => product.available && product.images[0])?.images[0],
 }));
 
-const picked = ['Shapes', 'Trucks', 'Rodas', 'Rolamentos', 'Acessórios', 'Vestuário']
-  .flatMap((category) => featuredProducts
-    .filter((product) => product.available && product.images[0] && (category === 'Shapes'
-      ? product.category.startsWith('Shape ')
-      : product.category === category))
-    .slice(0, 2))
-  .slice(0, 8);
+const offerSlides = categoryProducts;
+const bestSellerProducts = [
+  categoryProducts.find((item) => item.filter === 'Skate Completo')?.product,
+  categoryProducts.find((item) => item.filter === 'Tênis')?.product,
+  categoryProducts.find((item) => item.filter === 'Shapes')?.product,
+  categoryProducts.find((item) => item.filter === 'Vestuário')?.product,
+].filter((product): product is NonNullable<typeof product> => Boolean(product));
 
 const heroMain = featuredProducts.find((product) => product.category === 'Skate Completo')
   ?? featuredProducts.find((product) => product.category.startsWith('Shape '))
@@ -47,44 +50,39 @@ const benefits = [
 
 export default function Home() {
   return <>
+    <section className="home-offers border-y border-black/10 bg-[#242321] py-4 text-white sm:py-6" aria-labelledby="ofertas-title">
+      <div className="container-ollits">
+        <div className="mb-4 flex items-end justify-between gap-4 sm:mb-5">
+          <div><p className="eyebrow text-[var(--acid)]">Ofertas em movimento</p><h2 id="ofertas-title" className="display mt-2 text-4xl uppercase leading-[.8] sm:text-6xl">Escolha seu<br />próximo rolê.</h2></div>
+          <Link href="/loja" className="hidden text-[10px] font-black uppercase underline underline-offset-4 sm:block">Ver catálogo ↗</Link>
+        </div>
+      </div>
+      <div className="offers-marquee" role="region" aria-label="Ofertas por categoria">
+        <div className="offers-track">
+          {[...offerSlides, ...offerSlides].map((item, index) => <Link key={`${item.product.id}-${index}`} href={`/produto/${item.product.id}`} className="offer-slide group">
+            <div className="offer-slide-image"><ResilientImage src={item.product.images[0].src} alt={item.product.name} fill sizes="(max-width:640px) 78vw, 330px" className="object-contain p-7 transition duration-500 group-hover:scale-105" /></div>
+            <div className="flex min-w-0 flex-1 flex-col justify-between p-5 sm:p-6"><div><span className="inline-flex bg-[var(--accent)] px-2 py-1 text-[9px] font-black uppercase tracking-wider text-white">Até 40% OFF*</span><p className="eyebrow mt-5 text-white/50">{item.name}</p><h3 className="mt-2 line-clamp-2 text-lg font-black uppercase leading-tight">{item.product.name}</h3></div><div className="mt-5 flex items-end justify-between gap-3"><div><p className="text-[10px] uppercase tracking-wider text-white/45">A partir de</p><p className="mt-1 text-xl font-black">R$ {item.product.price.toFixed(2).replace('.', ',')}</p></div><span className="text-2xl transition group-hover:translate-x-1">↗</span></div></div>
+          </Link>)}
+        </div>
+      </div>
+      <div className="container-ollits mt-3"><p className="text-[9px] leading-relaxed text-white/40">*Campanhas e descontos variam conforme o produto, período e disponibilidade. O preço exibido é o valor vigente no catálogo.</p></div>
+    </section>
+
     <section className="container-ollits py-5 md:py-8">
       <div className="home-hero grid gap-4 overflow-hidden bg-[#242321] text-white md:grid-cols-[1.05fr_.95fr]">
-        <div className="flex flex-col justify-between p-6 sm:p-8 md:p-10">
-          <div>
-            <p className="eyebrow text-white/65">Produtos reais do catálogo Ollits</p>
-            <h1 className="display mt-8 max-w-xl text-5xl uppercase leading-[.82] text-white sm:text-6xl md:text-8xl">Seu próximo<br /><span className="text-[var(--acid)]">rolê começa</span><br />aqui.</h1>
-            <p className="mt-6 max-w-md text-sm leading-relaxed text-white/70">Shapes, skates, tênis e peças escolhidos para acompanhar sua próxima sessão.</p>
-          </div>
-          <Link href={`/produto/${heroMain.id}`} className="mt-8 inline-block w-fit border border-white px-5 py-3 text-[10px] font-black uppercase tracking-widest text-white transition hover:bg-white hover:text-black">Ver produto em destaque ↗</Link>
-        </div>
-        <div className="home-hero-products relative min-h-[340px] bg-[#e8e5dc] p-4 sm:p-6">
-          <div className="home-hero-main relative h-full min-h-[300px] overflow-hidden bg-white">
-            <ResilientImage src={heroMain.images[0].src} alt={heroMain.name} fill sizes="(max-width:768px) 90vw, 48vw" className="object-contain p-8 transition duration-700 hover:scale-105 sm:p-12" />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-white/90 p-4 text-black backdrop-blur-sm sm:p-5">
-              <div className="min-w-0"><p className="eyebrow text-[var(--accent)]">{heroMain.category}</p><p className="mt-1 truncate text-sm font-black uppercase">{heroMain.name}</p></div>
-              <span className="shrink-0 text-sm font-black">R$ {heroMain.price.toFixed(2).replace('.', ',')}</span>
-            </div>
-          </div>
-          {heroSideProducts.length > 0 && <div className="home-hero-side absolute right-7 top-7 hidden w-24 gap-2 sm:grid">
-            {heroSideProducts.map((product) => <Link key={product.id} href={`/produto/${product.id}`} className="relative aspect-square overflow-hidden border-2 border-white bg-white shadow-lg transition hover:-translate-y-1"><ResilientImage src={product.images[0].src} alt={product.name} fill sizes="96px" className="object-contain p-2" /></Link>)}
-          </div>}
-        </div>
+        <div className="flex flex-col justify-between p-6 sm:p-8 md:p-10"><div><p className="eyebrow text-white/65">Produtos reais do catálogo Ollits</p><h1 className="display mt-8 max-w-xl text-5xl uppercase leading-[.82] text-white sm:text-6xl md:text-8xl">Seu próximo<br /><span className="text-[var(--acid)]">rolê começa</span><br />aqui.</h1><p className="mt-6 max-w-md text-sm leading-relaxed text-white/70">Shapes, skates, tênis e peças escolhidos para acompanhar sua próxima sessão.</p></div><Link href={`/produto/${heroMain.id}`} className="mt-8 inline-block w-fit border border-white px-5 py-3 text-[10px] font-black uppercase tracking-widest text-white transition hover:bg-white hover:text-black">Ver produto em destaque ↗</Link></div>
+        <div className="home-hero-products relative min-h-[340px] bg-[#e8e5dc] p-4 sm:p-6"><div className="home-hero-main relative h-full min-h-[300px] overflow-hidden bg-white"><ResilientImage src={heroMain.images[0].src} alt={heroMain.name} fill sizes="(max-width:768px) 90vw, 48vw" className="object-contain p-8 transition duration-700 hover:scale-105 sm:p-12" /><div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-white/90 p-4 text-black backdrop-blur-sm sm:p-5"><div className="min-w-0"><p className="eyebrow text-[var(--accent)]">{heroMain.category}</p><p className="mt-1 truncate text-sm font-black uppercase">{heroMain.name}</p></div><span className="shrink-0 text-sm font-black">R$ {heroMain.price.toFixed(2).replace('.', ',')}</span></div></div>{heroSideProducts.length > 0 && <div className="home-hero-side absolute right-7 top-7 hidden w-24 gap-2 sm:grid">{heroSideProducts.map((product) => <Link key={product.id} href={`/produto/${product.id}`} className="relative aspect-square overflow-hidden border-2 border-white bg-white shadow-lg transition hover:-translate-y-1"><ResilientImage src={product.images[0].src} alt={product.name} fill sizes="96px" className="object-contain p-2" /></Link>)}</div>}</div>
       </div>
     </section>
 
-    <section className="benefits-marquee border-y border-black/10 bg-white" aria-label="Benefícios da Ollits">
-      <div className="benefits-track">
-        {[...benefits, ...benefits].map(([icon, title, subtitle], index) => <div className="benefit-item" key={`${title}-${index}`}><span className="benefit-icon" aria-hidden="true">{icon}</span><div><p>{title}</p><small>{subtitle}</small></div></div>)}
-      </div>
-    </section>
+    <section className="benefits-marquee border-y border-black/10 bg-white" aria-label="Benefícios da Ollits"><div className="benefits-track">{[...benefits, ...benefits].map(([icon, title, subtitle], index) => <div className="benefit-item" key={`${title}-${index}`}><span className="benefit-icon" aria-hidden="true">{icon}</span><div><p>{title}</p><small>{subtitle}</small></div></div>)}</div></section>
 
-    <section className="container-ollits py-12 md:py-20">
-      <div className="mb-8 flex items-end justify-between"><div><p className="eyebrow text-[var(--accent)]">Navegue por categoria</p><h2 className="display mt-3 text-5xl uppercase leading-[.8] md:text-7xl">Encontre seu<br />setup</h2></div><Link href="/loja" className="text-[10px] font-black uppercase underline">Ver todas ↗</Link></div>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">{categoriesWithImages.map((item) => <Link key={item.name} href={`/loja?categoria=${encodeURIComponent(item.filter)}`} className={`group flex min-h-[225px] flex-col overflow-hidden ${item.tone} md:min-h-[270px]`}><div className="relative flex min-h-[150px] flex-1 items-center justify-center overflow-hidden md:min-h-[180px]">{item.image && <ResilientImage src={item.image.src} alt={item.label} fill sizes="(max-width:768px) 50vw,33vw" className="object-contain p-5 opacity-85 mix-blend-multiply transition duration-500 group-hover:scale-105 md:p-8" />}</div><div className="flex items-start justify-between gap-3 border-t border-black/10 bg-white/50 px-4 py-4 md:px-7 md:py-5"><div><span className="eyebrow">{item.name}</span><p className="mt-2 max-w-[170px] text-xs font-bold uppercase leading-tight">{item.label}</p></div><span className="shrink-0 text-xl transition group-hover:translate-x-1">↗</span></div></Link>)}</div>
-    </section>
+    <section className="container-ollits py-12 md:py-20"><div className="mb-8 flex items-end justify-between"><div><p className="eyebrow text-[var(--accent)]">Navegue por categoria</p><h2 className="display mt-3 text-5xl uppercase leading-[.8] md:text-7xl">Encontre seu<br />setup</h2></div><Link href="/loja" className="text-[10px] font-black uppercase underline">Ver todas ↗</Link></div><div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">{categoriesWithImages.map((item) => <Link key={item.name} href={`/loja?categoria=${encodeURIComponent(item.filter)}`} className={`group flex min-h-[225px] flex-col overflow-hidden ${item.tone} md:min-h-[270px]`}><div className="relative flex min-h-[150px] flex-1 items-center justify-center overflow-hidden md:min-h-[180px]">{item.image && <ResilientImage src={item.image.src} alt={item.label} fill sizes="(max-width:768px) 50vw,33vw" className="object-contain p-5 opacity-85 mix-blend-multiply transition duration-500 group-hover:scale-105 md:p-8" />}</div><div className="flex items-start justify-between gap-3 border-t border-black/10 bg-white/50 px-4 py-4 md:px-7 md:py-5"><div><span className="eyebrow">{item.name}</span><p className="mt-2 max-w-[170px] text-xs font-bold uppercase leading-tight">{item.label}</p></div><span className="shrink-0 text-xl transition group-hover:translate-x-1">↗</span></div></Link>)}</div></section>
 
-    <section className="border-y border-black/10 bg-[#eeece6] py-12 md:py-20"><div className="container-ollits"><div className="mb-8 flex items-end justify-between"><div><p className="eyebrow text-[var(--accent)]">Seleção da semana</p><h2 className="display mt-3 text-5xl uppercase leading-[.8] md:text-7xl">Destaques</h2></div><Link href="/loja" className="text-[10px] font-black uppercase underline">Ver produtos ↗</Link></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{picked.slice(0, 4).map((product) => <ProductCard key={product.id} product={product} />)}</div></div></section>
+    <section className="border-y border-black/10 bg-[#eeece6] py-12 md:py-20"><div className="container-ollits"><div className="mb-8 flex items-end justify-between"><div><p className="eyebrow text-[var(--accent)]">Um produto de cada departamento</p><h2 className="display mt-3 text-5xl uppercase leading-[.8] md:text-7xl">Conheça<br />a Ollits</h2></div><Link href="/loja" className="text-[10px] font-black uppercase underline">Ver produtos ↗</Link></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{categoryProducts.map((item) => <ProductCard key={item.product.id} product={item.product} />)}</div></div></section>
 
-    <section className="container-ollits py-12 md:py-20"><div className="grid gap-4 md:grid-cols-2"><Link href="/culture" className="group min-h-[280px] bg-[#242321] p-7 text-white md:p-10"><div className="flex h-full flex-col justify-between"><p className="eyebrow text-white/45">Cultura Ollits</p><div><h2 className="display text-6xl uppercase leading-[.75] text-white md:text-8xl">Mais que<br /><span className="text-[var(--acid)]">skate.</span></h2><p className="mt-6 text-[10px] font-black uppercase underline">Conheça nossa história ↗</p></div></div></Link><div className="flex min-h-[280px] flex-col justify-between bg-[#c95751] p-7 text-white md:p-10"><p className="eyebrow text-white/65">Na rua desde agora</p><h2 className="display max-w-lg text-5xl uppercase leading-[.82] text-white sm:text-6xl md:text-8xl">Feito para<br />a próxima<br />sessão.</h2></div></div></section>
+    <section className="container-ollits py-12 md:py-20"><div className="mb-8 flex items-end justify-between"><div><p className="eyebrow text-[var(--accent)]">Seleção Ollits</p><h2 className="display mt-3 text-5xl uppercase leading-[.8] md:text-7xl">Mais<br />vendidos</h2></div><Link href="/loja" className="text-[10px] font-black uppercase underline">Ver catálogo ↗</Link></div><p className="mb-8 max-w-xl text-sm leading-relaxed text-black/60">Uma seleção dos produtos que mais chamam atenção de quem está montando ou renovando o setup.</p><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{bestSellerProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div></section>
+
+    <section className="container-ollits pb-12 md:pb-20"><div className="grid gap-4 md:grid-cols-2"><Link href="/culture" className="group min-h-[280px] bg-[#242321] p-7 text-white md:p-10"><div className="flex h-full flex-col justify-between"><p className="eyebrow text-white/45">Cultura Ollits</p><div><h2 className="display text-6xl uppercase leading-[.75] text-white md:text-8xl">Mais que<br /><span className="text-[var(--acid)]">skate.</span></h2><p className="mt-6 text-[10px] font-black uppercase underline">Conheça nossa história ↗</p></div></div></Link><div className="flex min-h-[280px] flex-col justify-between bg-[#c95751] p-7 text-white md:p-10"><p className="eyebrow text-white/65">Na rua desde agora</p><h2 className="display max-w-lg text-5xl uppercase leading-[.82] text-white sm:text-6xl md:text-8xl">Feito para<br />a próxima<br />sessão.</h2></div></div></section>
   </>;
 }
