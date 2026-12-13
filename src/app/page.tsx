@@ -43,7 +43,7 @@ const homeBanners = [
   { eyebrow: 'Ollits Skate Shop', title: 'Seu próximo rolê começa aqui.', description: 'Produtos reais do catálogo, curadoria independente e ajuda para montar um setup do seu jeito — mesmo se você estiver começando agora.', cta: 'Conhecer a loja', href: '/loja', tone: 'bg-[#242321]' },
   { eyebrow: 'Setup sem complicação', title: 'Do primeiro shape ao skate completo.', description: 'Shapes, trucks, rodas, tênis e vestuário separados por categoria para você escolher com calma e comprar com segurança.', cta: 'Montar meu skate', href: '/monte-seu-skate', tone: 'bg-[#354337]', product: bannerProduct },
   { eyebrow: 'Ofertas com preço real', title: 'Promoções que aparecem no catálogo.', description: 'Quando existe preço promocional, mostramos também o valor original. Confira as condições vigentes e escolha sua próxima peça.', cta: 'Ver promoções', href: '/loja', tone: 'bg-[#6d302f]', product: promoProduct, badge: promoProduct?.discountPercent ? `${promoProduct.discountPercent}% OFF` : 'Oferta' },
-  { eyebrow: 'Frete e oportunidade', title: 'Frete para todo Brasil.', description: 'Consulte as condições de envio e aproveite a seleção de produtos com condições especiais enquanto durarem as unidades disponíveis.', cta: 'Ver seleção', href: '/loja', tone: 'bg-[#3e3b48]', product: promoProduct, badge: 'Seleção' },
+  { eyebrow: 'Frete e oportunidade', title: 'Frete grátis* e queima de estoque.', description: 'Aproveite a seleção de produtos com condições especiais enquanto durarem as unidades disponíveis. Consulte as regras de frete grátis por produto, região e campanha.', cta: 'Ver seleção', href: '/loja', tone: 'bg-[#3e3b48]', product: promoProduct, badge: 'Seleção' },
 ];
 
 const benefits = [
