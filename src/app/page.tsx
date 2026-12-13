@@ -33,11 +33,11 @@ const bestSellerProducts = [
   categoryProducts.find((item) => item.filter === 'Vestuário')?.product,
 ].filter((product): product is NonNullable<typeof product> => Boolean(product));
 
-const heroMain = featuredProducts.find((product) => product.category === 'Skate Completo')
+const heroMain = featuredProducts.find((product) => product.category === 'Skate Completo' && !/black sheep/i.test(product.name))
   ?? featuredProducts.find((product) => product.category.startsWith('Shape '))
   ?? featuredProducts[0];
 const heroSideProducts = featuredProducts
-  .filter((product) => product.id !== heroMain?.id && product.images[0] && ['Tênis', 'Shapes', 'Skate Completo'].includes(product.category))
+  .filter((product) => product.id !== heroMain?.id && !/black sheep/i.test(product.name) && product.images[0] && ['Tênis', 'Shapes', 'Skate Completo'].includes(product.category))
   .slice(0, 2);
 
 const benefits = [
