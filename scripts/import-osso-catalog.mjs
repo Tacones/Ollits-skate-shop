@@ -114,16 +114,33 @@ function extractImageUrls(html, jsonLd, productName) {
 
 function extractDiscount(html) {
   const match = html.match(/(\d{1,3})%\s*OFF/i);
-  return match ? Number(match[1]) : undefined;
+  if (!match) return undefined;
+  const value = Number(match[1]);
+  return value > 0 ? value : undefined;
 }
 
 function extractStructuredPrice(html) {
+  const dataPrice = html.match(/data-product-price=["'](\d+)["']/i);
+  if (dataPrice) {
+    const cents = Number(dataPrice[1]);
+    if (Number.isFinite(cents)) return cents / 100;
+  }
   const match = html.match(/itemprop=["']price["'][^>]*content=["']([^"']+)["']/i)
     || html.match(/content=["']([^"']+)["'][^>]*itemprop=["']price["']/i);
   return match ? parseMoney(match[1]) : undefined;
 }
 
 function extractVisiblePricePair(html, currentPrice) {
+  const compareAt = html.match(/(?:&quot;|")compare_at_price_number(?:&quot;|")\s*:\s*(\d+(?:\.\d+)?)/i);
+  if (compareAt) {
+    const original = Number(compareAt[1]);
+    if (Number.isFinite(original) && currentPrice !== undefined && original > currentPrice) {
+      return {
+        priceRaw: 'R$' + original.toFixed(2).replace('.', ','),
+        promotionalPriceRaw: 'R$' + currentPrice.toFixed(2).replace('.', ','),
+      };
+    }
+  }
   const struckPrices = [];
   for (const match of html.matchAll(/<(?:del|s|strike)\b[^>]*>([\s\S]*?)<\/(?:del|s|strike)>/gi)) {
     for (const money of match[1].matchAll(/R\$\s*[\d.]+,\d{2}/g)) {
@@ -248,9 +265,13 @@ async function parseProduct(url) {
   const offer = Array.isArray(jsonLd?.offers) ? jsonLd.offers[0] : jsonLd?.offers;
   const currentPrice = extractStructuredPrice(html) ?? parseMoney(offer?.price);
   const visiblePair = extractVisiblePricePair(html, currentPrice);
-  const price = currentPrice ?? parseMoney(visiblePair.promotionalPriceRaw) ?? parseMoney(visiblePair.priceRaw) ?? 0;
-  const promotionalPrice = visiblePair.promotionalPriceRaw ? parseMoney(visiblePair.promotionalPriceRaw) : undefined;
-  const discountPercent = extractDiscount(html);
+  const originalPrice = parseMoney(visiblePair.priceRaw);
+  const hasPromotion = originalPrice !== undefined && currentPrice !== undefined && originalPrice > currentPrice;
+  const price = hasPromotion ? originalPrice : currentPrice ?? parseMoney(visiblePair.priceRaw) ?? 0;
+  const promotionalPrice = hasPromotion ? currentPrice : undefined;
+  const discountPercent = hasPromotion
+    ? Math.round((1 - currentPrice / originalPrice) * 100)
+    : extractDiscount(html);
   const description = extractProductDescription(html) || (jsonLd?.description ? stripHtml(String(jsonLd.description)) : undefined);
   const images = extractImageUrls(html, jsonLd, name).map((src, index) => ({ src, alt: name, position: index + 1 }));
   const sku = jsonLd?.sku || jsonLd?.mpn || undefined;
@@ -264,9 +285,9 @@ async function parseProduct(url) {
     category: extractCategory(parsedUrl.pathname, name),
     department: parsedUrl.pathname.split('/')[1] || undefined,
     price,
-    priceRaw: visiblePair.priceRaw,
+    priceRaw: hasPromotion ? visiblePair.priceRaw : currentPrice === undefined ? visiblePair.priceRaw : 'R$' + price.toFixed(2).replace('.', ','),
     promotionalPrice,
-    promotionalPriceRaw: visiblePair.promotionalPriceRaw,
+    promotionalPriceRaw: hasPromotion ? visiblePair.promotionalPriceRaw : undefined,
     discountPercent,
     discountPercentRaw: discountPercent === undefined ? undefined : `${discountPercent}% OFF`,
     variants: extractVariants(html),
@@ -301,14 +322,20 @@ async function main() {
   }
 
   const products = [];
-  for (const url of productUrls) {
-    try {
-      const product = await parseProduct(url);
-      if (product) products.push(product);
-    } catch (error) {
-      console.warn(`Skipping ${url}: ${error.message}`);
-    }
-    await sleep(150);
+  const urls = [...productUrls];
+  const concurrency = 8;
+  for (let offset = 0; offset < urls.length; offset += concurrency) {
+    const batch = urls.slice(offset, offset + concurrency);
+    const results = await Promise.all(batch.map(async (url) => {
+      try {
+        return await parseProduct(url);
+      } catch (error) {
+        console.warn(`Skipping ${url}: ${error.message}`);
+        return null;
+      }
+    }));
+    products.push(...results.filter(Boolean));
+    await sleep(50);
   }
 
   products.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
