@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ResilientImage } from '@/components/resilient-image';
 import { ProductCard } from '@/components/product-card';
 import { CustomerTestimonials } from '@/components/customer-testimonials';
+import { HomeBannerCarousel } from '@/components/home-banner-carousel';
 import { NewsCarousel } from '@/components/news-carousel';
 import { featuredProducts, productsByCategory } from '@/data/catalog';
 import { editorialNews } from '@/data/editorial-news';
@@ -36,6 +37,15 @@ const bestSellerProducts = [
   categoryProducts.find((item) => item.filter === 'Vestuário')?.product,
 ].filter((product): product is NonNullable<typeof product> => Boolean(product));
 
+const promoProduct = featuredProducts.find((product) => product.promotionalPrice && product.images[0]) ?? featuredProducts.find((product) => product.images[0]);
+const bannerProduct = bestSellerProducts[0] ?? featuredProducts.find((product) => product.images[0]);
+const homeBanners = [
+  { eyebrow: 'Ollits Skate Shop', title: 'Seu próximo rolê começa aqui.', description: 'Produtos reais do catálogo, curadoria independente e ajuda para montar um setup do seu jeito — mesmo se você estiver começando agora.', cta: 'Conhecer a loja', href: '/loja', tone: 'bg-[#242321]' },
+  { eyebrow: 'Setup sem complicação', title: 'Do primeiro shape ao skate completo.', description: 'Shapes, trucks, rodas, tênis e vestuário separados por categoria para você escolher com calma e comprar com segurança.', cta: 'Montar meu skate', href: '/monte-seu-skate', tone: 'bg-[#354337]', product: bannerProduct },
+  { eyebrow: 'Ofertas com preço real', title: 'Promoções que aparecem no catálogo.', description: 'Quando existe preço promocional, mostramos também o valor original. Confira as condições vigentes e escolha sua próxima peça.', cta: 'Ver promoções', href: '/loja', tone: 'bg-[#6d302f]', product: promoProduct, badge: promoProduct?.discountPercent ? `${promoProduct.discountPercent}% OFF` : 'Oferta' },
+  { eyebrow: 'Frete e oportunidade', title: 'Frete para todo Brasil.', description: 'Consulte as condições de envio e aproveite a seleção de produtos com condições especiais enquanto durarem as unidades disponíveis.', cta: 'Ver seleção', href: '/loja', tone: 'bg-[#3e3b48]', product: promoProduct, badge: 'Seleção' },
+];
+
 const benefits = [
   ['▣', 'Frete para todo Brasil', 'Consulte as condições'],
   ['✓', 'Compra segura', 'Pagamento protegido'],
@@ -46,6 +56,7 @@ const benefits = [
 
 export default function Home() {
   return <>
+    <HomeBannerCarousel slides={homeBanners} />
     <section className="home-offers border-y border-black/10 bg-[#242321] py-4 text-white sm:py-6" aria-labelledby="ofertas-title">
       <div className="container-ollits">
         <div className="mb-4 flex items-end justify-between gap-4 sm:mb-5">
