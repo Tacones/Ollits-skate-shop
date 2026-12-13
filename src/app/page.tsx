@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ResilientImage } from '@/components/resilient-image';
 import { ProductCard } from '@/components/product-card';
+import { CustomerTestimonials } from '@/components/customer-testimonials';
 import { featuredProducts, productsByCategory } from '@/data/catalog';
 
 const categories = [
@@ -75,6 +76,8 @@ export default function Home() {
     <section className="border-y border-black/10 bg-[#eeece6] py-12 md:py-20"><div className="container-ollits"><div className="mb-8 flex items-end justify-between"><div><p className="eyebrow text-[var(--accent)]">Um produto de cada departamento</p><h2 className="display mt-3 text-5xl uppercase leading-[.8] md:text-7xl">Conheça<br />a Ollits</h2></div><Link href="/loja" className="text-[10px] font-black uppercase underline">Ver produtos ↗</Link></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{categoryProducts.map((item) => <ProductCard key={item.product.id} product={item.product} />)}</div></div></section>
 
     <section className="container-ollits py-12 md:py-20"><div className="mb-8 flex items-end justify-between"><div><p className="eyebrow text-[var(--accent)]">Seleção Ollits</p><h2 className="display mt-3 text-5xl uppercase leading-[.8] md:text-7xl">Mais<br />vendidos</h2></div><Link href="/loja" className="text-[10px] font-black uppercase underline">Ver catálogo ↗</Link></div><p className="mb-8 max-w-xl text-sm leading-relaxed text-black/60">Uma seleção dos produtos que mais chamam atenção de quem está montando ou renovando o setup.</p><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{bestSellerProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div></section>
+
+    <CustomerTestimonials />
 
     <section className="container-ollits pb-12 md:pb-20"><div className="grid gap-4 md:grid-cols-2"><Link href="/culture" className="group min-h-[280px] bg-[#242321] p-7 text-white md:p-10"><div className="flex h-full flex-col justify-between"><p className="eyebrow text-white/45">Cultura Ollits</p><div><h2 className="display text-6xl uppercase leading-[.75] text-white md:text-8xl">Mais que<br /><span className="text-[var(--acid)]">skate.</span></h2><p className="mt-6 text-[10px] font-black uppercase underline">Conheça nossa história ↗</p></div></div></Link><div className="flex min-h-[280px] flex-col justify-between bg-[#c95751] p-7 text-white md:p-10"><p className="eyebrow text-white/65">Na rua desde agora</p><h2 className="display max-w-lg text-5xl uppercase leading-[.82] text-white sm:text-6xl md:text-8xl">Feito para<br />a próxima<br />sessão.</h2></div></div></section>
   </>;

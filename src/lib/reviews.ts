@@ -9,6 +9,7 @@ export type StoredReview = {
   comment: string;
   createdAt: string;
   verifiedPurchase: boolean;
+  imageUrl?: string;
 };
 
 type PendingOrder = {
@@ -54,11 +55,13 @@ async function ensureSchema() {
           name VARCHAR(80) NOT NULL,
           rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
           comment VARCHAR(1000) NOT NULL,
+          image_url TEXT,
           verified_purchase BOOLEAN NOT NULL DEFAULT FALSE,
           created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )
       `;
       await sql`ALTER TABLE ollits_product_reviews ADD COLUMN IF NOT EXISTS order_id TEXT`;
+      await sql`ALTER TABLE ollits_product_reviews ADD COLUMN IF NOT EXISTS image_url TEXT`;
       await sql`ALTER TABLE ollits_product_reviews ADD COLUMN IF NOT EXISTS verified_purchase BOOLEAN NOT NULL DEFAULT FALSE`;
       await sql`CREATE UNIQUE INDEX IF NOT EXISTS ollits_reviews_order_product ON ollits_product_reviews(order_id, product_id) WHERE order_id IS NOT NULL`;
     })();
@@ -79,6 +82,7 @@ function mapReview(row: Record<string, unknown>): StoredReview {
     comment: String(row.comment),
     createdAt: new Date(String(row.created_at)).toISOString(),
     verifiedPurchase: Boolean(row.verified_purchase),
+    imageUrl: row.image_url ? String(row.image_url) : undefined,
   };
 }
 
@@ -119,10 +123,24 @@ export async function listProductReviews(productId: string) {
   await ensureSchema();
   const sql = getSql();
   const rows = await sql`
-    SELECT id, product_id, name, rating, comment, created_at, verified_purchase
+    SELECT id, product_id, name, rating, comment, image_url, created_at, verified_purchase
     FROM ollits_product_reviews
     WHERE product_id = ${productId} AND verified_purchase = TRUE
     ORDER BY created_at DESC
+  `;
+  return rows.map((row) => mapReview(row as Record<string, unknown>));
+}
+
+export async function listFeaturedReviews(limit = 6) {
+  await ensureSchema();
+  const sql = getSql();
+  const safeLimit = Math.min(Math.max(Math.floor(limit), 1), 12);
+  const rows = await sql`
+    SELECT id, product_id, name, rating, comment, image_url, created_at, verified_purchase
+    FROM ollits_product_reviews
+    WHERE verified_purchase = TRUE
+    ORDER BY rating DESC, created_at DESC
+    LIMIT ${safeLimit}
   `;
   return rows.map((row) => mapReview(row as Record<string, unknown>));
 }
@@ -153,9 +171,9 @@ export async function createVerifiedProductReview({ orderId, reviewToken, produc
   const id = randomUUID();
   try {
     const rows = await sql`
-      INSERT INTO ollits_product_reviews (id, product_id, order_id, name, rating, comment, verified_purchase)
-      VALUES (${id}, ${productId}, ${orderId}, ${name}, ${rating}, ${comment}, TRUE)
-      RETURNING id, product_id, name, rating, comment, created_at, verified_purchase
+      INSERT INTO ollits_product_reviews (id, product_id, order_id, name, rating, comment, image_url, verified_purchase)
+      VALUES (${id}, ${productId}, ${orderId}, ${name}, ${rating}, ${comment}, NULL, TRUE)
+      RETURNING id, product_id, name, rating, comment, image_url, created_at, verified_purchase
     `;
     return mapReview(rows[0] as Record<string, unknown>);
   } catch (error) {
