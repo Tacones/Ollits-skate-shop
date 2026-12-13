@@ -5,7 +5,7 @@ import type { Product, ProductVariant } from "@/data/catalog-schema";
 import { getProductPrice } from "@/data/catalog";
 
 type CartLine = { product: Product; quantity: number; variantSelections?: ProductVariant[]; variant?: ProductVariant };
-type CartContextValue = { lines: CartLine[]; count: number; total: number; add: (product: Product, variants?: ProductVariant | ProductVariant[]) => void; remove: (productId: string, variantIds?: string[]) => void; clear: () => void };
+type CartContextValue = { lines: CartLine[]; count: number; total: number; add: (product: Product, variants?: ProductVariant | ProductVariant[], quantity?: number) => void; remove: (productId: string, variantIds?: string[]) => void; clear: () => void };
 const CartContext = createContext<CartContextValue | null>(null);
 const STORAGE_KEY = "ollits-cart";
 
@@ -17,14 +17,17 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => { try { const stored = window.localStorage.getItem(STORAGE_KEY); if (stored) setLines(JSON.parse(stored) as CartLine[]); } catch {} }, []);
   useEffect(() => { try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(lines)); } catch {} }, [lines]);
 
-  const add = (product: Product, variants?: ProductVariant | ProductVariant[]) => {
+  const add = (product: Product, variants?: ProductVariant | ProductVariant[], requestedQuantity = 1) => {
     if (!product.available) return;
+    const quantity = Math.max(1, Math.floor(requestedQuantity));
     const selections = normalizeSelections(variants);
     setLines((current) => {
       const key = selections.map((variant) => variant.id).sort().join('|');
       const existing = current.find((line) => line.product.id === product.id && selectionIds(line) === key);
-      if (existing) return current.map((line) => line.product.id === product.id && selectionIds(line) === key ? { ...line, quantity: line.quantity + 1 } : line);
-      return [...current, { product, variantSelections: selections, quantity: 1 }];
+      const stockLimit = selections.length > 0 ? Math.min(...selections.map((variant) => variant.stock ?? Infinity)) : (product.stock ?? Infinity);
+      const safeLimit = Number.isFinite(stockLimit) ? Math.max(1, stockLimit) : Infinity;
+      if (existing) return current.map((line) => line.product.id === product.id && selectionIds(line) === key ? { ...line, quantity: Math.min(safeLimit, line.quantity + quantity) } : line);
+      return [...current, { product, variantSelections: selections, quantity: Math.min(safeLimit, quantity) }];
     });
   };
 

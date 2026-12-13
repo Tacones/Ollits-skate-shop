@@ -12,6 +12,9 @@ export function CatalogBrowser({ initialCategory = 'Todos', showCategoryFilters 
   const [brand, setBrand] = useState('Todas as marcas');
   const [availability, setAvailability] = useState(false);
   const [sort, setSort] = useState('relevance');
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
+  const [variantValue, setVariantValue] = useState('Todos os tamanhos e cores');
 
   useEffect(() => {
     const requestedCategory = new URLSearchParams(window.location.search).get('categoria');
@@ -27,6 +30,8 @@ export function CatalogBrowser({ initialCategory = 'Todos', showCategoryFilters 
     return Array.from(new Set(products.filter((product) => product.category === category).map((product) => product.brand).filter((value): value is string => Boolean(value)))).sort((a, b) => a.localeCompare(b, 'pt-BR'));
   }, [category]);
 
+  const variantOptions = useMemo(() => ['Todos os tamanhos e cores', ...Array.from(new Set(products.flatMap((product) => product.variants.map((variant) => variant.value).filter(Boolean))).values()).sort((a, b) => a.localeCompare(b, 'pt-BR'))], []);
+
   const filteredProducts = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase('pt-BR');
     const result = products.filter((product) => {
@@ -36,6 +41,10 @@ export function CatalogBrowser({ initialCategory = 'Todos', showCategoryFilters 
       if (!matchesCategory) return false;
       if (brand !== 'Todas as marcas' && product.brand !== brand) return false;
       if (availability && !product.available) return false;
+      const productPrice = product.promotionalPrice ?? product.price;
+      if (minPrice && productPrice < Number(minPrice)) return false;
+      if (maxPrice && productPrice > Number(maxPrice)) return false;
+      if (variantValue !== 'Todos os tamanhos e cores' && !product.variants.some((variant) => variant.value === variantValue && variant.available)) return false;
       if (!normalized) return true;
       return [product.name, product.brand, product.category, product.sku]
         .filter(Boolean)
@@ -45,7 +54,7 @@ export function CatalogBrowser({ initialCategory = 'Todos', showCategoryFilters 
     if (sort === 'price-desc') result.sort((a, b) => b.price - a.price);
     if (sort === 'name') result.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
     return result;
-  }, [availability, brand, category, query, sort]);
+  }, [availability, brand, category, maxPrice, minPrice, query, sort, variantValue]);
 
   return (
     <section id="catalogo" aria-label="Catálogo de produtos">
@@ -59,6 +68,11 @@ export function CatalogBrowser({ initialCategory = 'Todos', showCategoryFilters 
           <option value="relevance">Relevância</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome A–Z</option>
         </select>
       </div>
+      <div className="mb-6 grid gap-3 sm:grid-cols-3">
+        <label className="border border-black bg-white px-3 py-2 text-[10px] font-black uppercase tracking-widest">Preço mínimo<input type="number" min="0" inputMode="decimal" value={minPrice} onChange={(event) => setMinPrice(event.target.value)} placeholder="R$ 0" className="mt-1 w-full bg-transparent text-sm font-normal outline-none" /></label>
+        <label className="border border-black bg-white px-3 py-2 text-[10px] font-black uppercase tracking-widest">Preço máximo<input type="number" min="0" inputMode="decimal" value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)} placeholder="Sem limite" className="mt-1 w-full bg-transparent text-sm font-normal outline-none" /></label>
+        <label className="border border-black bg-white px-3 py-2 text-[10px] font-black uppercase tracking-widest">Tamanho ou cor<select value={variantValue} onChange={(event) => setVariantValue(event.target.value)} className="mt-1 w-full bg-transparent text-xs font-normal outline-none"><option value="Todos os tamanhos e cores">Todos</option>{variantOptions.slice(1).map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
+      </div>
       {quickBrandOptions.length > 0 ? <div className="mb-6 border-y border-black/15 py-4" aria-label="Filtrar rapidamente por marca">
         <div className="mb-3 flex items-center justify-between gap-3"><p className="text-[10px] font-black uppercase tracking-widest">Filtrar por marca</p><span className="text-[9px] font-bold uppercase text-black/45">{quickBrandOptions.length} marcas</span></div>
         <div className="flex gap-2 overflow-x-auto pb-1">
@@ -71,7 +85,7 @@ export function CatalogBrowser({ initialCategory = 'Todos', showCategoryFilters 
         </div> : <p className="text-[10px] font-black uppercase tracking-widest text-[var(--accent)]">Categoria: {category}</p>}
         <label className="flex items-center gap-2 text-[10px] font-bold uppercase"><input type="checkbox" checked={availability} onChange={(event) => setAvailability(event.target.checked)} className="accent-[var(--accent)]" /> Apenas disponíveis</label>
       </div>
-      <div className="mb-4 flex items-center justify-between border-b border-black pb-3"><p className="text-[10px] font-black uppercase tracking-widest">{filteredProducts.length} {filteredProducts.length === 1 ? 'produto encontrado' : 'produtos encontrados'}</p><button onClick={() => { setQuery(''); setCategory('Todos'); setBrand('Todas as marcas'); setAvailability(false); setSort('relevance'); }} className="text-[10px] font-bold uppercase underline">Limpar filtros</button></div>
+      <div className="mb-4 flex items-center justify-between border-b border-black pb-3"><p className="text-[10px] font-black uppercase tracking-widest">{filteredProducts.length} {filteredProducts.length === 1 ? 'produto encontrado' : 'produtos encontrados'}</p><button onClick={() => { setQuery(''); setCategory('Todos'); setBrand('Todas as marcas'); setAvailability(false); setSort('relevance'); setMinPrice(''); setMaxPrice(''); setVariantValue('Todos os tamanhos e cores'); }} className="text-[10px] font-bold uppercase underline">Limpar filtros</button></div>
       {filteredProducts.length === 0 ? <div className="border border-black bg-white p-8"><p className="text-xs font-black uppercase tracking-widest">Nenhum resultado</p><p className="mt-3 text-sm text-black/65">Tente outro termo ou remova algum filtro.</p></div> : <div key={`${category}-${brand}-${query}-${sort}-${availability}`} className="catalog-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div>}
     </section>
   );
