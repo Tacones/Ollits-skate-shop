@@ -22,6 +22,17 @@ test('supplier products keep stable ids and valid monetary fields', () => {
   assert.equal(thunder?.category, 'Trucks');
 });
 
+test('supplier promotions keep the original price above the current price', () => {
+  const supplierProducts = products.filter((product) => product.source === 'Osso Skate Shop');
+  assert.ok(supplierProducts.length > 800);
+  assert.ok(supplierProducts.every((product) => product.promotionalPrice === undefined || product.promotionalPrice < product.price));
+  const leao = supplierProducts.find((product) => product.name === 'Skate Completo Semi Profissional Leão Radical Line');
+  assert.ok(leao);
+  assert.equal(leao.price, 270);
+  assert.equal(leao.promotionalPrice, 239.9);
+  assert.equal(leao.discountPercent, 11);
+});
+
 test('effective product price prefers a promotional price and falls back to regular price', () => {
   const productWithPromo = {
     id: 'test-promo',
