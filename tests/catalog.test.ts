@@ -209,3 +209,25 @@ test('products without variants reject forged selections', () => {
   assert.equal(validateProductVariants(product).ok, true);
   assert.equal(validateProductVariants(product, ['forged-id']).ok, false);
 });
+
+test('AliExpress lote-teste imports five complete products for skaters', () => {
+  const lote = [
+    ['ali-1005007815884671-chave-t-skate', 26.9],
+    ['ali-1005007264578434-lixa-skate', 25.9],
+    ['ali-1005009881027155-fingerboard', 15.5],
+    ['ollits-kit-manutencao-skate', 59.9],
+    ['ali-1005013420810979-mochila-dobravel', 102.9],
+  ] as const;
+  for (const [id, price] of lote) {
+    const product = products.find((item) => item.id === id);
+    assert.ok(product, `${id} não entrou no catálogo`);
+    assert.equal(product.source, 'AliExpress');
+    assert.equal(product.category, 'Acessórios');
+    assert.equal(product.price, price);
+    assert.ok(product.description && product.description.length > 80);
+    assert.ok(product.variants.length > 0);
+    assert.ok(product.images[0]?.src);
+    assert.ok((product.stock ?? 0) > 0);
+    assert.match(product.specifications['Observação interna'] || '', /lote-teste/i);
+  }
+});
