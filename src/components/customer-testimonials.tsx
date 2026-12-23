@@ -33,7 +33,8 @@ export function CustomerTestimonials() {
     return () => { active = false; };
   }, []);
 
-  if (!loaded || reviews.length === 0) return null;
+  if (!loaded) return null;
+  if (reviews.length === 0) return <section className="border-y border-black/10 bg-white py-12 md:py-16" aria-labelledby="reviews-cta-title"><div className="container-ollits flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="eyebrow text-[var(--accent)]">Avaliações de clientes</p><h2 id="reviews-cta-title" className="display mt-3 text-5xl uppercase leading-[.8] md:text-6xl">Comprou?<br />Conta pra gente.</h2></div><div className="max-w-sm"><p className="text-sm leading-relaxed text-black/60">Estamos reunindo as primeiras avaliações reais de quem comprou na Ollits — sem depoimento inventado. Comprou e chegou? Sua avaliação ajuda outro pai e outra mãe a escolher sem medo.</p><Link href="/loja" className="mt-4 inline-block text-[10px] font-black uppercase underline underline-offset-4">Ver produtos e avaliar ↗</Link></div></div></section>;
 
   return <section className="customer-testimonials border-y border-black/10 bg-white py-12 md:py-20" aria-labelledby="testimonials-title">
     <div className="container-ollits">

@@ -7,7 +7,7 @@ import {
   type CreateOrderPayload,
 } from '@/lib/mercadopago';
 import { attachProviderOrder, createPendingOrder } from '@/lib/reviews';
-import { couponDiscountCents, isValidCep, quoteShipping } from '@/lib/checkout-pricing';
+import { cartDiscountCents, isSafeKitEligible, isValidCep, quoteShipping } from '@/lib/checkout-pricing';
 
 export const runtime = 'nodejs';
 
@@ -42,6 +42,7 @@ export async function POST(request: Request) {
 
   const orderItems: CreateOrderPayload['items'] = [];
   const purchasedProductIds: string[] = [];
+  const purchasedProducts: Array<{ name: string; category: string }> = [];
   let totalCents = 0;
 
   for (const item of body.items) {
@@ -69,6 +70,7 @@ export async function POST(request: Request) {
 
     totalCents += unitPriceCents * quantity;
     purchasedProductIds.push(product.id);
+    purchasedProducts.push(product);
     orderItems.push({
       external_code: buildMercadoPagoExternalCode(product),
       title: `${product.name}${variantResult.label ? ` — ${variantResult.label}` : ''}`.slice(0, 256),
@@ -80,7 +82,7 @@ export async function POST(request: Request) {
   if (!isValidCep(body.cep)) {
     return NextResponse.json({ error: 'Informe um CEP válido para calcular o frete antes do pagamento.' }, { status: 400 });
   }
-  const discount = couponDiscountCents(body.coupon, totalCents);
+  const discount = cartDiscountCents(body.coupon, totalCents, isSafeKitEligible(purchasedProducts));
   if (body.coupon?.trim() && !discount.code) {
     return NextResponse.json({ error: 'Cupom inválido. Confira o código e tente novamente.' }, { status: 400 });
   }

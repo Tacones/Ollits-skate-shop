@@ -3,7 +3,7 @@ import { products, getProductPrice } from '@/data/catalog';
 import { validateProductVariants } from '@/lib/product-variants';
 import { createMercadoPagoPixOrder, type CreatePixOrderPayload } from '@/lib/mercadopago';
 import { attachProviderOrder, createPendingOrder } from '@/lib/reviews';
-import { couponDiscountCents, isValidCep, quoteShipping } from '@/lib/checkout-pricing';
+import { cartDiscountCents, isSafeKitEligible, isValidCep, quoteShipping } from '@/lib/checkout-pricing';
 
 export const runtime = 'nodejs';
 
@@ -37,6 +37,7 @@ export async function POST(request: Request) {
 
   let totalCents = 0;
   const purchasedProductIds: string[] = [];
+  const purchasedProducts: Array<{ name: string; category: string }> = [];
   for (const item of body.items) {
     const product = products.find((candidate) => candidate.id === item.productId);
     const quantity = Number(item.quantity);
@@ -51,10 +52,11 @@ export async function POST(request: Request) {
     if (!Number.isFinite(unitPriceCents) || unitPriceCents <= 0) return NextResponse.json({ error: 'Preço inválido para um dos produtos.' }, { status: 400 });
     totalCents += unitPriceCents * quantity;
     purchasedProductIds.push(product.id);
+    purchasedProducts.push(product);
   }
 
   if (!isValidCep(body.cep)) return NextResponse.json({ error: 'Informe um CEP válido para calcular o frete antes do pagamento.' }, { status: 400 });
-  const discount = couponDiscountCents(body.coupon, totalCents);
+  const discount = cartDiscountCents(body.coupon, totalCents, isSafeKitEligible(purchasedProducts));
   if (body.coupon?.trim() && !discount.code) return NextResponse.json({ error: 'Cupom inválido. Confira o código e tente novamente.' }, { status: 400 });
   const shipping = quoteShipping(body.cep || '', totalCents - discount.cents);
   if (!shipping) return NextResponse.json({ error: 'Não foi possível calcular o frete para este CEP.' }, { status: 400 });

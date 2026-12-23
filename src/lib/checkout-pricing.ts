@@ -52,6 +52,36 @@ export function couponDiscountCents(code: string | undefined | null, subtotalCen
   };
 }
 
+/**
+ * Desconto real do Kit Seguro: 10% quando a sacola tem skate completo +
+ * capacete + kit de proteções. Não acumula com cupom — vale o maior desconto.
+ */
+export const SAFE_KIT_DISCOUNT_PERCENT = 10;
+
+export type CartDiscount = { cents: number; percent: number; label: string; code: string | null };
+
+export function cartDiscountCents(
+  couponCode: string | undefined | null,
+  subtotalCents: number,
+  safeKitEligible: boolean,
+): CartDiscount {
+  const coupon = couponDiscountCents(couponCode, subtotalCents);
+  const kitCents = safeKitEligible && subtotalCents > 0
+    ? Math.round((subtotalCents * SAFE_KIT_DISCOUNT_PERCENT) / 100)
+    : 0;
+  if (kitCents >= coupon.cents && kitCents > 0) {
+    return { cents: kitCents, percent: SAFE_KIT_DISCOUNT_PERCENT, label: `Kit Seguro (-${SAFE_KIT_DISCOUNT_PERCENT}%)`, code: coupon.code };
+  }
+  return { cents: coupon.cents, percent: coupon.percent, label: coupon.code ? `Cupom ${coupon.code} (-${coupon.percent}%)` : '', code: coupon.code };
+}
+
+/** Elegibilidade do Kit Seguro a partir de nome/categoria dos itens. */
+export function isSafeKitEligible(items: Array<{ name: string; category: string }>) {
+  return items.some((item) => item.category === 'Skate Completo')
+    && items.some((item) => /capacete/i.test(item.name))
+    && items.some((item) => /kit prote/i.test(item.name));
+}
+
 export function formatBRL(cents: number) {
   return `R$ ${(cents / 100).toFixed(2).replace('.', ',')}`;
 }

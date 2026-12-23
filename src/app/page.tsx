@@ -5,6 +5,9 @@ import { CustomerTestimonials } from '@/components/customer-testimonials';
 import { NewsCarousel } from '@/components/news-carousel';
 import { getProductPrice, productsByCategory, rotatingProductByCategory } from '@/data/catalog';
 import { editorialNews } from '@/data/editorial-news';
+import { ParentKitCard } from '@/components/parent-kit-card';
+import { ageBands, parentKits } from '@/lib/parents';
+import { whatsappUrl } from '@/lib/whatsapp';
 
 const categories = [
   { name: 'SHAPES', label: 'A base do seu skate', filter: 'Shapes', tone: 'bg-[#ebe8dc]' },
@@ -37,15 +40,35 @@ const bestSellerProducts = [
 ].filter((product): product is NonNullable<typeof product> => Boolean(product));
 
 const benefits = [
-  ['▣', 'Frete para todo Brasil', 'Consulte as condições'],
-  ['✓', 'Compra segura', 'Pagamento protegido'],
+  ['▣', 'Frete grátis acima de R$ 299', 'Para todo o Brasil'],
+  ['✓', 'Montado e pronto para andar', 'Sem montar nada em casa'],
   ['▤', 'Até 6x sem juros', 'No cartão de crédito'],
   ['↺', 'Pix disponível', 'Pagamento rápido e seguro'],
-  ['◌', 'Ajuda com seu setup?', 'Fale com a Ollits'],
+  ['⇄', 'Troca de tamanho', 'Errou o tamanho? A gente troca'],
+  ['◌', 'Atendimento humano no WhatsApp', 'Ajuda para escolher o tamanho'],
 ];
 
 export default function Home() {
   return <>
+    <section className="border-b border-black/10 bg-[#242321] text-white" aria-labelledby="pais-title">
+      <div className="container-ollits py-10 md:py-16">
+        <p className="eyebrow text-[var(--acid)]">Para pais e mães · sem precisar entender de skate</p>
+        <h1 id="pais-title" className="display mt-4 max-w-4xl text-5xl uppercase leading-[.85] sm:text-7xl md:text-8xl">O primeiro skate certo para seu filho.</h1>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75">Tamanho certo, montado, seguro e sem você precisar entender de skate. Escolha pela idade da criança — a gente traduz o resto.</p>
+        <div className="mt-8 grid gap-3 sm:grid-cols-3">
+          {ageBands.map((band) => <Link key={band.slug} href={`/primeiro-skate/${band.slug}`} className="group border border-white/25 p-5 transition hover:border-[var(--acid)] hover:bg-white/5"><p className="display text-4xl uppercase">{band.label}</p><p className="mt-2 text-xs leading-relaxed text-white/65">{band.height} · shape {band.shapeSize}</p><p className="mt-4 text-[10px] font-black uppercase tracking-widest text-[var(--acid)]">Ver skates certos ↗</p></Link>)}
+        </div>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <Link href="/guia" className="border border-white px-5 py-3 text-[10px] font-black uppercase tracking-widest transition hover:bg-white hover:text-black">Guia de tamanho para pais</Link>
+          <a href={whatsappUrl('Olá, Ollits! Não entendo de skate e quero comprar o primeiro skate para meu filho(a). Pode me ajudar a escolher o tamanho?')} target="_blank" rel="noreferrer" className="bg-[var(--accent)] px-5 py-3 text-[10px] font-black uppercase tracking-widest text-white transition hover:bg-black">Não sei, me ajuda no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section className="container-ollits py-12 md:py-20" aria-labelledby="kits-title">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow text-[var(--accent)]">Kits fechados, preço fechado</p><h2 id="kits-title" className="display mt-3 text-5xl uppercase leading-[.8] md:text-7xl">Compre sem<br />errar</h2></div><p className="max-w-sm text-sm leading-relaxed text-black/60">Três kits montados com produtos reais da loja. Sem adivinhar peça, sem faltar nada para começar.</p></div>
+      <div className="grid gap-4 md:grid-cols-3">{parentKits().map((kit) => <ParentKitCard key={kit.slug} kit={kit} featured={kit.slug === 'kit-seguro'} />)}</div>
+    </section>
     <section className="home-offers border-y border-black/10 bg-[#242321] py-4 text-white sm:py-6" aria-labelledby="ofertas-title">
       <div className="container-ollits">
         <div className="mb-4 flex items-end justify-between gap-4 sm:mb-5">
@@ -66,7 +89,7 @@ export default function Home() {
 
     <section className="container-ollits py-5 md:py-8">
       <div className="home-hero grid gap-4 overflow-hidden bg-[#242321] text-white md:grid-cols-[1.05fr_.95fr]">
-        <div className="flex flex-col justify-between p-6 sm:p-8 md:p-10"><div><p className="eyebrow text-white/65">Produtos reais do catálogo Ollits</p><h1 className="display mt-8 max-w-xl text-5xl uppercase leading-[.82] text-white sm:text-6xl md:text-8xl">Seu próximo<br /><span className="text-[var(--acid)]">rolê começa</span><br />aqui.</h1><p className="mt-6 max-w-md text-sm leading-relaxed text-white/70">Shapes, skates, tênis e peças escolhidos para acompanhar sua próxima sessão.</p></div><Link href="/monte-seu-skate" className="mt-8 inline-block w-fit border border-white px-5 py-3 text-[10px] font-black uppercase tracking-widest text-white transition hover:bg-white hover:text-black">Montar meu skate ↗</Link></div>
+        <div className="flex flex-col justify-between p-6 sm:p-8 md:p-10"><div><p className="eyebrow text-white/65">Produtos reais do catálogo Ollits</p><h2 className="display mt-8 max-w-xl text-5xl uppercase leading-[.82] text-white sm:text-6xl md:text-8xl">Seu próximo<br /><span className="text-[var(--acid)]">rolê começa</span><br />aqui.</h2><p className="mt-6 max-w-md text-sm leading-relaxed text-white/70">Shapes, skates, tênis e peças escolhidos para acompanhar sua próxima sessão.</p></div><Link href="/monte-seu-skate" className="mt-8 inline-block w-fit border border-white px-5 py-3 text-[10px] font-black uppercase tracking-widest text-white transition hover:bg-white hover:text-black">Montar meu skate ↗</Link></div>
         <div className="home-hero-products relative min-h-[340px] overflow-hidden bg-[#e8e5dc] p-4 sm:p-6"><div className="home-hero-art flex h-full min-h-[300px] flex-col justify-between bg-[#d8d5ca] p-7 text-[#242321] sm:p-10"><div className="flex items-start justify-between"><p className="eyebrow">Ollits / 001</p><span className="text-3xl font-black text-[var(--accent)]">↗</span></div><div><p className="display text-7xl uppercase leading-[.72] sm:text-8xl">Rua.<br /><span className="text-[var(--accent)]">Setup.</span><br />Cultura.</p><p className="mt-6 max-w-xs text-xs font-bold uppercase leading-relaxed text-black/55">Escolha suas peças, monte seu setup e faça a próxima sessão acontecer.</p></div><div className="flex items-center justify-between border-t border-black/20 pt-4"><span className="eyebrow">Skate shop independente</span><span className="text-[10px] font-black uppercase">Desde agora.</span></div></div></div>
       </div>
     </section>

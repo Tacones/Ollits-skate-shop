@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { couponDiscountCents, isValidCep, quoteShipping } from '../src/lib/checkout-pricing.ts';
+import { cartDiscountCents, couponDiscountCents, isSafeKitEligible, isValidCep, quoteShipping } from '../src/lib/checkout-pricing.ts';
 import { products } from '../src/data/catalog.ts';
 
 test('OLLITS10 applies 10% and invalid coupon is rejected', () => {
@@ -23,4 +23,17 @@ test('catalog does not expose supplier store name or implausible discounts', () 
     assert.ok((product.discountPercent ?? 0) <= 70, product.id);
     if (product.promotionalPrice !== undefined) assert.ok(product.price <= product.promotionalPrice * 3, product.id);
   }
+});
+
+test('Kit Seguro discount is real, 10%, and does not stack with coupon', () => {
+  const items = [
+    { name: 'Skate Infantil Completo', category: 'Skate Completo' },
+    { name: 'Capacete Infantil', category: 'Acessórios' },
+    { name: 'Kit Proteção Infantil', category: 'Acessórios' },
+  ];
+  assert.equal(isSafeKitEligible(items), true);
+  assert.equal(isSafeKitEligible(items.slice(0, 2)), false);
+  assert.equal(cartDiscountCents('', 43970, true).cents, 4397);
+  assert.equal(cartDiscountCents('OLLITS10', 43970, true).cents, 4397);
+  assert.equal(cartDiscountCents('OLLITS10', 22990, false).cents, 2299);
 });
