@@ -53,12 +53,16 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-black/10 bg-white/95 backdrop-blur">
-      <div className="bg-[#171614] text-white">
-        <div className="container-ollits flex items-center justify-center gap-x-6 py-2 text-center text-[11px] font-semibold sm:justify-between">
-          <span>10% na primeira compra · cupom OLLITS10</span>
-          <span className="hidden sm:inline">Frete grátis acima de R$ 299</span>
-          <span className="hidden md:inline">Pix e até 6x no cartão</span>
-        </div>
+      {/* Faixa preta: frete grátis. Faixa vermelha: cupom. */}
+      <div className="bg-black text-white">
+        <p className="container-ollits py-1.5 text-center text-[11px] font-bold tracking-wide sm:text-xs">
+          FRETE GRÁTIS PARA TODO O BRASIL NAS COMPRAS ACIMA DE R$ 299
+        </p>
+      </div>
+      <div className="bg-[var(--accent)] text-white">
+        <p className="container-ollits py-1.5 text-center text-[11px] font-bold tracking-wide sm:text-xs">
+          10% OFF NA PRIMEIRA COMPRA · CUPOM OLLITS10
+        </p>
       </div>
 
       {/* Grid 1fr/auto/1fr: menu à esquerda, logo centralizada de verdade, ações à direita. */}
