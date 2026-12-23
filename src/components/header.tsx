@@ -61,24 +61,38 @@ export function Header() {
         </div>
       </div>
 
-      <div className="container-ollits flex items-center gap-3 py-3 sm:gap-5">
-        <Link href="/" aria-label="Ollits Skate Shop - início" className="shrink-0">
+      {/* Grid 1fr/auto/1fr: menu à esquerda, logo centralizada de verdade, ações à direita. */}
+      <div className="container-ollits grid grid-cols-[1fr_auto_1fr] items-center gap-2 py-2 sm:gap-4">
+        <div className="flex min-w-0 items-center gap-3 justify-self-start">
+          <button
+            type="button"
+            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+            className="shrink-0 rounded-full border border-black/20 px-4 py-2.5 text-sm font-bold transition hover:border-black"
+          >
+            {open ? 'Fechar' : 'Menu'}
+          </button>
+          <SearchForm id="header-search-desktop" className="hidden min-w-0 max-w-sm flex-1 lg:block" />
+        </div>
+
+        <Link href="/" aria-label="Ollits Skate Shop - início" className="justify-self-center">
           <Image
             src="/ollits-logo.png"
             alt="Ollits Skate Shop"
-            width={136}
-            height={102}
+            width={160}
+            height={120}
             priority
-            className="h-[52px] w-[100px] object-contain sm:h-[64px] sm:w-[124px]"
+            className="h-16 w-[85px] object-contain sm:h-[76px] sm:w-[101px] lg:h-[88px] lg:w-[117px]"
           />
         </Link>
-        <SearchForm id="header-search-desktop" className="hidden min-w-0 flex-1 md:block" />
-        <div className="ml-auto flex shrink-0 items-center gap-2">
+
+        <div className="flex shrink-0 items-center gap-2 justify-self-end">
           <a
             href={whatsappUrl()}
             target="_blank"
             rel="noreferrer"
-            className="hidden rounded-full border border-black/20 px-4 py-2.5 text-sm font-bold transition hover:border-black lg:block"
+            className="hidden rounded-full border border-black/20 px-4 py-2.5 text-sm font-bold transition hover:border-black xl:block"
           >
             WhatsApp
           </a>
@@ -95,19 +109,10 @@ export function Header() {
           >
             Sacola ({count})
           </Link>
-          <button
-            type="button"
-            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-            className="rounded-full border border-black/20 px-4 py-2.5 text-sm font-bold lg:hidden"
-          >
-            {open ? 'Fechar' : 'Menu'}
-          </button>
         </div>
       </div>
 
-      <div className="container-ollits pb-3 md:hidden">
+      <div className="container-ollits pb-3 lg:hidden">
         <SearchForm id="header-search-mobile" />
       </div>
 
@@ -131,8 +136,8 @@ export function Header() {
       </nav>
 
       {open && (
-        <div className="border-t border-black/10 bg-white lg:hidden">
-          <nav className="container-ollits grid py-2" aria-label="Menu completo">
+        <div className="border-t border-black/10 bg-white">
+          <nav className="container-ollits grid py-2 lg:grid-cols-2 lg:gap-x-10" aria-label="Menu completo">
             {journeyLinks.map(([label, href]) => (
               <Link
                 key={label}
