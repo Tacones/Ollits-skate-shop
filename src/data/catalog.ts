@@ -96,9 +96,18 @@ function inferBrandFromName(name: string) {
     });
 }
 
+function sanitizeStoreText(value: string) {
+  return value
+    .replace(/Aqui na Osso Skate Shop/gi, 'Aqui na Ollits Skate Shop')
+    .replace(/na Osso Skate Shop/gi, 'na Ollits Skate Shop')
+    .replace(/Osso Skate Shop/gi, 'Ollits Skate Shop')
+    .replace(/ossobystreet(\.com\.br)?/gi, 'ollitsskateshop.com.br')
+    .replace(/Navegue (pela|na) nossa Skate Shop Online/gi, 'Navegue pela nossa loja online');
+}
+
 function normalizeProduct(product: Product): Product {
   const cleanedSpecifications = Object.fromEntries(
-    Object.entries(product.specifications).map(([key, value]) => [cleanCatalogText(key), cleanCatalogText(value)]),
+    Object.entries(product.specifications).map(([key, value]) => [cleanCatalogText(key), sanitizeStoreText(cleanCatalogText(value))]),
   );
   const images = product.images
     .map(normalizeImage)
@@ -135,11 +144,22 @@ function normalizeProduct(product: Product): Product {
     };
   });
 
+  // Preço "de" implausível (ex.: R$ 750 -> R$ 34,90) destrói confiança e pode
+  // gerar reclamação: mantém o preço atual e remove o desconto exibido.
+  const currentPrice = product.promotionalPrice ?? product.price;
+  const implausibleDiscount = product.promotionalPrice !== undefined
+    && currentPrice > 0
+    && (product.price > currentPrice * 3 || (product.discountPercent ?? 0) > 70);
+  const pricing = implausibleDiscount
+    ? { price: currentPrice, promotionalPrice: undefined, priceRaw: `R$ ${currentPrice.toFixed(2).replace('.', ',')}`, discountPercent: undefined, discountPercentRaw: undefined }
+    : {};
+
   return {
     ...product,
+    ...pricing,
     name: cleanCatalogText(product.name),
     brand: brand ? cleanCatalogText(brand) : undefined,
-    description: product.description ? cleanCatalogText(product.description) : undefined,
+    description: product.description ? sanitizeStoreText(cleanCatalogText(product.description)) : undefined,
     specifications: cleanedSpecifications,
     variants,
     images: normalizedImages.map((image) => ({ ...image, alt: image.alt ? cleanCatalogText(image.alt) : image.alt })),

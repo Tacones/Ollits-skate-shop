@@ -7,11 +7,14 @@ import {
   type CreateOrderPayload,
 } from '@/lib/mercadopago';
 import { attachProviderOrder, createPendingOrder } from '@/lib/reviews';
+import { couponDiscountCents, isValidCep, quoteShipping } from '@/lib/checkout-pricing';
 
 export const runtime = 'nodejs';
 
 type CheckoutRequest = {
   items?: Array<{ productId?: string; quantity?: number; variantIds?: string[] }>;
+  coupon?: string;
+  cep?: string;
 };
 
 function moneyFromCents(cents: number) {
@@ -45,7 +48,7 @@ export async function POST(request: Request) {
     const product = products.find((candidate) => candidate.id === item.productId);
     const quantity = Number(item.quantity);
 
-    if (!product || !product.available || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+    if (!product || !product.available || !Number.isInteger(quantity) || quantity < 1 || quantity > 20 || (product.stock !== undefined && quantity > product.stock)) {
       return NextResponse.json(
         { error: 'Um dos produtos não está disponível ou tem quantidade inválida. Atualize seu carrinho.' },
         { status: 400 },
@@ -74,6 +77,32 @@ export async function POST(request: Request) {
     });
   }
 
+  if (!isValidCep(body.cep)) {
+    return NextResponse.json({ error: 'Informe um CEP válido para calcular o frete antes do pagamento.' }, { status: 400 });
+  }
+  const discount = couponDiscountCents(body.coupon, totalCents);
+  if (body.coupon?.trim() && !discount.code) {
+    return NextResponse.json({ error: 'Cupom inválido. Confira o código e tente novamente.' }, { status: 400 });
+  }
+  const shipping = quoteShipping(body.cep || '', totalCents - discount.cents);
+  if (!shipping) return NextResponse.json({ error: 'Não foi possível calcular o frete para este CEP.' }, { status: 400 });
+  const finalTotalCents = totalCents - discount.cents + shipping.cents;
+  if (discount.cents > 0) {
+    // Distribui o desconto nos itens para a soma bater com o total cobrado.
+    let remaining = discount.cents;
+    for (const orderItem of orderItems) {
+      if (remaining <= 0) break;
+      const lineCents = Math.round(parseFloat(orderItem.unit_price) * 100) * orderItem.quantity;
+      const cut = Math.min(remaining, Math.floor(lineCents * 0.9));
+      const newUnitCents = Math.floor((lineCents - cut) / orderItem.quantity);
+      remaining -= lineCents - newUnitCents * orderItem.quantity;
+      orderItem.unit_price = moneyFromCents(newUnitCents);
+    }
+  }
+  if (shipping.cents > 0) {
+    orderItems.push({ external_code: 'ollits-frete', title: `Frete — ${shipping.label} (${shipping.estimate})`.slice(0, 256), quantity: 1, unit_price: moneyFromCents(shipping.cents) });
+  }
+
   const origin = new URL(request.url).origin;
   const pendingOrder = process.env.DATABASE_URL || process.env.POSTGRES_URL
     ? await createPendingOrder({ productIds: purchasedProductIds, paymentMethod: 'checkout' })
@@ -81,7 +110,7 @@ export async function POST(request: Request) {
   const payload: CreateOrderPayload = {
     type: 'online',
     processing_mode: 'manual',
-    total_amount: moneyFromCents(totalCents),
+    total_amount: moneyFromCents(finalTotalCents),
     external_reference: pendingOrder?.orderId || `ollits-${crypto.randomUUID()}`.slice(0, 64),
     items: orderItems,
     config: {

@@ -3,12 +3,15 @@ import { products, getProductPrice } from '@/data/catalog';
 import { validateProductVariants } from '@/lib/product-variants';
 import { createMercadoPagoPixOrder, type CreatePixOrderPayload } from '@/lib/mercadopago';
 import { attachProviderOrder, createPendingOrder } from '@/lib/reviews';
+import { couponDiscountCents, isValidCep, quoteShipping } from '@/lib/checkout-pricing';
 
 export const runtime = 'nodejs';
 
 type PixRequest = {
   items?: Array<{ productId?: string; quantity?: number; variantIds?: string[] }>;
   payer?: { email?: string; firstName?: string; lastName?: string; cpf?: string };
+  coupon?: string;
+  cep?: string;
 };
 
 function moneyFromCents(cents: number) { return (cents / 100).toFixed(2); }
@@ -37,7 +40,7 @@ export async function POST(request: Request) {
   for (const item of body.items) {
     const product = products.find((candidate) => candidate.id === item.productId);
     const quantity = Number(item.quantity);
-    if (!product || !product.available || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+    if (!product || !product.available || !Number.isInteger(quantity) || quantity < 1 || quantity > 20 || (product.stock !== undefined && quantity > product.stock)) {
       return NextResponse.json({ error: 'Um dos produtos não está disponível ou tem quantidade inválida.' }, { status: 400 });
     }
 
@@ -50,6 +53,13 @@ export async function POST(request: Request) {
     purchasedProductIds.push(product.id);
   }
 
+  if (!isValidCep(body.cep)) return NextResponse.json({ error: 'Informe um CEP válido para calcular o frete antes do pagamento.' }, { status: 400 });
+  const discount = couponDiscountCents(body.coupon, totalCents);
+  if (body.coupon?.trim() && !discount.code) return NextResponse.json({ error: 'Cupom inválido. Confira o código e tente novamente.' }, { status: 400 });
+  const shipping = quoteShipping(body.cep || '', totalCents - discount.cents);
+  if (!shipping) return NextResponse.json({ error: 'Não foi possível calcular o frete para este CEP.' }, { status: 400 });
+  const finalTotalCents = totalCents - discount.cents + shipping.cents;
+
   const pendingOrder = process.env.DATABASE_URL || process.env.POSTGRES_URL
     ? await createPendingOrder({ productIds: purchasedProductIds, paymentMethod: 'pix' })
     : null;
@@ -57,11 +67,11 @@ export async function POST(request: Request) {
   const payload: CreatePixOrderPayload = {
     type: 'online',
     processing_mode: 'automatic',
-    total_amount: moneyFromCents(totalCents),
+    total_amount: moneyFromCents(finalTotalCents),
     external_reference: pendingOrder?.orderId || `ollits-pix-${crypto.randomUUID()}`.slice(0, 64),
     payer: { email, first_name: firstName, last_name: lastName, identification: { type: 'CPF', number: cpf } },
     transactions: {
-      payments: [{ amount: moneyFromCents(totalCents), payment_method: { id: 'pix', type: 'bank_transfer' }, expiration_time: 'P1D' }],
+      payments: [{ amount: moneyFromCents(finalTotalCents), payment_method: { id: 'pix', type: 'bank_transfer' }, expiration_time: 'P1D' }],
     },
   };
 
@@ -75,7 +85,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'O Mercado Pago não conseguiu gerar o Pix. Tente novamente em instantes.' }, { status: 502 });
     }
     if (pendingOrder) await attachProviderOrder(pendingOrder.orderId, result.id);
-    return NextResponse.json({ orderId: result.id, status: result.status, statusDetail: result.status_detail, qrCode, qrCodeBase64, amount: moneyFromCents(totalCents), reviewUrl: pendingOrder ? `/pedido/sucesso?orderId=${encodeURIComponent(pendingOrder.orderId)}&reviewToken=${encodeURIComponent(pendingOrder.reviewToken)}` : undefined });
+    return NextResponse.json({ orderId: result.id, status: result.status, statusDetail: result.status_detail, qrCode, qrCodeBase64, amount: moneyFromCents(finalTotalCents), reviewUrl: pendingOrder ? `/pedido/sucesso?orderId=${encodeURIComponent(pendingOrder.orderId)}&reviewToken=${encodeURIComponent(pendingOrder.reviewToken)}` : undefined });
   } catch (error) {
     console.error('Mercado Pago Pix request failed:', error instanceof Error ? error.message : 'unknown error');
     return NextResponse.json({ error: 'Não foi possível conectar ao Mercado Pago. Tente novamente em instantes.' }, { status: 502 });

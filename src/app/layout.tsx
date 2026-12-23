@@ -7,7 +7,7 @@ import { WhatsAppFloat } from '@/components/whatsapp-float';
 import { AnalyticsScripts } from '@/components/analytics-scripts';
 import { AuthProvider } from '@/components/auth-provider';
 
-const siteUrl = 'https://ollits-skate-shop-zeta.vercel.app';
+import { SITE_URL as siteUrl } from '@/lib/site';
 const siteTitle = 'Ollits Skate Shop | Skates, shapes e acessórios';
 const siteDescription = 'Encontre shapes, skates completos, trucks, rodas, rolamentos, peças e roupas para montar seu próximo setup na Ollits Skate Shop.';
 

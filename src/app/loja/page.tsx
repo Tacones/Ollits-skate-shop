@@ -1,6 +1,8 @@
 import { CatalogBrowser } from '@/components/catalog-browser';
 import { CategoryHero, type CategoryHeroCategory } from '@/components/category-hero';
 
+export const metadata = { title: 'Loja', description: 'Shapes, trucks, rodas, rolamentos, tênis e roupas para skate. Pague no Pix ou em até 6x no cartão, com envio para todo o Brasil.' };
+
 const categoryStories: Partial<Record<CategoryHeroCategory, { eyebrow: string; title: string; description: string; detail: string }>> = {
   Rodas: { eyebrow: 'Ollits / contato com o chão', title: 'Rodas.', description: 'As rodas traduzem o terreno para o seu corpo. Diâmetro, dureza e formato mudam velocidade, controle e a sensação de cada sessão.', detail: 'Do asfalto liso à rua mais áspera: escolha o comportamento que combina com você.' },
   Rolamentos: { eyebrow: 'Ollits / fluidez em movimento', title: 'Rolamentos.', description: 'A rolagem começa nos detalhes. Bons rolamentos ajudam seu skate a manter velocidade e deixam cada deslocamento mais limpo.', detail: 'Manutenção, precisão e constância para o setup render mais.' },
