@@ -1,16 +1,72 @@
+'use client';
+
 import Link from 'next/link';
+import { useState } from 'react';
 import type { Product } from '@/data/products';
-import { getProductPrice } from '@/data/catalog';
+import { defaultVariants, formatBRL, productPrice } from '@/lib/money';
 import { productWhatsAppUrl } from '@/lib/whatsapp';
 import { ResilientImage } from './resilient-image';
 import { BrandMark } from './brand-mark';
 import { WhatsAppMark } from './whatsapp-mark';
 import { TrackedWhatsAppLink } from './tracked-whatsapp-link';
+import { useCart } from './cart-provider';
 
-export function ProductCard({ product }: { product: Product }) {
-  const price = getProductPrice(product);
+export function ProductCard({ product, badge }: { product: Product; badge?: string }) {
+  const { add } = useCart();
+  const [added, setAdded] = useState(false);
+  const price = productPrice(product);
   const image = product.images[0];
   const displayBrand = product.brand || product.category;
+  const installment = Math.ceil((price * 100) / 6) / 100;
 
-  return <article className="card-hover group border border-black bg-white"><Link href={`/produto/${product.id}`} className="block"><div className="relative flex aspect-square items-center justify-center overflow-hidden bg-[#ebe9e2]">{image ? <ResilientImage src={image.src} alt={image.alt || product.name} fill sizes="(max-width:768px) 50vw,25vw" className="object-contain p-5 transition duration-300 group-hover:scale-105" /> : <div className="px-6 text-center text-[10px] font-bold uppercase tracking-widest text-black/40">Imagem indisponível</div>}{product.discountPercent ? <span className="absolute left-3 top-3 bg-[var(--accent)] px-2 py-1 text-[9px] font-black uppercase text-white">{product.discountPercentRaw || `${product.discountPercent}% OFF`}</span> : null}</div><div className="p-4"><BrandMark brand={displayBrand} /><h3 className="product-name mt-2 min-h-10">{product.name}</h3>{product.promotionalPrice !== undefined ? <p className="mt-3 text-xs text-black/40 line-through">{product.priceRaw}</p> : null}<div className="mt-1 flex items-center justify-between"><p className="text-sm font-black">R$ {price.toFixed(2).replace('.', ',')}</p><span className="text-[9px] font-black uppercase underline underline-offset-4">Detalhes ↗</span></div>{product.stock !== undefined ? <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-black/55">{product.stock > 0 ? `${product.stock} disponíveis` : 'Indisponível'}</p> : !product.available ? <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-black/55">Indisponível</p> : null}</div></Link><div className="px-4 pb-4"><TrackedWhatsAppLink href={productWhatsAppUrl(product)} source="product_card" productId={product.id} productName={product.name} className="whatsapp-button inline-flex items-center gap-2 rounded-full px-3 py-2 text-[9px] font-black uppercase tracking-widest" ariaLabel={`Tirar dúvida sobre ${product.name} no WhatsApp`}><WhatsAppMark size={14} /> WhatsApp</TrackedWhatsAppLink></div></article>;
+  function addToCart() {
+    add(product, defaultVariants(product));
+    setAdded(true);
+    window.setTimeout(() => setAdded(false), 1800);
+  }
+
+  return (
+    <article className="card-hover group flex flex-col border border-black bg-white">
+      <Link href={`/produto/${product.id}`} className="block">
+        <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-[#ebe9e2]">
+          {image ? (
+            <ResilientImage src={image.src} alt={image.alt || product.name} fill sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" className="object-contain p-4 transition duration-300 group-hover:scale-105 sm:p-5" />
+          ) : (
+            <div className="px-6 text-center text-[10px] font-bold uppercase tracking-widest text-black/40">Imagem indisponível</div>
+          )}
+          {badge ? (
+            <span className="absolute left-3 top-3 bg-[#171614] px-2 py-1 text-[9px] font-black uppercase tracking-wider text-white">{badge}</span>
+          ) : product.discountPercent ? (
+            <span className="absolute left-3 top-3 bg-[var(--accent)] px-2 py-1 text-[9px] font-black uppercase text-white">{product.discountPercentRaw || `${product.discountPercent}% OFF`}</span>
+          ) : null}
+        </div>
+        <div className="p-4">
+          <BrandMark brand={displayBrand} />
+          <h3 className="product-name mt-2 min-h-10">{product.name}</h3>
+          {product.promotionalPrice !== undefined ? <p className="mt-3 text-xs text-black/40 line-through">{product.priceRaw}</p> : null}
+          <p className="mt-1 text-base font-black">{formatBRL(price)}</p>
+          <p className="mt-1 text-[11px] leading-relaxed text-black/55">Pix disponível · até 6x de {formatBRL(installment)}</p>
+          {product.stock !== undefined ? (
+            <p className="mt-2 text-[10px] font-bold uppercase tracking-widest text-black/55">{product.stock > 0 ? `${product.stock} disponíveis` : 'Indisponível'}</p>
+          ) : !product.available ? (
+            <p className="mt-2 text-[10px] font-bold uppercase tracking-widest text-black/55">Indisponível</p>
+          ) : null}
+        </div>
+      </Link>
+      <div className="mt-auto grid gap-2 px-4 pb-4">
+        <button
+          type="button"
+          onClick={addToCart}
+          disabled={!product.available}
+          className="btn-primary w-full disabled:cursor-not-allowed disabled:bg-black/30 disabled:text-white"
+          aria-label={`Adicionar ${product.name} à sacola`}
+        >
+          {added ? 'Adicionado ✓' : product.available ? 'Adicionar à sacola' : 'Indisponível'}
+        </button>
+        <TrackedWhatsAppLink href={productWhatsAppUrl(product)} source="product_card" productId={product.id} productName={product.name} className="whatsapp-button inline-flex items-center justify-center gap-2 rounded-full px-3 py-2 text-[9px] font-black uppercase tracking-widest" ariaLabel={`Tirar dúvida sobre ${product.name} no WhatsApp`}>
+          <WhatsAppMark size={14} /> Dúvida no WhatsApp
+        </TrackedWhatsAppLink>
+      </div>
+    </article>
+  );
 }

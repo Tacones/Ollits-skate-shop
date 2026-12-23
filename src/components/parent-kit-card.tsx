@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/components/cart-provider';
 import { ResilientImage } from '@/components/resilient-image';
-import { getProductPrice } from '@/data/catalog';
-import { defaultVariants, formatBRL, type ParentKit } from '@/lib/parents';
+import { defaultVariants, formatBRL, productPrice } from '@/lib/money';
+import type { ParentKit } from '@/lib/parents';
 import { whatsappUrl } from '@/lib/whatsapp';
 
 export function ParentKitCard({ kit, featured = false }: { kit: ParentKit; featured?: boolean }) {
@@ -32,7 +32,7 @@ export function ParentKitCard({ kit, featured = false }: { kit: ParentKit; featu
           {kit.items.map((item) => (
             <li key={item.id} className="flex items-baseline justify-between gap-3">
               <Link href={`/produto/${item.id}`} className="font-semibold underline-offset-4 hover:underline">{item.name}</Link>
-              <span className="shrink-0 font-black">{formatBRL(getProductPrice(item))}</span>
+              <span className="shrink-0 font-black">{formatBRL(productPrice(item))}</span>
             </li>
           ))}
         </ul>

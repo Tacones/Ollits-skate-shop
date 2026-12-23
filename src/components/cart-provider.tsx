@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { Product, ProductVariant } from "@/data/catalog-schema";
-import { getProductPrice } from "@/data/catalog";
+import { productPrice } from "@/lib/money";
 
 type CartLine = { product: Product; quantity: number; variantSelections?: ProductVariant[]; variant?: ProductVariant };
 type CartContextValue = { lines: CartLine[]; count: number; total: number; add: (product: Product, variants?: ProductVariant | ProductVariant[], quantity?: number) => void; remove: (productId: string, variantIds?: string[]) => void; clear: () => void };
@@ -37,7 +37,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   };
   const clear = () => setLines([]);
   const count = useMemo(() => lines.reduce((sum, line) => sum + line.quantity, 0), [lines]);
-  const total = useMemo(() => lines.reduce((sum, line) => sum + getProductPrice(line.product) * line.quantity, 0), [lines]);
+  const total = useMemo(() => lines.reduce((sum, line) => sum + productPrice(line.product) * line.quantity, 0), [lines]);
   const value = useMemo(() => ({ lines, count, total, add, remove, clear }), [lines, count, total]);
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
