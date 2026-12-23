@@ -91,6 +91,46 @@ const highlights = ([
   .map((category) => highlightFrom(category, usedHighlights))
   .filter((product): product is Product => Boolean(product));
 
+function pickProducts(filter: (product: Product) => boolean, limit = 4) {
+  return products
+    .filter((product) => product.available && product.images[0] && filter(product))
+    .sort((a, b) => getProductPrice(a) - getProductPrice(b))
+    .slice(0, limit);
+}
+const protectionPicks = pickProducts((product) => /capacete|kit prote/i.test(product.name));
+const completePicks = pickProducts((product) => product.category === 'Skate Completo');
+const partsPicks = [
+  highlightFrom('Shapes', usedHighlights),
+  highlightFrom('Trucks', usedHighlights),
+  highlightFrom('Rodas', usedHighlights),
+  highlightFrom('Rolamentos', usedHighlights),
+].filter((product): product is Product => Boolean(product));
+
+function Showcase({ eyebrow, title, text, href, linkLabel, image, imageAlt, tone, items }: {
+  eyebrow: string; title: string; text: string; href: string; linkLabel: string;
+  image?: string; imageAlt: string; tone: 'dark' | 'red' | 'light'; items: Product[];
+}) {
+  const banner = tone === 'dark' ? 'bg-[#171614] text-white' : tone === 'red' ? 'bg-[var(--accent)] text-white' : 'bg-[#eeece6] text-black';
+  return (
+    <section className="container-ollits py-8 md:py-12" aria-label={title}>
+      <div className={`mb-5 grid overflow-hidden rounded-3xl md:grid-cols-[1.2fr_.8fr] ${banner}`}>
+        <div className="p-6 md:p-9">
+          <p className="eyebrow opacity-60">{eyebrow}</p>
+          <h2 className="display mt-2 text-4xl uppercase leading-[.85] sm:text-5xl">{title}</h2>
+          <p className="mt-3 max-w-md text-sm leading-relaxed opacity-75">{text}</p>
+          <Link href={href} className={tone === 'light' ? 'btn-dark mt-5' : 'btn-light mt-5'}>{linkLabel} →</Link>
+        </div>
+        <div className="relative min-h-[180px] bg-[#ebe9e2] md:min-h-[240px]">
+          {image ? <ResilientImage src={image} alt={imageAlt} fill sizes="(max-width:768px) 100vw, 40vw" className="object-contain p-6" /> : null}
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {items.map((product) => <ProductCard key={product.id} product={product} />)}
+      </div>
+    </section>
+  );
+}
+
 function SectionTitle({ eyebrow, title, href, linkLabel }: { eyebrow: string; title: string; href?: string; linkLabel?: string }) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
@@ -119,30 +159,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container-ollits py-8 md:py-12" aria-labelledby="categorias-title">
-        <SectionTitle eyebrow="Navegue por categoria" title="Encontre seu setup" href="/loja" linkLabel="Ver tudo" />
-        <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-6">
-          {categories.map((category) => (
-            <Link key={category.name} href={category.href} className="group overflow-hidden border border-black/10 bg-white transition hover:border-black">
-              <div className="relative aspect-square bg-[#ebe9e2]">
-                {category.product?.images[0] ? (
-                  <ResilientImage src={category.product.images[0].src} alt={category.label} fill sizes="(max-width:640px) 33vw, (max-width:1024px) 33vw, 16vw" className="object-contain p-3 transition duration-300 group-hover:scale-105 sm:p-4" />
-                ) : null}
-              </div>
-              <div className="p-3">
-                <p className="text-[10px] font-black uppercase tracking-wider sm:text-xs">{category.name}</p>
-                <p className="mt-1 hidden text-[11px] leading-snug text-black/55 sm:block">{category.label}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="border-y border-black/10 bg-[#242321] py-8 text-white md:py-12" aria-labelledby="idade-title">
+      <section id="comece-aqui" className="scroll-mt-40 border-y border-black/10 bg-[#242321] py-8 text-white md:py-12" aria-labelledby="idade-title">
         <div className="container-ollits">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="eyebrow text-white/60">Primeiro skate sem errar o tamanho</p>
+              <p className="eyebrow text-white/60">Comece aqui · primeiro skate sem errar o tamanho</p>
               <h2 id="idade-title" className="display mt-2 text-4xl uppercase leading-[.85] sm:text-5xl md:text-6xl">Escolha pela idade</h2>
             </div>
             <Link href="/guia" className="text-[10px] font-black uppercase underline underline-offset-4">Guia de tamanho ↗</Link>
@@ -180,14 +201,62 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-y border-black/10 bg-[#eeece6] py-10 md:py-14" aria-labelledby="destaques-title">
-        <div className="container-ollits">
-          <SectionTitle eyebrow="Seleção Ollits" title="Destaques da loja" href="/loja" linkLabel="Ver catálogo" />
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {highlights.map((product) => <ProductCard key={product.id} product={product} badge="Destaque" />)}
-          </div>
+      <section className="container-ollits py-8 md:py-12" aria-labelledby="categorias-title">
+        <SectionTitle eyebrow="Navegue por categoria" title="Categorias" href="/loja" linkLabel="Ver tudo" />
+        <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-6">
+          {categories.map((category) => (
+            <Link key={category.name} href={category.href} className="group overflow-hidden border border-black/10 bg-white transition hover:border-black">
+              <div className="relative aspect-square bg-[#ebe9e2]">
+                {category.product?.images[0] ? (
+                  <ResilientImage src={category.product.images[0].src} alt={category.label} fill sizes="(max-width:640px) 33vw, (max-width:1024px) 33vw, 16vw" className="object-contain p-3 transition duration-300 group-hover:scale-105 sm:p-4" />
+                ) : null}
+              </div>
+              <div className="p-3">
+                <p className="text-[10px] font-black uppercase tracking-wider sm:text-xs">{category.name}</p>
+                <p className="mt-1 hidden text-[11px] leading-snug text-black/55 sm:block">{category.label}</p>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
+
+      <Showcase
+        eyebrow="Segurança primeiro"
+        title="Capacete e proteções"
+        text="Antes da primeira manobra, proteção: capacete e kit de joelheira/cotoveleira no tamanho da criança."
+        href="/loja?para=seguranca"
+        linkLabel="Ver proteção"
+        image={protectionPicks[0]?.images[0]?.src}
+        imageAlt={protectionPicks[0]?.name ?? 'Proteção para skate'}
+        tone="red"
+        items={protectionPicks}
+      />
+
+      <div className="border-y border-black/10 bg-white">
+        <Showcase
+          eyebrow="Pronto para andar"
+          title="Skates completos"
+          text="Montado, revisado e pronto para abrir a caixa e sair andando — sem escolher peça por peça."
+          href="/loja?categoria=Skate%20Completo"
+          linkLabel="Ver completos"
+          image={completePicks[0]?.images[0]?.src}
+          imageAlt={completePicks[0]?.name ?? 'Skate completo'}
+          tone="dark"
+          items={completePicks}
+        />
+      </div>
+
+      <Showcase
+        eyebrow="Para montar e evoluir"
+        title="Peças do setup"
+        text="Shape, truck, roda e rolamento com ajuda de compatibilidade no guia e no Monte seu Skate."
+        href="/monte-seu-skate"
+        linkLabel="Montar guiado"
+        image={partsPicks[0]?.images[0]?.src}
+        imageAlt={partsPicks[0]?.name ?? 'Peças de skate'}
+        tone="light"
+        items={partsPicks}
+      />
 
       <CustomerTestimonials />
 

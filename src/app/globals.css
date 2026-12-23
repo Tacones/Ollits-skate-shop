@@ -1,14 +1,14 @@
 @import 'tailwindcss';
-:root { --background:#f5f3ee; --foreground:#171614; --muted:#706e68; --line:#d8d4ca; --accent:#b52b32; --acid:#87952e; }
+:root { --background:#faf9f6; --foreground:#171614; --muted:#706e68; --line:#e3e0d8; --accent:#b52b32; --acid:#87952e; }
 @layer base {
 * { box-sizing:border-box; } html { scroll-behavior:smooth; } body { margin:0; background:var(--background); color:var(--foreground); font-family:Arial, Helvetica, sans-serif; } a { color:inherit; text-decoration:none; } button,input,select { font:inherit; } button { cursor:pointer; } button:disabled { cursor:not-allowed; } a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid var(--accent); outline-offset:3px; } ::selection { background:var(--accent); color:#fff; }
 }
 @layer components {
-.btn-primary,.btn-dark,.btn-outline { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:.875rem 1.25rem; font-size:10px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; transition:background-color .2s ease,color .2s ease,border-color .2s ease; }
+.btn-primary,.btn-dark,.btn-outline { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:999px; padding:.8rem 1.35rem; font-size:13px; font-weight:800; letter-spacing:.01em; transition:background-color .2s ease,color .2s ease,border-color .2s ease; }
 .btn-primary { background:var(--accent); color:#fff; } .btn-primary:hover,.btn-primary:focus-visible { background:#171614; color:#fff; }
 .btn-dark { background:#171614; color:#fff; } .btn-dark:hover,.btn-dark:focus-visible { background:var(--accent); color:#fff; }
 .btn-outline { border:1px solid #171614; background:#fff; color:#171614; } .btn-outline:hover,.btn-outline:focus-visible { background:#171614; color:#fff; }
-.btn-light { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border:1px solid #fff; padding:.875rem 1.25rem; font-size:10px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; color:#fff; transition:background-color .2s ease,color .2s ease; }
+.btn-light { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border:1px solid #fff; border-radius:999px; padding:.8rem 1.35rem; font-size:13px; font-weight:800; color:#fff; transition:background-color .2s ease,color .2s ease; }
 .btn-light:hover,.btn-light:focus-visible { background:#fff; color:#171614; }
 }
 .display { font-family:Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif; letter-spacing:-.045em; text-wrap:balance; } .container-ollits { width:min(1280px,calc(100% - 40px)); margin-inline:auto; } .eyebrow { font-size:10px; font-weight:900; letter-spacing:.2em; text-transform:uppercase; }

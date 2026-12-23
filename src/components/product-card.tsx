@@ -26,7 +26,7 @@ export function ProductCard({ product, badge }: { product: Product; badge?: stri
   }
 
   return (
-    <article className="card-hover group flex flex-col border border-black bg-white">
+    <article className="card-hover group flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white">
       <Link href={`/produto/${product.id}`} className="block">
         <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-[#ebe9e2]">
           {image ? (
@@ -35,17 +35,17 @@ export function ProductCard({ product, badge }: { product: Product; badge?: stri
             <div className="px-6 text-center text-[10px] font-bold uppercase tracking-widest text-black/40">Imagem indisponível</div>
           )}
           {badge ? (
-            <span className="absolute left-3 top-3 bg-[#171614] px-2 py-1 text-[9px] font-black uppercase tracking-wider text-white">{badge}</span>
+            <span className="absolute left-3 top-3 rounded-full bg-[#171614] px-2.5 py-1 text-[11px] font-bold text-white">{badge}</span>
           ) : product.discountPercent ? (
-            <span className="absolute left-3 top-3 bg-[var(--accent)] px-2 py-1 text-[9px] font-black uppercase text-white">{product.discountPercentRaw || `${product.discountPercent}% OFF`}</span>
+            <span className="absolute left-3 top-3 rounded-full bg-[var(--accent)] px-2.5 py-1 text-[11px] font-bold text-white">{product.discountPercent}% OFF</span>
           ) : null}
         </div>
         <div className="p-4">
           <BrandMark brand={displayBrand} />
           <h3 className="product-name mt-2 min-h-10">{product.name}</h3>
-          {product.promotionalPrice !== undefined ? <p className="mt-3 text-xs text-black/40 line-through">{product.priceRaw}</p> : null}
-          <p className="mt-1 text-base font-black">{formatBRL(price)}</p>
-          <p className="mt-1 text-[11px] leading-relaxed text-black/55">Pix disponível · até 6x de {formatBRL(installment)}</p>
+          {product.promotionalPrice !== undefined ? <p className="mt-3 text-xs text-black/40 line-through">de {formatBRL(product.price)}</p> : null}
+          <p className="mt-1 text-lg font-black leading-tight">{formatBRL(price)} <span className="text-xs font-bold text-black/50">no Pix</span></p>
+          <p className="mt-0.5 text-xs leading-relaxed text-black/55">ou até 6x de {formatBRL(installment)} no cartão</p>
           {product.stock !== undefined ? (
             <p className="mt-2 text-[10px] font-bold uppercase tracking-widest text-black/55">{product.stock > 0 ? `${product.stock} disponíveis` : 'Indisponível'}</p>
           ) : !product.available ? (
@@ -61,7 +61,7 @@ export function ProductCard({ product, badge }: { product: Product; badge?: stri
           className="btn-primary w-full disabled:cursor-not-allowed disabled:bg-black/30 disabled:text-white"
           aria-label={`Adicionar ${product.name} à sacola`}
         >
-          {added ? 'Adicionado ✓' : product.available ? 'Adicionar à sacola' : 'Indisponível'}
+          {added ? 'Adicionado ✓' : product.available ? 'Adicionar' : 'Indisponível'}
         </button>
         <TrackedWhatsAppLink href={productWhatsAppUrl(product)} source="product_card" productId={product.id} productName={product.name} className="whatsapp-button inline-flex items-center justify-center gap-2 rounded-full px-3 py-2 text-[9px] font-black uppercase tracking-widest" ariaLabel={`Tirar dúvida sobre ${product.name} no WhatsApp`}>
           <WhatsAppMark size={14} /> Dúvida no WhatsApp
