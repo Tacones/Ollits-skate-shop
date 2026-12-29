@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { AdminLogin, AdminLogoutButton, useAdminSession } from '@/components/admin-login';
 import { formatBRL } from '@/lib/checkout-pricing';
+import { buildSupplierCopyText } from '@/lib/supplier-copy';
 import type { OrderDetails } from '@/lib/reviews';
 
 type Draft = { fulfillmentStatus: string; trackingCode: string; trackingCarrier: string; trackingUrl: string };
@@ -13,6 +14,21 @@ export default function AdminPedidosPage() {
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [error, setError] = useState('');
   const [savedId, setSavedId] = useState('');
+  const [copiedId, setCopiedId] = useState('');
+  const [copyFallback, setCopyFallback] = useState<{ id: string; text: string } | null>(null);
+
+  async function copyForSupplier(order: OrderDetails) {
+    const text = buildSupplierCopyText(order);
+    setCopyFallback(null);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(order.id);
+      window.setTimeout(() => setCopiedId((current) => (current === order.id ? '' : current)), 3000);
+    } catch {
+      // Clipboard bloqueado (permissão/navegador): mostra o texto para selecionar e copiar manualmente.
+      setCopyFallback({ id: order.id, text });
+    }
+  }
 
   async function load() {
     const response = await fetch('/api/admin/orders', { cache: 'no-store' });
@@ -81,6 +97,17 @@ export default function AdminPedidosPage() {
             <p className="mt-1">{order.customer.email} · WhatsApp {order.customer.whatsapp}</p>
             <a className="mt-2 inline-flex min-h-11 items-center text-[10px] font-bold uppercase underline" href={`https://wa.me/${order.customer.whatsapp.replace(/\D/g, '').replace(/^(\d{10,11})$/, '55$1')}`} target="_blank" rel="noreferrer">Chamar no WhatsApp ↗</a>
           </div>}
+          <div className="mt-4">
+            <button type="button" onClick={() => copyForSupplier(order)} className="min-h-12 w-full bg-[var(--accent)] px-5 py-3 text-[10px] font-black uppercase tracking-wider text-white transition hover:bg-black sm:w-auto">
+              {copiedId === order.id ? 'Copiado! ✓' : 'Copiar dados para fornecedor'}
+            </button>
+            <span aria-live="polite" className="mt-2 block text-xs text-black/55 sm:ml-3 sm:inline">
+              {copiedId === order.id ? 'Pronto: é só colar no WhatsApp do fornecedor.' : 'Nome, WhatsApp, endereço e produto — sem CPF nem dados de pagamento.'}
+            </span>
+            {copyFallback?.id === order.id && <label className="mt-3 grid gap-1 text-[10px] font-black uppercase tracking-widest">Copie manualmente
+              <textarea readOnly value={copyFallback.text} rows={10} onFocus={(e) => e.target.select()} className="w-full border border-black/30 p-3 text-sm font-normal normal-case tracking-normal" />
+            </label>}
+          </div>
           <div className="mt-5 grid gap-3 border-t border-black/10 pt-5 sm:grid-cols-2 xl:grid-cols-4">
             <label className="grid gap-1 text-[10px] font-black uppercase tracking-widest">Envio
               <select value={draft.fulfillmentStatus} onChange={(e) => update({ fulfillmentStatus: e.target.value })} className="min-h-12 w-full min-w-0 border border-black/30 px-3 py-3 text-base normal-case tracking-normal sm:text-sm">
