@@ -2,7 +2,7 @@
   "source": "Osso Skate Shop",
   "sourceUrl": "https://www.ossoskateshop.com.br",
   "authorized": true,
-  "importedAt": "2026-12-29T17:10:58.617Z",
+  "importedAt": "2026-12-29T17:31:44.425Z",
   "importer": "scripts/import-osso-catalog.mjs",
   "products": [
     {
@@ -15714,9 +15714,9 @@
     },
     {
       "id": "espacador-de-rolamentos-osso-by-street",
-      "sku": "parafuso-bs-black",
+      "sku": "parafusos--s--tp-.thunder",
       "name": "Espaçador de Rolamentos Osso By Street.",
-      "brand": "Black Sheep",
+      "brand": "Thunder Trucks",
       "category": "Rolamentos",
       "department": "produtos",
       "price": 12.9,
@@ -15726,7 +15726,7 @@
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/parafuso-de-base-black-sheep-importado-10-mm-black-c-chave-138103c3bd06d9bb3717139883121283-1024-1024-458b26768c1de044ab17849203991405-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/parafuso-base-allen-thunder-7251a05fa6112bbd6817490501748557-480-0.webp",
           "alt": "Espaçador de Rolamentos Osso By Street.",
           "position": 1
         },
@@ -17915,29 +17915,17 @@
     },
     {
       "id": "kit-truck-simulador-de-surfrodasrolamentospads-e-parafusos-de-base-1yv43",
-      "sku": "roda-long-mentex-65mm",
+      "sku": "roda-long-70mm",
       "name": "Kit Truck Simulador de Surf+Rodas+Rolamentos+Pads e Parafusos de Base",
-      "brand": "Mentex",
+      "brand": "s/\">Marcas",
       "category": "Rodas",
       "department": "produtos",
       "price": 379.9,
       "priceRaw": "R$379,90",
       "variants": [
         {
-          "id": "variation-0-65mm",
+          "id": "variation-0-70mm",
           "name": "variation[0]",
-          "value": "65mm",
-          "available": true
-        },
-        {
-          "id": "variation-0-laranja",
-          "name": "variation[0]",
-          "value": "Laranja",
-          "available": true
-        },
-        {
-          "id": "variation-1-70mm",
-          "name": "variation[1]",
           "value": "70MM",
           "available": true
         },
@@ -17948,21 +17936,21 @@
           "available": true
         },
         {
-          "id": "variation-0-verde",
+          "id": "variation-0-azul-claro",
           "name": "variation[0]",
-          "value": "Verde",
+          "value": "Azul claro",
           "available": true
         },
         {
-          "id": "variation-0-70mm",
-          "name": "variation[0]",
+          "id": "variation-1-70mm",
+          "name": "variation[1]",
           "value": "70MM",
           "available": true
         },
         {
-          "id": "variation-0-azul-claro",
+          "id": "variation-0-laranja",
           "name": "variation[0]",
-          "value": "Azul claro",
+          "value": "Laranja",
           "available": true
         }
       ],
@@ -17970,7 +17958,7 @@
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/img_0866-43c67835c0a59d5c1917199300048907-1024-1024-a35fa8b2d46b1093fa17915580425250-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/roda-long-0ee99d025a9499cb6517507941433126-480-0.webp",
           "alt": "Kit Truck Simulador de Surf+Rodas+Rolamentos+Pads e Parafusos de Base",
           "position": 1
         },
@@ -18550,9 +18538,9 @@
     },
     {
       "id": "lixa-emborrachada-grizzly-blurry-pink-trivz",
-      "sku": "lixa-grizz-bearcut",
+      "sku": "lixa-embo-milk-walkman",
       "name": "Lixa Emborrachada Grizzly Blurry Pink",
-      "brand": "Grizzly Griptape",
+      "brand": "Milk Skateboards",
       "category": "Acessórios",
       "department": "produtos",
       "price": 99.9,
@@ -18566,7 +18554,7 @@
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/grizzly-bear-cut-af75b2f2e3e4ccde6517926777361679-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lixa-milk-retro-monsters-walkman-jpg-c05adfa00be5b2e1cc17918993376920-480-0.webp",
           "alt": "Lixa Emborrachada Grizzly Blurry Pink",
           "position": 1
         },
@@ -18634,9 +18622,9 @@
     },
     {
       "id": "lixa-emborrachada-grizzly-logo-green-154qp",
-      "sku": "lixa-grizz-blue",
+      "sku": "lixa-embo-milk-Bigflower",
       "name": "Lixa Emborrachada Grizzly Logo Green",
-      "brand": "Grizzly Griptape",
+      "brand": "Milk Skateboards",
       "category": "Acessórios",
       "department": "produtos",
       "price": 99.9,
@@ -18650,7 +18638,7 @@
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lixa-grizzly-azul-claro-7924977b08f480db7a17897408217013-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lixa-milk-big-flower-3b5ed95f8ddad145b217730876081783-1024-1024-35d08781c14be9899017918994178713-480-0.webp",
           "alt": "Lixa Emborrachada Grizzly Logo Green",
           "position": 1
         },
@@ -18745,7 +18733,7 @@
     },
     {
       "id": "lixa-emborrachada-grizzly-msa-green-160to",
-      "sku": "lixa-embo-milk-walkman",
+      "sku": "lixa-embo-milk.lisa-larga",
       "name": "Lixa Emborrachada Grizzly MSA Green",
       "brand": "Milk Skateboards",
       "category": "Acessórios",
@@ -18761,7 +18749,7 @@
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lixa-milk-retro-monsters-walkman-jpg-c05adfa00be5b2e1cc17918993376920-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/lixa-milk-preta-419535b3db4abd25c317919027964004-480-0.webp",
           "alt": "Lixa Emborrachada Grizzly MSA Green",
           "position": 1
         },
@@ -20195,9 +20183,9 @@
     },
     {
       "id": "lixa-emborrachada-primitive-american-116zp",
-      "sku": "lixa-grizz-blurrypink",
+      "sku": "lixa-embo-ripndi-Cats",
       "name": "Lixa Emborrachada Primitive American",
-      "brand": "Grizzly Griptape",
+      "brand": "Ripndip",
       "category": "Acessórios",
       "department": "produtos",
       "price": 99.9,
@@ -20207,7 +20195,7 @@
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_6nzprb6nzprb6nzp-e76987a6b2308a3b6517957836746304-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/img_4761-65eca0e338a0407bd517448159168679-1024-1024-a9bb93bcd68ad40b7817914846887752-480-0.webp",
           "alt": "Lixa Emborrachada Primitive American",
           "position": 1
         },
@@ -22247,7 +22235,7 @@
     },
     {
       "id": "meia-dc-shoes-kit-3-cano-medio-branco-n00iw",
-      "sku": "meia-dc-c-cano-al-alto-preta.com.branco",
+      "sku": "meia-dc-c-cano-al-alto.azul-",
       "name": "Meia Dc Shoes Kit 3 Cano Medio Branco",
       "brand": "DC Shoes",
       "category": "Acessórios",
@@ -22272,7 +22260,7 @@
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/meia-dc-branca-com-preto1-3b403b8951f346e82117497511801282-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/meia-dc-azul-com-laranja-13f2e86676e289314317497518163707-480-0.webp",
           "alt": "Meia Dc Shoes Kit 3 Cano Medio Branco",
           "position": 1
         },
@@ -23268,7 +23256,7 @@
     },
     {
       "id": "meia-sox-crue-roxa",
-      "sku": "meia-sox-Maos",
+      "sku": "meia-sox-faixas",
       "name": "Meia Sox Crue Roxa",
       "brand": "Sox Crue",
       "category": "Acessórios",
@@ -23280,7 +23268,7 @@
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shopping-2e650d00e8721ee1fe17803198063267-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/meia-sox-2a5800e1ea104072ba17803254852543-480-0.webp",
           "alt": "Meia Sox Crue Roxa",
           "position": 1
         },
@@ -33566,9 +33554,9 @@
     },
     {
       "id": "roda-bones-scorpeedo-58m-formula-81b-58mm-23h8m",
-      "sku": "roda-long-mentex-70mm-transparente",
+      "sku": "roda-spi-burne-52mm",
       "name": "Roda Bones Scorpeedo Formula 81b 58mm",
-      "brand": "Mentex",
+      "brand": "Spitfire Wheels",
       "category": "Rodas",
       "department": "produtos",
       "price": 649.9,
@@ -33581,15 +33569,33 @@
           "available": true
         },
         {
+          "id": "variation-0-52mm",
+          "name": "variation[0]",
+          "value": "52mm",
+          "available": true
+        },
+        {
+          "id": "variation-0-54mm",
+          "name": "variation[0]",
+          "value": "54mm",
+          "available": true
+        },
+        {
+          "id": "variation-0-53mm",
+          "name": "variation[0]",
+          "value": "53MM",
+          "available": true
+        },
+        {
           "id": "variation-0-70mm",
           "name": "variation[0]",
           "value": "70mm",
           "available": true
         },
         {
-          "id": "variation-0-azul-claro",
+          "id": "variation-0-laranja",
           "name": "variation[0]",
-          "value": "Azul claro",
+          "value": "Laranja",
           "available": true
         },
         {
@@ -33635,33 +33641,9 @@
           "available": true
         },
         {
-          "id": "variation-0-laranja",
-          "name": "variation[0]",
-          "value": "Laranja",
-          "available": true
-        },
-        {
           "id": "variation-1-53mm",
           "name": "variation[1]",
           "value": "53MM",
-          "available": true
-        },
-        {
-          "id": "variation-0-64mm",
-          "name": "variation[0]",
-          "value": "64mm",
-          "available": true
-        },
-        {
-          "id": "variation-0-52mm",
-          "name": "variation[0]",
-          "value": "52mm",
-          "available": true
-        },
-        {
-          "id": "variation-0-54mm",
-          "name": "variation[0]",
-          "value": "54mm",
           "available": true
         }
       ],
@@ -33669,7 +33651,7 @@
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/img_0860-133f9870c0aab5f58317199311804458-1024-1024-7eb181799f5779dc0717945036836500-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/roda-spitfire-burners-52mm-d79a166c5a8ea6363117865561392115-480-0.webp",
           "alt": "Roda Bones Scorpeedo Formula 81b 58mm",
           "position": 1
         },
@@ -35162,33 +35144,15 @@
           "available": true
         },
         {
-          "id": "variation-0-70mm",
-          "name": "variation[0]",
-          "value": "70mm",
-          "available": true
-        },
-        {
-          "id": "variation-0-58mm",
-          "name": "variation[0]",
-          "value": "58MM",
-          "available": true
-        },
-        {
-          "id": "variation-0-64mm",
-          "name": "variation[0]",
-          "value": "64mm",
-          "available": true
-        },
-        {
           "id": "variation-1-70mm",
           "name": "variation[1]",
           "value": "70MM",
           "available": true
         },
         {
-          "id": "variation-0-54mm",
+          "id": "variation-0-64mm",
           "name": "variation[0]",
-          "value": "54mm",
+          "value": "64mm",
           "available": true
         },
         {
@@ -35201,6 +35165,12 @@
           "id": "variation-0-52mm",
           "name": "variation[0]",
           "value": "52mm",
+          "available": true
+        },
+        {
+          "id": "variation-0-58mm",
+          "name": "variation[0]",
+          "value": "58MM",
           "available": true
         }
       ],
@@ -37827,9 +37797,9 @@
     },
     {
       "id": "roda-milk-bee-53mm-38nd3",
-      "sku": "roda-spi-burne-52mm",
+      "sku": "roda-lyons-long-70mm-laranja",
       "name": "Roda Milk Bee 53mm",
-      "brand": "Spitfire Wheels",
+      "brand": "Lyons skateboards",
       "category": "Rodas",
       "department": "produtos",
       "price": 134.9,
@@ -37842,15 +37812,9 @@
           "available": true
         },
         {
-          "id": "variation-0-52mm",
+          "id": "variation-0-laranja",
           "name": "variation[0]",
-          "value": "52mm",
-          "available": true
-        },
-        {
-          "id": "variation-0-verde",
-          "name": "variation[0]",
-          "value": "Verde",
+          "value": "Laranja",
           "available": true
         },
         {
@@ -37860,51 +37824,15 @@
           "available": true
         },
         {
-          "id": "variation-0-54mm",
+          "id": "variation-0-verde",
           "name": "variation[0]",
-          "value": "54mm",
+          "value": "Verde",
           "available": true
         },
         {
-          "id": "variation-0-amarelo",
+          "id": "variation-0-52mm",
           "name": "variation[0]",
-          "value": "Amarelo",
-          "available": true
-        },
-        {
-          "id": "variation-0-azul",
-          "name": "variation[0]",
-          "value": "Azul",
-          "available": true
-        },
-        {
-          "id": "variation-0-rosa",
-          "name": "variation[0]",
-          "value": "Rosa",
-          "available": true
-        },
-        {
-          "id": "variation-0-roxo",
-          "name": "variation[0]",
-          "value": "Roxo",
-          "available": true
-        },
-        {
-          "id": "variation-0-preto",
-          "name": "variation[0]",
-          "value": "Preto",
-          "available": true
-        },
-        {
-          "id": "variation-0-laranja",
-          "name": "variation[0]",
-          "value": "Laranja",
-          "available": true
-        },
-        {
-          "id": "variation-1-53mm",
-          "name": "variation[1]",
-          "value": "53MM",
+          "value": "52mm",
           "available": true
         },
         {
@@ -37924,7 +37852,7 @@
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/roda-spitfire-burners-52mm-d79a166c5a8ea6363117865561392115-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/images-d4bce9c730b9cb979517956311901065-480-0.webp",
           "alt": "Roda Milk Bee 53mm",
           "position": 1
         },
@@ -39727,9 +39655,9 @@
           "available": true
         },
         {
-          "id": "variation-0-64mm",
+          "id": "variation-0-verde",
           "name": "variation[0]",
-          "value": "64mm",
+          "value": "Verde",
           "available": true
         },
         {
@@ -39739,21 +39667,63 @@
           "available": true
         },
         {
-          "id": "variation-0-54mm",
+          "id": "variation-0-amarelo",
           "name": "variation[0]",
-          "value": "54mm",
+          "value": "Amarelo",
           "available": true
         },
         {
-          "id": "variation-0-52mm",
+          "id": "variation-0-azul",
           "name": "variation[0]",
-          "value": "52mm",
+          "value": "Azul",
+          "available": true
+        },
+        {
+          "id": "variation-0-rosa",
+          "name": "variation[0]",
+          "value": "Rosa",
+          "available": true
+        },
+        {
+          "id": "variation-0-roxo",
+          "name": "variation[0]",
+          "value": "Roxo",
+          "available": true
+        },
+        {
+          "id": "variation-0-preto",
+          "name": "variation[0]",
+          "value": "Preto",
           "available": true
         },
         {
           "id": "variation-0-laranja",
           "name": "variation[0]",
           "value": "Laranja",
+          "available": true
+        },
+        {
+          "id": "variation-1-53mm",
+          "name": "variation[1]",
+          "value": "53MM",
+          "available": true
+        },
+        {
+          "id": "variation-0-53mm",
+          "name": "variation[0]",
+          "value": "53MM",
+          "available": true
+        },
+        {
+          "id": "variation-0-70mm",
+          "name": "variation[0]",
+          "value": "70mm",
+          "available": true
+        },
+        {
+          "id": "variation-0-52mm",
+          "name": "variation[0]",
+          "value": "52mm",
           "available": true
         }
       ],
@@ -39807,9 +39777,9 @@
     },
     {
       "id": "roda-moska-62mm-55d-solar-xutxe",
-      "sku": "roda-lyons-long-70mm-verde",
+      "sku": "roda-spi-burne-53mm",
       "name": "Roda Moska Light Speed 62mm 55D",
-      "brand": "Lyons skateboards",
+      "brand": "Spitfire Wheels",
       "category": "Rodas",
       "department": "produtos",
       "price": 200,
@@ -39826,6 +39796,12 @@
           "available": true
         },
         {
+          "id": "variation-0-53mm",
+          "name": "variation[0]",
+          "value": "53MM",
+          "available": true
+        },
+        {
           "id": "variation-0-verde",
           "name": "variation[0]",
           "value": "Verde",
@@ -39838,15 +39814,39 @@
           "available": true
         },
         {
-          "id": "variation-0-70mm",
+          "id": "variation-0-54mm",
           "name": "variation[0]",
-          "value": "70mm",
+          "value": "54mm",
           "available": true
         },
         {
-          "id": "variation-0-53mm",
+          "id": "variation-0-amarelo",
           "name": "variation[0]",
-          "value": "53MM",
+          "value": "Amarelo",
+          "available": true
+        },
+        {
+          "id": "variation-0-azul",
+          "name": "variation[0]",
+          "value": "Azul",
+          "available": true
+        },
+        {
+          "id": "variation-0-rosa",
+          "name": "variation[0]",
+          "value": "Rosa",
+          "available": true
+        },
+        {
+          "id": "variation-0-roxo",
+          "name": "variation[0]",
+          "value": "Roxo",
+          "available": true
+        },
+        {
+          "id": "variation-0-preto",
+          "name": "variation[0]",
+          "value": "Preto",
           "available": true
         },
         {
@@ -39856,15 +39856,15 @@
           "available": true
         },
         {
-          "id": "variation-0-64mm",
-          "name": "variation[0]",
-          "value": "64mm",
+          "id": "variation-1-53mm",
+          "name": "variation[1]",
+          "value": "53MM",
           "available": true
         },
         {
-          "id": "variation-0-azul-claro",
+          "id": "variation-0-64mm",
           "name": "variation[0]",
-          "value": "Azul claro",
+          "value": "64mm",
           "available": true
         },
         {
@@ -39874,9 +39874,9 @@
           "available": true
         },
         {
-          "id": "variation-0-52mm",
+          "id": "variation-0-azul-claro",
           "name": "variation[0]",
-          "value": "52mm",
+          "value": "Azul claro",
           "available": true
         }
       ],
@@ -39884,7 +39884,7 @@
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/roda-lyons-long-verde-18b866a31ea579514717443843534984-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/spt-nnw-001-ctdskcbpem-e2a9da3c800970da8417423285108557-480-0.webp",
           "alt": "Roda Moska Light Speed 62mm 55D",
           "position": 1
         },
@@ -44725,9 +44725,8 @@
     },
     {
       "id": "rolamento-de-skate-pig-choice-bearings-white-1jd84",
-      "sku": "rola-rush-abec3",
       "name": "Rolamento De Skate Pig Choice Bearings White",
-      "brand": "Rush Bearings",
+      "brand": "Ace",
       "category": "Rolamentos",
       "department": "produtos",
       "price": 179.9,
@@ -44737,7 +44736,7 @@
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/rolamento-rush-abec-3-eb2053e557afc0303117956343385004-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/93ce1a66aad2b305d0a9ffa891b8b57d-345837b47a624ee69417364335761163-480-0-0c865f93f52589974b17803226829737-480-0.webp",
           "alt": "Rolamento De Skate Pig Choice Bearings White",
           "position": 1
         },
@@ -49671,7 +49670,7 @@
     },
     {
       "id": "shape-maple-lyons-caca-samuel-pires-8-0-copia-rrguw",
-      "sku": "shape-map-original-bege-8.0",
+      "sku": "shape-map-original-branco-8.25",
       "name": "Shape Maple Lyons Fusca Samuel Pires 8.0",
       "brand": "Original G",
       "category": "Shape Maple",
@@ -49696,9 +49695,21 @@
           "available": true
         },
         {
+          "id": "variation-0-7-75",
+          "name": "variation[0]",
+          "value": "7.75",
+          "available": true
+        },
+        {
           "id": "variation-0-9-75",
           "name": "variation[0]",
           "value": "9,75",
+          "available": true
+        },
+        {
+          "id": "variation-0-8-125",
+          "name": "variation[0]",
+          "value": "8.125",
           "available": true
         }
       ],
@@ -49706,7 +49717,7 @@
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shape_original_g_maple_santa_8_25_8806_1_c2d9d6858dd84e3700104b3aa885e852-faf9ef75a8337ec89f17957133190404-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/shape-original-g-santa-879c48d19dc21e6a6917957134726077-480-0.webp",
           "alt": "Shape Maple Lyons Fusca Samuel Pires 8.0",
           "position": 1
         },
@@ -49925,9 +49936,9 @@
     },
     {
       "id": "shape-maple-milk-compton-preto-8-25-1h2pz",
-      "sku": "shape-map-fac-montro-laranja-8.25",
+      "sku": "shape-map-plan-joslinfoil-8.25",
       "name": "Shape Maple Milk Compton Preto 8.0",
-      "brand": "Face Skateboards",
+      "brand": "Plan B",
       "category": "Shape Maple",
       "department": "produtos",
       "price": 280,
@@ -49954,19 +49965,13 @@
           "name": "variation[0]",
           "value": "9,75",
           "available": true
-        },
-        {
-          "id": "variation-0-8-125",
-          "name": "variation[0]",
-          "value": "8.125",
-          "available": true
         }
       ],
       "description": "Shape Maple Milk : O shape ideal para skatistas que buscam um toque de ousadia e qualidade em suas manobras. Este modelo proporciona a estabilidade necessária para executar manobras precisas e fluidas. Características do Produto: Marca : Maple Origem : Brasil Material : Maple Canadense Peso : Aprox. 1,3kg 100% Original Construído com 7 camadas de maple , o Shape Milk Caveira oferece a combinação perfeita de flexibilidade e rigidez, garantindo uma experiência de skate excepcional. Seu design arrojado, com a caveira estampada, não só destaca seu estilo único, mas também traz a durabilidade que você precisa para encarar os desafios do dia a dia. Se você está à procura de um shape que una estilo e desempenho , o Shape Maple Milk é a escolha certa para levar seu skate para o próximo nível. Prepare-se para conquistar novas manobras com confiança e personalidade! OBS: As tonalidades de cores dos produtos podem variar de acordo com a luz das fotos e calibragem do monitor.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_cerojwcerojwcero-ab134e95dc984762b817958087213625-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/7f3fbbfcdf885a1274f9ea2428f0e2c4-42659f375f5cb7e59f17933636213527-1024-1024-b94a3d57dcd87a064617958103830316-480-0.webp",
           "alt": "Shape Maple Milk Compton Preto 8.0",
           "position": 1
         },
@@ -57561,7 +57566,7 @@
     },
     {
       "id": "skate-completo-black-sheep-iniciante-pac-man-16rrf",
-      "sku": "skate-radical-palhaço",
+      "sku": "skate-radical-leao",
       "name": "Skate Completo Semi Profissional Black Sheep Pac Man",
       "brand": "Radical Line",
       "category": "Skate Completo",
@@ -57577,7 +57582,7 @@
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_2rohay2rohay2roh-20d74632d9ab1e66ed17966535646867-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_1wf31z1wf31z1wf3-3fcb36069a05e36cdd17966539420358-480-0.webp",
           "alt": "Skate Completo Semi Profissional Black Sheep Pac Man",
           "position": 1
         },
@@ -63109,9 +63114,9 @@
     },
     {
       "id": "truck-intruder-trucks-pro-series-ii-139mm-preto-mid",
-      "sku": "truck-ess-129MM",
+      "sku": "truck-int-t-pol-139MM",
       "name": "Truck Intruder Trucks Pro Series II 139MM Preto Mid",
-      "brand": "Essência Trucks",
+      "brand": "Intruder Trucks",
       "category": "Trucks",
       "department": "produtos",
       "price": 249.9,
@@ -63130,6 +63135,12 @@
           "available": true
         },
         {
+          "id": "variation-0-159mm",
+          "name": "variation[0]",
+          "value": "159MM",
+          "available": true
+        },
+        {
           "id": "variation-0-azul",
           "name": "variation[0]",
           "value": "Azul",
@@ -63142,9 +63153,9 @@
           "available": true
         },
         {
-          "id": "variation-0-159mm",
+          "id": "variation-0-133mm",
           "name": "variation[0]",
-          "value": "159MM",
+          "value": "133MM",
           "available": true
         },
         {
@@ -63152,25 +63163,13 @@
           "name": "variation[0]",
           "value": "144mm",
           "available": true
-        },
-        {
-          "id": "variation-0-159mm",
-          "name": "variation[0]",
-          "value": "159mm",
-          "available": true
-        },
-        {
-          "id": "variation-0-149mm",
-          "name": "variation[0]",
-          "value": "149mm",
-          "available": true
         }
       ],
       "description": "Truck Intruder Trucks Pro Series II 139MM Porca de aço 3/8 auto travante Arruelas superiores especiais Amortecedores de uretano Trave em Alumínio de primeira qualidade Eixo de Aço especial com tratamento térmico Pivot Cup de uretano. Arruelas de calço em aço Porca de aço 5/16 auto travante Base em alumínio com liga Intruder Parafuso central de aço com tratamento térmico. Altura do Truck: Low: indicado para rodas de 48mm até 52mm Medium: indicado para rodas de 52mm até 56mm High: indicado para rodas de 56mm até 60mm Sobre a marca Intruder Trucks Truck de fabricação própria. A marca Intruder surgiu para o cenário do Skate com um produto de qualidade e um preço acessivel. Na equipe Intruder é composta por atletas profissionais como Diego Fontes, o lendário Sergio Negão, Diego Bigode, Cri Duarte entre outros a marca esta forte no mercado.",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/photoroom_20250205_152526-c3dfb81e6001e7517117387799866432-1024-1024-758544513a345ca8a017914810600744-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/36c424408c-ae423b0353ed33f01f17829100219915-480-0.webp",
           "alt": "Truck Intruder Trucks Pro Series II 139MM Preto Mid",
           "position": 1
         },
@@ -67110,9 +67109,9 @@
     },
     {
       "id": "truck-tensor-alloys-polido",
-      "sku": "truck-lyon-144mm",
+      "sku": "truck-florest-azul-159",
       "name": "Truck Tensor Alloys Polido",
-      "brand": "Lyons Skateboards",
+      "brand": "Florest Skateboard",
       "category": "Trucks",
       "department": "produtos",
       "price": 359.9,
@@ -67131,21 +67130,9 @@
           "available": true
         },
         {
-          "id": "variation-0-144mm",
-          "name": "variation[0]",
-          "value": "144mm",
-          "available": true
-        },
-        {
-          "id": "variation-0-149mm",
-          "name": "variation[0]",
-          "value": "149mm",
-          "available": true
-        },
-        {
           "id": "variation-0-159mm",
           "name": "variation[0]",
-          "value": "159MM",
+          "value": "159mm",
           "available": true
         },
         {
@@ -67165,13 +67152,31 @@
           "name": "variation[0]",
           "value": "Vermelho",
           "available": true
+        },
+        {
+          "id": "variation-0-149mm",
+          "name": "variation[0]",
+          "value": "149mm",
+          "available": true
+        },
+        {
+          "id": "variation-0-159mm",
+          "name": "variation[0]",
+          "value": "159MM",
+          "available": true
+        },
+        {
+          "id": "variation-0-129mm",
+          "name": "variation[0]",
+          "value": "129mm",
+          "available": true
         }
       ],
       "description": "TENSOR TRUCKS A Tensor Trucks foi fundada pelo skatista Rodney Mullen no ano de 2000 e sua distribuição ao redor do mundo é feita pela empresa Dwindle Distribution. Os Trucks Tensor modelo MID é recomendado para uso com rodas 53mm ou 54mm. ESPECIFICAÇÕES: - Truck Tensor Alloys Raw 149mm;",
       "specifications": {},
       "images": [
         {
-          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_cfm90xcfm90xcfm9-736fae427cebeb138c17956378909389-480-0.webp",
+          "src": "https://acdn-us.mitiendanube.com/stores/004/253/224/products/gemini_generated_image_soo4losoo4losoo4-811dcc3da3bd7a343e17956374174242-480-0.webp",
           "alt": "Truck Tensor Alloys Polido",
           "position": 1
         },
