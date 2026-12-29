@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getMercadoPagoOrder, isValidWebhookSignature } from '@/lib/mercadopago';
 import { markOrderFromMercadoPago } from '@/lib/reviews';
+import { maybeSendOrderConfirmationEmail } from '@/lib/order-email';
 
 export const runtime = 'nodejs';
 
@@ -52,7 +53,8 @@ export async function POST(request: Request) {
 
     if (process.env.DATABASE_URL || process.env.POSTGRES_URL) {
       const paymentStatus = result.transactions?.payments?.[0]?.status;
-      await markOrderFromMercadoPago(dataId, result.status || 'pending', paymentStatus, result.external_reference);
+      const marked = await markOrderFromMercadoPago(dataId, result.status || 'pending', paymentStatus, result.external_reference);
+      if (marked?.paid) await maybeSendOrderConfirmationEmail(marked.orderId);
     }
 
     console.info('Mercado Pago order notification processed:', {

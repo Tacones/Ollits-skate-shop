@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash, createHmac, randomUUID } from 'node:crypto';
 import { neon } from '@neondatabase/serverless';
 import type { CustomerDetails } from '@/lib/customer-details';
 
@@ -95,6 +95,7 @@ async function ensureSchema() {
         "fulfillment_status VARCHAR(30) NOT NULL DEFAULT 'preparing'",
         'tracking_code TEXT', 'tracking_carrier TEXT', 'tracking_url TEXT',
         'shipped_at TIMESTAMPTZ', 'delivered_at TIMESTAMPTZ',
+        'confirmation_email_sent_at TIMESTAMPTZ', 'confirmation_email_status TEXT',
         'updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()',
       ];
       for (const column of orderColumns) {
@@ -129,6 +130,18 @@ async function ensureSchema() {
   await schemaPromise;
 }
 
+/**
+ * Token de acompanhamento derivável no servidor (HMAC do id do pedido).
+ * Permite montar o link do e-mail de confirmação no webhook sem guardar o
+ * token em texto puro no banco. Sem segredo configurado, volta null e o
+ * pedido usa token aleatório (e-mail com link fica indisponível p/ ele).
+ */
+export function deriveOrderToken(orderId: string): string | null {
+  const secret = process.env.ORDER_TOKEN_SECRET || process.env.MERCADOPAGO_WEBHOOK_SECRET || process.env.ADMIN_PASSWORD;
+  if (!secret) return null;
+  return createHmac('sha256', secret).update(`ollits-order:${orderId}`).digest('base64url');
+}
+
 function hashToken(token: string) {
   return createHash('sha256').update(token).digest('hex');
 }
@@ -156,7 +169,7 @@ export async function createPendingOrder({ productIds, paymentMethod, customer, 
   await ensureSchema();
   const sql = getSql();
   const orderId = `ollits-${randomUUID()}`;
-  const reviewToken = randomUUID();
+  const reviewToken = deriveOrderToken(orderId) || randomUUID();
   await sql`
     INSERT INTO ollits_orders (
       id, payment_method, status, review_token_hash,
@@ -197,18 +210,73 @@ export async function attachProviderOrder(orderId: string, providerOrderId: stri
   await sql`UPDATE ollits_orders SET provider_order_id = ${providerOrderId} WHERE id = ${orderId}`;
 }
 
-export async function markOrderFromMercadoPago(providerOrderId: string, status: string, paymentStatus?: string, externalReference?: string) {
+export async function markOrderFromMercadoPago(providerOrderId: string, status: string, paymentStatus?: string, externalReference?: string): Promise<{ orderId: string; paid: boolean } | null> {
   await ensureSchema();
   const sql = getSql();
   const paid = ['processed', 'approved', 'paid'].includes((paymentStatus || status).toLowerCase());
   const normalizedStatus = paid ? 'paid' : status.toLowerCase().slice(0, 30) || 'pending';
-  await sql`
+  const rows = await sql`
     UPDATE ollits_orders
-    SET status = ${normalizedStatus},
+    SET status = CASE WHEN status = 'paid' THEN 'paid' ELSE ${normalizedStatus} END,
         paid_at = CASE WHEN ${paid} THEN COALESCE(paid_at, NOW()) ELSE paid_at END,
         provider_order_id = COALESCE(provider_order_id, ${providerOrderId}),
         updated_at = NOW()
     WHERE provider_order_id = ${providerOrderId} OR id = ${externalReference ?? ''}
+    RETURNING id, status
+  `;
+  if (!rows.length) return null;
+  const row = rows[0] as Record<string, unknown>;
+  return { orderId: String(row.id), paid: String(row.status) === 'paid' };
+}
+
+/** Pedido completo por id (uso interno: e-mail de confirmação). */
+export async function getOrderById(orderId: string): Promise<OrderDetails | null> {
+  await ensureSchema();
+  const sql = getSql();
+  const rows = await sql`SELECT * FROM ollits_orders WHERE id = ${orderId} LIMIT 1`;
+  if (!rows.length) return null;
+  const items = await loadOrderItems([orderId]);
+  return mapOrder(rows[0] as Record<string, unknown>, items.get(orderId) || []);
+}
+
+/**
+ * Reserva atômica do envio do e-mail de confirmação (idempotência):
+ * só um chamador (webhook ou reconciliação) consegue reservar por vez e
+ * pedidos já enviados nunca são reservados de novo.
+ */
+export async function claimConfirmationEmail(orderId: string): Promise<boolean> {
+  await ensureSchema();
+  const sql = getSql();
+  const rows = await sql`
+    UPDATE ollits_orders
+    SET confirmation_email_status = 'sending', updated_at = NOW()
+    WHERE id = ${orderId} AND status = 'paid'
+      AND confirmation_email_sent_at IS NULL
+      AND (confirmation_email_status IS NULL OR confirmation_email_status IN ('pending', 'failed'))
+    RETURNING id
+  `;
+  return rows.length > 0;
+}
+
+export async function finishConfirmationEmail(orderId: string, sent: boolean) {
+  await ensureSchema();
+  const sql = getSql();
+  await sql`
+    UPDATE ollits_orders
+    SET confirmation_email_status = ${sent ? 'sent' : 'failed'},
+        confirmation_email_sent_at = CASE WHEN ${sent} THEN NOW() ELSE confirmation_email_sent_at END,
+        updated_at = NOW()
+    WHERE id = ${orderId}
+  `;
+}
+
+export async function markConfirmationEmailPending(orderId: string) {
+  await ensureSchema();
+  const sql = getSql();
+  await sql`
+    UPDATE ollits_orders SET confirmation_email_status = 'pending', updated_at = NOW()
+    WHERE id = ${orderId} AND confirmation_email_sent_at IS NULL
+      AND (confirmation_email_status IS NULL OR confirmation_email_status = 'failed')
   `;
 }
 
