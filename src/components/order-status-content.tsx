@@ -55,8 +55,8 @@ export function OrderStatusContent({ orderId }: { orderId: string }) {
   const paid = order.status === 'paid';
   return <div className="mx-auto w-full max-w-2xl border border-black bg-white p-5 sm:p-8 md:p-12">
     <p className="text-[10px] font-black uppercase tracking-[.2em] text-[var(--accent)]">Ollits Skate Shop</p>
-    <h1 className="display mt-4 text-5xl uppercase leading-[.85] sm:text-6xl">{paid ? 'Obrigado pela compra!' : 'Aguardando pagamento.'}</h1>
-    {paid && <p className="mt-4 max-w-lg text-sm leading-relaxed text-black/65">Pedido confirmado e pagamento aprovado. Agora é com a gente: vamos preparar tudo com carinho e você acompanha cada etapa — inclusive o rastreamento — por esta página. Bom rolê! 🛹</p>}
+    <h1 className="display mt-4 text-5xl uppercase leading-[.85] sm:text-6xl">{paid ? 'Pedido feito com sucesso!' : 'Aguardando pagamento.'}</h1>
+    {paid && <p className="mt-4 max-w-lg text-sm leading-relaxed text-black/65">Obrigado pela compra! Pagamento aprovado e pedido direcionado para envio{order.customer ? <> para <strong className="text-black">{order.customer.street}, {order.customer.number} — {order.customer.district}, {order.customer.city}/{order.customer.state}</strong></> : ''}. Agora é com a gente: vamos preparar tudo com carinho e você acompanha cada etapa — inclusive o rastreamento — por esta página e pelo link enviado ao seu e-mail. Bom rolê! 🛹</p>}
     <p className="mt-4 break-all text-xs text-black/50">Pedido {order.id}</p>
     <ol className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-5">
       {STEPS.map((label, index) => <li key={label} className={`border px-3 py-3 text-[10px] font-black uppercase tracking-wide ${index <= step ? 'border-black bg-black text-white' : 'border-black/20 text-black/45'}`}>{label}</li>)}

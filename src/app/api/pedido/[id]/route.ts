@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getOrderForCustomer, markOrderFromMercadoPago } from '@/lib/reviews';
 import { getMercadoPagoOrder } from '@/lib/mercadopago';
+import { maybeSendOrderConfirmationEmail } from '@/lib/order-email';
 
 export const runtime = 'nodejs';
 
@@ -16,17 +17,22 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
       try {
         const { response, result } = await getMercadoPagoOrder(order.providerOrderId);
         if (response.ok) {
-          await markOrderFromMercadoPago(
+          const marked = await markOrderFromMercadoPago(
             order.providerOrderId,
             result.status || 'pending',
             result.transactions?.payments?.[0]?.status,
             result.external_reference,
           );
+          if (marked?.paid) await maybeSendOrderConfirmationEmail(marked.orderId);
           order = (await getOrderForCustomer(id, token)) || order;
         }
       } catch {
         // Reconciliação é complementar ao webhook; mantém o status salvo.
       }
+    }
+    if (order.status === 'paid') {
+      // Reenvia se o e-mail ficou pendente (ex.: provedor ativado depois).
+      await maybeSendOrderConfirmationEmail(order.id);
     }
     return NextResponse.json({ order });
   } catch (error) {
