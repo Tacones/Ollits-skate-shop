@@ -51,19 +51,19 @@ export default function AdminPedidosPage() {
 
   return <main className="container-ollits py-14 md:py-24">
     <p className="eyebrow text-[var(--accent)]">Painel privado</p>
-    <h1 className="display mt-3 text-6xl uppercase leading-[.8]">Pedidos.</h1>
+    <h1 className="display mt-3 text-5xl uppercase leading-[.85] sm:text-6xl">Pedidos.</h1>
     {error && <p role="alert" className="mt-6 text-sm font-semibold text-[var(--accent)]">{error}</p>}
     <div className="mt-10 grid gap-5">
       {orders.map((order) => {
         const draft = drafts[order.id] || { fulfillmentStatus: 'preparing', trackingCode: '', trackingCarrier: '', trackingUrl: '' };
         const update = (patch: Partial<Draft>) => setDrafts({ ...drafts, [order.id]: { ...draft, ...patch } });
-        return <article key={order.id} className="border border-black bg-white p-6">
+        return <article key={order.id} className="min-w-0 border border-black bg-white p-4 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="font-black">{order.customer?.name || 'Cliente sem dados de entrega'}</p>
               <p className="mt-1 break-all text-xs text-black/50">{order.id} · {new Date(order.createdAt).toLocaleString('pt-BR')}</p>
             </div>
-            <div className="text-right text-sm">
+            <div className="text-left text-sm sm:text-right">
               <p className={`font-black uppercase ${order.status === 'paid' ? 'text-green-700' : 'text-[var(--accent)]'}`}>{order.status === 'paid' ? 'Pago' : order.status}</p>
               {order.totalCents !== null && <p className="mt-1 font-bold">{formatBRL(order.totalCents)} · {order.paymentMethod}</p>}
             </div>
@@ -74,28 +74,28 @@ export default function AdminPedidosPage() {
           {order.customer && <div className="mt-4 border-t border-black/10 pt-4 text-sm text-black/70">
             <p>{order.customer.street}, {order.customer.number}{order.customer.complement ? ` — ${order.customer.complement}` : ''} · {order.customer.district} · {order.customer.city}/{order.customer.state} · CEP {order.customer.cep}</p>
             <p className="mt-1">{order.customer.email} · WhatsApp {order.customer.whatsapp}</p>
-            <a className="mt-2 inline-block text-[10px] font-bold uppercase underline" href={`https://wa.me/${order.customer.whatsapp.replace(/\D/g, '').replace(/^(\d{10,11})$/, '55$1')}`} target="_blank" rel="noreferrer">Chamar no WhatsApp ↗</a>
+            <a className="mt-2 inline-flex min-h-11 items-center text-[10px] font-bold uppercase underline" href={`https://wa.me/${order.customer.whatsapp.replace(/\D/g, '').replace(/^(\d{10,11})$/, '55$1')}`} target="_blank" rel="noreferrer">Chamar no WhatsApp ↗</a>
           </div>}
-          <div className="mt-5 grid gap-3 border-t border-black/10 pt-5 md:grid-cols-4">
+          <div className="mt-5 grid gap-3 border-t border-black/10 pt-5 sm:grid-cols-2 xl:grid-cols-4">
             <label className="grid gap-1 text-[10px] font-black uppercase tracking-widest">Envio
-              <select value={draft.fulfillmentStatus} onChange={(e) => update({ fulfillmentStatus: e.target.value })} className="border border-black/30 px-3 py-3 text-sm normal-case tracking-normal">
+              <select value={draft.fulfillmentStatus} onChange={(e) => update({ fulfillmentStatus: e.target.value })} className="min-h-12 w-full min-w-0 border border-black/30 px-3 py-3 text-base normal-case tracking-normal sm:text-sm">
                 <option value="preparing">Preparando</option>
                 <option value="shipped">Enviado</option>
                 <option value="delivered">Entregue</option>
               </select>
             </label>
             <label className="grid gap-1 text-[10px] font-black uppercase tracking-widest">Transportadora
-              <input value={draft.trackingCarrier} onChange={(e) => update({ trackingCarrier: e.target.value })} placeholder="Correios, Jadlog..." className="border border-black/30 px-3 py-3 text-sm normal-case tracking-normal" />
+              <input value={draft.trackingCarrier} onChange={(e) => update({ trackingCarrier: e.target.value })} placeholder="Correios, Jadlog..." className="min-h-12 w-full min-w-0 border border-black/30 px-3 py-3 text-base normal-case tracking-normal sm:text-sm" />
             </label>
             <label className="grid gap-1 text-[10px] font-black uppercase tracking-widest">Código de rastreio
-              <input value={draft.trackingCode} onChange={(e) => update({ trackingCode: e.target.value })} className="border border-black/30 px-3 py-3 text-sm normal-case tracking-normal" />
+              <input value={draft.trackingCode} onChange={(e) => update({ trackingCode: e.target.value })} className="min-h-12 w-full min-w-0 border border-black/30 px-3 py-3 text-base normal-case tracking-normal sm:text-sm" />
             </label>
             <label className="grid gap-1 text-[10px] font-black uppercase tracking-widest">Link de rastreio
-              <input value={draft.trackingUrl} onChange={(e) => update({ trackingUrl: e.target.value })} placeholder="https://..." className="border border-black/30 px-3 py-3 text-sm normal-case tracking-normal" />
+              <input value={draft.trackingUrl} onChange={(e) => update({ trackingUrl: e.target.value })} placeholder="https://..." className="min-h-12 w-full min-w-0 border border-black/30 px-3 py-3 text-base normal-case tracking-normal sm:text-sm" />
             </label>
           </div>
-          <button type="button" onClick={() => save(order.id)} className="mt-4 bg-black px-5 py-3 text-[10px] font-black uppercase tracking-wider text-white">Salvar envio</button>
-          {savedId === order.id && <span className="ml-3 text-xs font-bold text-green-700">Salvo — já aparece para o cliente.</span>}
+          <button type="button" onClick={() => save(order.id)} className="mt-4 min-h-12 w-full bg-black px-5 py-3 text-[10px] font-black uppercase tracking-wider text-white sm:w-auto">Salvar envio</button>
+          {savedId === order.id && <span className="mt-2 block text-xs font-bold text-green-700 sm:ml-3 sm:inline">Salvo — já aparece para o cliente.</span>}
         </article>;
       })}
       {!orders.length && !error && <p className="border border-black bg-white p-6 text-sm text-black/55">Nenhum pedido registrado ainda.</p>}
