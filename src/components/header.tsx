@@ -31,7 +31,7 @@ function SearchForm({ id, className = '' }: { id: string; className?: string }) 
           id={id}
           name="q"
           type="search"
-          placeholder="Buscar skate, shape, capacete…"
+          placeholder="Buscar na loja…"
           className="min-w-0 flex-1 bg-transparent px-4 py-2.5 text-sm outline-none placeholder:text-black/40"
         />
         <button
@@ -52,7 +52,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/10 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-black/10 bg-white">
       {/* Faixa preta: frete grátis. Faixa vermelha: cupom. */}
       <div className="bg-black text-white">
         <p className="container-ollits py-1.5 text-center text-[11px] font-bold tracking-wide sm:text-xs">
