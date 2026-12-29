@@ -4,6 +4,8 @@ import { ProductCard } from '@/components/product-card';
 import { CustomerTestimonials } from '@/components/customer-testimonials';
 import { HomeCarousel, type HomeSlide } from '@/components/home-carousel';
 import { ParentKitCard } from '@/components/parent-kit-card';
+import { ProductRail } from '@/components/product-rail';
+import { BrandsSlide } from '@/components/brands-slide';
 import { getProductPrice, products, productsByCategory, rotatingProductByCategory } from '@/data/catalog';
 import type { Product, ProductCategory } from '@/data/catalog-schema';
 import { ageBands, builderPresets, formatBRL, parentKits } from '@/lib/parents';
@@ -48,6 +50,16 @@ const slides: HomeSlide[] = [
     image: complete?.images[0]?.src ?? '/ollits-logo.png',
     imageAlt: complete?.name ?? 'Skates completos Ollits',
     tone: 'light',
+  },
+  {
+    eyebrow: 'Frete grátis acima de R$ 299',
+    title: 'Pix ou até 6x no cartão',
+    text: 'Pagamento rápido no Pix ou parcelado no cartão, com envio para todo o Brasil e rastreio do pedido.',
+    cta: 'Ver promoções',
+    href: '#promocoes',
+    image: complete?.images[0]?.src ?? '/ollits-logo.png',
+    imageAlt: complete?.name ?? 'Promoções Ollits',
+    tone: 'dark',
   },
 ];
 
@@ -106,6 +118,17 @@ const partsPicks = [
   highlightFrom('Rolamentos', usedHighlights),
 ].filter((product): product is Product => Boolean(product));
 
+const promoPicks = products
+  .filter((product) => product.available && product.images[0] && product.promotionalPrice !== undefined && product.discountPercent)
+  .sort((a, b) => (b.discountPercent ?? 0) - (a.discountPercent ?? 0))
+  .slice(0, 12);
+const topPromo = promoPicks[0];
+const brandCounts = new Map<string, number>();
+for (const product of products) {
+  if (product.available && product.brand) brandCounts.set(product.brand, (brandCounts.get(product.brand) ?? 0) + 1);
+}
+const homeBrands = [...brandCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 24).map(([brand]) => brand);
+
 function Showcase({ eyebrow, title, text, href, linkLabel, image, imageAlt, tone, items }: {
   eyebrow: string; title: string; text: string; href: string; linkLabel: string;
   image?: string; imageAlt: string; tone: 'dark' | 'red' | 'light'; items: Product[];
@@ -158,6 +181,12 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <ProductRail eyebrow="Selecionados da loja" title="Destaques" href="/loja" linkLabel="Ver tudo" items={highlights} />
+
+      <div id="promocoes" className="scroll-mt-32">
+        <ProductRail eyebrow={topPromo ? `Até ${topPromo.discountPercent}% OFF em itens selecionados` : 'Preço menor, mesmo rolê'} title="Promoções" href="/loja" linkLabel="Ver ofertas" items={promoPicks} dark />
+      </div>
 
       <section id="comece-aqui" className="scroll-mt-40 border-y border-black/10 bg-[#242321] py-8 text-white md:py-12" aria-labelledby="idade-title">
         <div className="container-ollits">
@@ -257,6 +286,8 @@ export default function Home() {
         tone="light"
         items={partsPicks}
       />
+
+      <BrandsSlide brands={homeBrands} />
 
       <CustomerTestimonials />
 

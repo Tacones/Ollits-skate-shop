@@ -28,6 +28,8 @@ export function CatalogBrowser({ initialCategory = 'Todos', showCategoryFilters 
     }
     const requestedQuery = params.get('q');
     if (requestedQuery) setQuery(requestedQuery);
+    const requestedBrand = params.get('marca');
+    if (requestedBrand) setBrand(requestedBrand);
     const requestedFilter = params.get('para');
     if (requestedFilter && parentFilterOptions.some((option) => option.value === requestedFilter)) {
       setParentFilter(requestedFilter as ParentFilter);

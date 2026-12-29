@@ -37,3 +37,10 @@
 .category-hero-title-row { display:flex; align-items:flex-end; gap:8px; overflow:visible; }
 .category-hero-skater { width:44px; height:48px; flex:none; animation:categoryOllie .8s cubic-bezier(.2,.85,.25,1) both; animation-delay:.18s; }
 @keyframes categoryOllie { 0% { opacity:0; transform:translateX(-42px) translateY(18px) rotate(-18deg); } 38% { opacity:1; transform:translateX(-12px) translateY(-22px) rotate(8deg); } 70% { opacity:1; transform:translateX(0) translateY(-4px) rotate(-3deg); } 100% { opacity:1; transform:translateX(0) translateY(0) rotate(0deg); } }
+.brands-track { display:flex; width:max-content; align-items:stretch; animation:brandsScroll 60s linear infinite; }
+.brands-marquee:hover .brands-track { animation-play-state:paused; }
+.brand-wordmark { display:flex; align-items:center; justify-content:center; min-width:190px; padding:22px 30px; border-right:1px solid rgba(23,22,20,.1); font-family:Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif; font-size:26px; letter-spacing:.02em; text-transform:uppercase; color:rgba(23,22,20,.72); white-space:nowrap; transition:color .2s ease,background-color .2s ease; }
+.brand-wordmark:hover { color:var(--accent); background:#faf9f6; }
+@keyframes brandsScroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+@media (max-width:640px) { .brands-marquee { overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; -webkit-overflow-scrolling:touch; } .brands-marquee::-webkit-scrollbar { display:none; } .brands-track { animation:none; } .brand-wordmark { min-width:150px; padding:18px 22px; font-size:21px; } }
+@media (prefers-reduced-motion:reduce) { .brands-track { animation:none!important; } }
