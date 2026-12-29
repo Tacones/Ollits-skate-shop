@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { neon } from '@neondatabase/serverless';
+import type { CustomerDetails } from '@/lib/customer-details';
 
 export type StoredReview = {
   id: string;
@@ -15,6 +16,44 @@ export type StoredReview = {
 type PendingOrder = {
   orderId: string;
   reviewToken: string;
+};
+
+export type OrderItemInput = {
+  productId: string;
+  productName: string;
+  quantity: number;
+  variantLabel?: string;
+  unitPriceCents: number;
+};
+
+export type OrderTotals = {
+  subtotalCents: number;
+  shippingCents: number;
+  discountCents: number;
+  totalCents: number;
+  coupon?: string | null;
+};
+
+export type OrderDetails = {
+  id: string;
+  providerOrderId: string | null;
+  paymentMethod: string;
+  status: string;
+  fulfillmentStatus: string;
+  customer: CustomerDetails | null;
+  subtotalCents: number | null;
+  shippingCents: number | null;
+  discountCents: number | null;
+  totalCents: number | null;
+  coupon: string | null;
+  trackingCode: string | null;
+  trackingCarrier: string | null;
+  trackingUrl: string | null;
+  createdAt: string;
+  paidAt: string | null;
+  shippedAt: string | null;
+  deliveredAt: string | null;
+  items: Array<{ productId: string; productName: string | null; quantity: number; variantLabel: string | null; unitPriceCents: number | null }>;
 };
 
 function getSql() {
@@ -47,6 +86,27 @@ async function ensureSchema() {
           PRIMARY KEY (order_id, product_id)
         )
       `;
+      const orderColumns = [
+        'customer_name TEXT', 'customer_email TEXT', 'customer_phone TEXT',
+        'address_cep TEXT', 'address_street TEXT', 'address_number TEXT',
+        'address_complement TEXT', 'address_district TEXT', 'address_city TEXT',
+        'address_state TEXT', 'subtotal_cents INTEGER', 'shipping_cents INTEGER',
+        'discount_cents INTEGER', 'total_cents INTEGER', 'coupon TEXT',
+        "fulfillment_status VARCHAR(30) NOT NULL DEFAULT 'preparing'",
+        'tracking_code TEXT', 'tracking_carrier TEXT', 'tracking_url TEXT',
+        'shipped_at TIMESTAMPTZ', 'delivered_at TIMESTAMPTZ',
+        'updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()',
+      ];
+      for (const column of orderColumns) {
+        await sql.query(`ALTER TABLE ollits_orders ADD COLUMN IF NOT EXISTS ${column}`);
+      }
+      const itemColumns = [
+        'product_name TEXT', 'quantity INTEGER NOT NULL DEFAULT 1',
+        'variant_label TEXT', 'unit_price_cents INTEGER',
+      ];
+      for (const column of itemColumns) {
+        await sql.query(`ALTER TABLE ollits_order_items ADD COLUMN IF NOT EXISTS ${column}`);
+      }
       await sql`
         CREATE TABLE IF NOT EXISTS ollits_product_reviews (
           id TEXT PRIMARY KEY,
@@ -86,17 +146,47 @@ function mapReview(row: Record<string, unknown>): StoredReview {
   };
 }
 
-export async function createPendingOrder({ productIds, paymentMethod }: { productIds: string[]; paymentMethod: 'checkout' | 'pix' }): Promise<PendingOrder> {
+export async function createPendingOrder({ productIds, paymentMethod, customer, items, totals }: {
+  productIds: string[];
+  paymentMethod: 'checkout' | 'pix';
+  customer?: CustomerDetails;
+  items?: OrderItemInput[];
+  totals?: OrderTotals;
+}): Promise<PendingOrder> {
   await ensureSchema();
   const sql = getSql();
   const orderId = `ollits-${randomUUID()}`;
   const reviewToken = randomUUID();
   await sql`
-    INSERT INTO ollits_orders (id, payment_method, status, review_token_hash)
-    VALUES (${orderId}, ${paymentMethod}, 'pending', ${hashToken(reviewToken)})
+    INSERT INTO ollits_orders (
+      id, payment_method, status, review_token_hash,
+      customer_name, customer_email, customer_phone,
+      address_cep, address_street, address_number, address_complement,
+      address_district, address_city, address_state,
+      subtotal_cents, shipping_cents, discount_cents, total_cents, coupon
+    ) VALUES (
+      ${orderId}, ${paymentMethod}, 'pending', ${hashToken(reviewToken)},
+      ${customer?.name ?? null}, ${customer?.email ?? null}, ${customer?.whatsapp ?? null},
+      ${customer?.cep ?? null}, ${customer?.street ?? null}, ${customer?.number ?? null},
+      ${customer?.complement ?? null}, ${customer?.district ?? null},
+      ${customer?.city ?? null}, ${customer?.state ?? null},
+      ${totals?.subtotalCents ?? null}, ${totals?.shippingCents ?? null},
+      ${totals?.discountCents ?? null}, ${totals?.totalCents ?? null}, ${totals?.coupon ?? null}
+    )
   `;
-  for (const productId of [...new Set(productIds)]) {
-    await sql`INSERT INTO ollits_order_items (order_id, product_id) VALUES (${orderId}, ${productId})`;
+  const orderItems: OrderItemInput[] = items?.length
+    ? items
+    : [...new Set(productIds)].map((productId) => ({ productId, productName: productId, quantity: 1, unitPriceCents: 0 }));
+  for (const item of orderItems) {
+    await sql`
+      INSERT INTO ollits_order_items (order_id, product_id, product_name, quantity, variant_label, unit_price_cents)
+      VALUES (${orderId}, ${item.productId}, ${item.productName}, ${item.quantity}, ${item.variantLabel ?? null}, ${item.unitPriceCents})
+      ON CONFLICT (order_id, product_id) DO UPDATE SET
+        product_name = EXCLUDED.product_name,
+        quantity = ollits_order_items.quantity + EXCLUDED.quantity,
+        variant_label = COALESCE(NULLIF(ollits_order_items.variant_label, ''), EXCLUDED.variant_label),
+        unit_price_cents = EXCLUDED.unit_price_cents
+    `;
   }
   return { orderId, reviewToken };
 }
@@ -107,15 +197,18 @@ export async function attachProviderOrder(orderId: string, providerOrderId: stri
   await sql`UPDATE ollits_orders SET provider_order_id = ${providerOrderId} WHERE id = ${orderId}`;
 }
 
-export async function markOrderFromMercadoPago(providerOrderId: string, status: string, paymentStatus?: string) {
+export async function markOrderFromMercadoPago(providerOrderId: string, status: string, paymentStatus?: string, externalReference?: string) {
   await ensureSchema();
   const sql = getSql();
   const paid = ['processed', 'approved', 'paid'].includes((paymentStatus || status).toLowerCase());
   const normalizedStatus = paid ? 'paid' : status.toLowerCase().slice(0, 30) || 'pending';
   await sql`
     UPDATE ollits_orders
-    SET status = ${normalizedStatus}, paid_at = CASE WHEN ${paid} THEN COALESCE(paid_at, NOW()) ELSE paid_at END
-    WHERE provider_order_id = ${providerOrderId}
+    SET status = ${normalizedStatus},
+        paid_at = CASE WHEN ${paid} THEN COALESCE(paid_at, NOW()) ELSE paid_at END,
+        provider_order_id = COALESCE(provider_order_id, ${providerOrderId}),
+        updated_at = NOW()
+    WHERE provider_order_id = ${providerOrderId} OR id = ${externalReference ?? ''}
   `;
 }
 
@@ -180,4 +273,110 @@ export async function createVerifiedProductReview({ orderId, reviewToken, produc
     if (error instanceof Error && /unique/i.test(error.message)) throw new Error('REVIEW_ALREADY_SUBMITTED');
     throw error;
   }
+}
+
+function mapOrder(row: Record<string, unknown>, items: Array<Record<string, unknown>>): OrderDetails {
+  const num = (value: unknown) => (value === null || value === undefined ? null : Number(value));
+  const date = (value: unknown) => (value ? new Date(String(value)).toISOString() : null);
+  return {
+    id: String(row.id),
+    providerOrderId: row.provider_order_id ? String(row.provider_order_id) : null,
+    paymentMethod: String(row.payment_method),
+    status: String(row.status),
+    fulfillmentStatus: String(row.fulfillment_status || 'preparing'),
+    customer: row.customer_name ? {
+      name: String(row.customer_name),
+      email: String(row.customer_email || ''),
+      whatsapp: String(row.customer_phone || ''),
+      cep: String(row.address_cep || ''),
+      street: String(row.address_street || ''),
+      number: String(row.address_number || ''),
+      complement: row.address_complement ? String(row.address_complement) : undefined,
+      district: String(row.address_district || ''),
+      city: String(row.address_city || ''),
+      state: String(row.address_state || ''),
+    } : null,
+    subtotalCents: num(row.subtotal_cents),
+    shippingCents: num(row.shipping_cents),
+    discountCents: num(row.discount_cents),
+    totalCents: num(row.total_cents),
+    coupon: row.coupon ? String(row.coupon) : null,
+    trackingCode: row.tracking_code ? String(row.tracking_code) : null,
+    trackingCarrier: row.tracking_carrier ? String(row.tracking_carrier) : null,
+    trackingUrl: row.tracking_url ? String(row.tracking_url) : null,
+    createdAt: new Date(String(row.created_at)).toISOString(),
+    paidAt: date(row.paid_at),
+    shippedAt: date(row.shipped_at),
+    deliveredAt: date(row.delivered_at),
+    items: items.map((item) => ({
+      productId: String(item.product_id),
+      productName: item.product_name ? String(item.product_name) : null,
+      quantity: Number(item.quantity || 1),
+      variantLabel: item.variant_label ? String(item.variant_label) : null,
+      unitPriceCents: num(item.unit_price_cents),
+    })),
+  };
+}
+
+async function loadOrderItems(orderIds: string[]) {
+  const sql = getSql();
+  const grouped = new Map<string, Array<Record<string, unknown>>>();
+  if (!orderIds.length) return grouped;
+  const rows = await sql`
+    SELECT order_id, product_id, product_name, quantity, variant_label, unit_price_cents
+    FROM ollits_order_items WHERE order_id = ANY(${orderIds}) ORDER BY product_name, product_id
+  `;
+  for (const row of rows as Array<Record<string, unknown>>) {
+    const key = String(row.order_id);
+    grouped.set(key, [...(grouped.get(key) || []), row]);
+  }
+  return grouped;
+}
+
+/** Pedido público: exige o token não enumerável entregue ao cliente. */
+export async function getOrderForCustomer(orderId: string, token: string): Promise<OrderDetails | null> {
+  await ensureSchema();
+  const sql = getSql();
+  const rows = await sql`
+    SELECT * FROM ollits_orders
+    WHERE id = ${orderId} AND review_token_hash = ${hashToken(token)} LIMIT 1
+  `;
+  if (!rows.length) return null;
+  const items = await loadOrderItems([orderId]);
+  return mapOrder(rows[0] as Record<string, unknown>, items.get(orderId) || []);
+}
+
+export async function listOrdersForAdmin(limit = 100): Promise<OrderDetails[]> {
+  await ensureSchema();
+  const sql = getSql();
+  const safeLimit = Math.min(Math.max(Math.floor(limit), 1), 200);
+  const rows = await sql`SELECT * FROM ollits_orders ORDER BY created_at DESC LIMIT ${safeLimit}`;
+  const ids = (rows as Array<Record<string, unknown>>).map((row) => String(row.id));
+  const items = await loadOrderItems(ids);
+  return (rows as Array<Record<string, unknown>>).map((row) => mapOrder(row, items.get(String(row.id)) || []));
+}
+
+export async function updateOrderFulfillment(orderId: string, input: {
+  fulfillmentStatus: 'preparing' | 'shipped' | 'delivered';
+  trackingCode?: string;
+  trackingCarrier?: string;
+  trackingUrl?: string;
+}) {
+  await ensureSchema();
+  const sql = getSql();
+  const rows = await sql`
+    UPDATE ollits_orders SET
+      fulfillment_status = ${input.fulfillmentStatus},
+      tracking_code = ${input.trackingCode?.trim() || null},
+      tracking_carrier = ${input.trackingCarrier?.trim() || null},
+      tracking_url = ${input.trackingUrl?.trim() || null},
+      shipped_at = CASE WHEN ${input.fulfillmentStatus} IN ('shipped', 'delivered')
+        THEN COALESCE(shipped_at, NOW()) ELSE shipped_at END,
+      delivered_at = CASE WHEN ${input.fulfillmentStatus} = 'delivered'
+        THEN COALESCE(delivered_at, NOW()) ELSE NULL END,
+      updated_at = NOW()
+    WHERE id = ${orderId}
+    RETURNING id
+  `;
+  return rows.length > 0;
 }
