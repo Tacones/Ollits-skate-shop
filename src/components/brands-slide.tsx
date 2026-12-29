@@ -8,12 +8,12 @@ import Link from 'next/link';
  * como wordmark tipográfico caprichado. Tudo clicável para filtrar por marca.
  */
 const logoSprite: Record<string, string> = {
-  'baker skateboards': '-221px -164px',
-  'cisco skateboard': '-413px -164px',
-  'diamond suppy': '-613px -164px',
-  'independent trucks': '-797px -164px',
-  'spitfire wheels': '-221px -316px',
-  'venture trucks': '-791px -316px',
+  'baker skateboards': '22.2% 42.9%',
+  'cisco skateboard': '41.5% 42.9%',
+  'diamond suppy': '61.7% 42.9%',
+  'independent trucks': '80.2% 42.9%',
+  'spitfire wheels': '22.2% 82.7%',
+  'venture trucks': '79.6% 82.7%',
 };
 
 function spritePosition(brand: string) {
@@ -27,11 +27,11 @@ export function BrandsSlide({ brands }: { brands: string[] }) {
   const ordered = [...withLogo, ...wordmarks];
   const loop = [...ordered, ...ordered];
   return (
-    <section aria-label="Marcas parceiras da Ollits" className="border-y border-black bg-[#141311] py-8 text-white md:py-10">
+    <section aria-label="Marcas parceiras da Ollits" className="border-y border-black/10 bg-white py-8 text-black md:py-10">
       <div className="container-ollits mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="eyebrow text-[var(--accent)]">As melhores marcas do skate estão aqui</p>
-          <h2 className="display mt-2 text-4xl uppercase leading-[.85] sm:text-5xl">Marcas parceiras</h2>
+          <h2 className="display mt-2 text-4xl uppercase leading-[.85] sm:text-5xl">Nossas marcas</h2>
         </div>
         <Link href="/loja" className="text-[10px] font-black uppercase underline underline-offset-4">Ver a loja ↗</Link>
       </div>
@@ -52,7 +52,7 @@ export function BrandsSlide({ brands }: { brands: string[] }) {
                 {position ? (
                   <span className="brand-logo-sprite" style={{ backgroundPosition: position }} role="img" aria-label={`Logo ${brand}`} />
                 ) : (
-                  <span className="brand-wordmark-dark">{brand}</span>
+                  <span className="brand-wordmark-light">{brand}</span>
                 )}
               </Link>
             );

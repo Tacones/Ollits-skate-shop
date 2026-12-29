@@ -24,6 +24,15 @@ export function HowToBuild({ steps }: { steps: BuildStep[] }) {
   const [paused, setPaused] = useState(false);
   const [cycle, setCycle] = useState(0);
   const touchX = useRef<number | null>(null);
+  const [video, setVideo] = useState<{ src: string; poster: string } | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    import('./build-video-data').then((data) => {
+      if (alive) setVideo({ src: data.buildVideoSrc, poster: data.buildVideoPoster });
+    }).catch(() => undefined);
+    return () => { alive = false; };
+  }, []);
 
   const go = useCallback(
     (next: number) => {
@@ -54,6 +63,19 @@ export function HowToBuild({ steps }: { steps: BuildStep[] }) {
           Montar o meu guiado ↗
         </Link>
       </div>
+
+      <video
+        className="mb-4 aspect-video w-full rounded-3xl bg-black object-cover"
+        src={video?.src}
+        poster={video?.poster}
+        autoPlay
+        muted
+        loop
+        playsInline
+        controls
+        preload="metadata"
+        aria-label="Vídeo: como montar um skate em 6 etapas"
+      />
 
       <div
         className="relative overflow-hidden rounded-3xl bg-[#171614] text-white"
