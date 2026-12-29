@@ -1,5 +1,6 @@
 import { CatalogBrowser } from '@/components/catalog-browser';
 import { CategoryHero, type CategoryHeroCategory } from '@/components/category-hero';
+import { filterCategories } from '@/data/catalog-schema';
 
 export const metadata = { title: 'Loja', description: 'Shapes, trucks, rodas, rolamentos, tênis e roupas para skate. Pague no Pix ou em até 6x no cartão, com envio para todo o Brasil.' };
 
@@ -15,5 +16,5 @@ export default async function LojaPage({ searchParams }: { searchParams: Promise
   const requested = Array.isArray(params.categoria) ? params.categoria[0] : params.categoria;
   const requestedQuery = Array.isArray(params.q) ? params.q[0] : params.q;
   const story = requested && categoryStories[requested as CategoryHeroCategory];
-  return <div className="container-ollits py-10 md:py-16">{story ? <CategoryHero category={requested as CategoryHeroCategory} {...story} /> : <div className="mb-12 grid gap-8 border-b border-black pb-10 md:grid-cols-[1fr_280px] md:items-end"><div><p className="eyebrow text-[var(--accent)]">Ollits Skate Shop / catálogo</p><h1 className="display mt-3 text-[clamp(3.5rem,9vw,6.5rem)] uppercase leading-[.8]">A loja</h1></div><p className="text-sm leading-relaxed text-black/60">Skates completos, peças e proteção com ajuda para pais: filtre por idade, categoria ou busque pelo nome.</p></div>}<CatalogBrowser initialCategory={requested && ['Shapes','Skate Completo','Trucks','Rodas','Rolamentos','Acessórios','Vestuário','Tênis','Longboard'].includes(requested) ? requested as 'Shapes' : 'Todos'} showCategoryFilters={!story} initialQuery={requestedQuery ?? ''}/></div>;
+  return <div className="container-ollits py-10 md:py-16">{story ? <CategoryHero category={requested as CategoryHeroCategory} {...story} /> : <div className="mb-12 grid gap-8 border-b border-black pb-10 md:grid-cols-[1fr_280px] md:items-end"><div><p className="eyebrow text-[var(--accent)]">Ollits Skate Shop / catálogo</p><h1 className="display mt-3 text-[clamp(3.5rem,9vw,6.5rem)] uppercase leading-[.8]">A loja</h1></div><p className="text-sm leading-relaxed text-black/60">Skates completos, peças e proteção com ajuda para pais: filtre por idade, categoria ou busque pelo nome.</p></div>}<CatalogBrowser initialCategory={requested && (filterCategories as readonly string[]).includes(requested) ? requested as 'Shapes' : 'Todos'} showCategoryFilters={!story} initialQuery={requestedQuery ?? ''}/></div>;
 }

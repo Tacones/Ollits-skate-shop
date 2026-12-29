@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { useCart } from '@/components/cart-provider';
 import { whatsappUrl } from '@/lib/whatsapp';
+import { categoryGroups } from '@/data/catalog-schema';
 
 /** Menu pela jornada do pai primeiro, peças depois. */
 const journeyLinks: Array<[string, string]> = [
@@ -50,6 +51,7 @@ export function Header() {
   const { count } = useCart();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
 
   return (
     <header className="sticky top-0 z-50 border-b border-black/10 bg-white">
@@ -136,7 +138,34 @@ export function Header() {
               </Link>
             );
           })}
+          {categoryGroups.map((group) => (
+            <button
+              key={group.label}
+              type="button"
+              aria-expanded={openGroup === group.label}
+              onClick={() => setOpenGroup(openGroup === group.label ? null : group.label)}
+              className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-black transition hover:bg-black hover:text-white ${openGroup === group.label ? 'bg-[var(--accent)] text-white' : 'text-black'}`}
+            >
+              {group.label} <span aria-hidden>{openGroup === group.label ? '▴' : '▾'}</span>
+            </button>
+          ))}
         </div>
+        {openGroup && (
+          <div className="border-t border-black/10 bg-white">
+            <div className="container-ollits grid grid-cols-2 gap-x-6 py-3 sm:grid-cols-3 lg:grid-cols-5">
+              {categoryGroups.find((group) => group.label === openGroup)?.subcategories.map((subcategory) => (
+                <Link
+                  key={subcategory}
+                  href={`/loja?categoria=${encodeURIComponent(subcategory)}`}
+                  onClick={() => setOpenGroup(null)}
+                  className="border-b border-black/5 py-2.5 text-sm font-semibold text-black/80 transition hover:text-[var(--accent)]"
+                >
+                  {subcategory}
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </nav>
 
       {open && (
@@ -151,6 +180,23 @@ export function Header() {
               >
                 {label}<span aria-hidden>→</span>
               </Link>
+            ))}
+            {categoryGroups.map((group) => (
+              <div key={group.label} className="py-3 lg:col-span-2">
+                <p className="text-[11px] font-black uppercase tracking-widest text-[var(--accent)]">{group.label}</p>
+                <div className="mt-1 grid grid-cols-2 gap-x-6 sm:grid-cols-3">
+                  {group.subcategories.map((subcategory) => (
+                    <Link
+                      key={subcategory}
+                      href={`/loja?categoria=${encodeURIComponent(subcategory)}`}
+                      onClick={() => setOpen(false)}
+                      className="border-b border-black/5 py-2.5 text-sm font-semibold text-black/80 transition hover:text-[var(--accent)]"
+                    >
+                      {subcategory}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             ))}
             <Link href="/cadastro" onClick={() => setOpen(false)} className="flex items-center justify-between border-b border-black/10 py-3.5 text-sm font-bold">
               Entrar ou cadastrar<span aria-hidden>→</span>

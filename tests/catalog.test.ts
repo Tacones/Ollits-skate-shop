@@ -231,3 +231,19 @@ test('AliExpress lote-teste imports five complete products for skaters', () => {
     assert.match(product.specifications['Observação interna'] || '', /lote-teste/i);
   }
 });
+
+import { categoryGroups } from '../src/data/catalog-schema.ts';
+import { matchesCategoryLabel } from '../src/data/catalog.ts';
+
+test('categorias do fornecedor: toda subcategoria do menu tem produto e soma fecha', () => {
+  const counts = new Map<string, number>();
+  for (const product of products) counts.set(product.subcategory ?? '', (counts.get(product.subcategory ?? '') ?? 0) + 1);
+  for (const group of categoryGroups) {
+    for (const subcategory of group.subcategories) {
+      assert.ok((counts.get(subcategory) ?? 0) > 0, `${subcategory} vazia`);
+    }
+  }
+  assert.equal([...counts.values()].reduce((a, b) => a + b, 0), products.length);
+  assert.ok(products.filter((p) => matchesCategoryLabel(p, 'Shapes')).length > 0);
+  assert.ok(products.filter((p) => matchesCategoryLabel(p, 'Camisetas')).every((p) => p.subcategory === 'Camisetas'));
+});

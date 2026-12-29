@@ -22,6 +22,7 @@ export type Product = {
   name: string;
   brand?: string;
   category: string;
+  subcategory?: string;
   department?: string;
   price: number;
   priceRaw?: string;
@@ -53,3 +54,53 @@ export const categories = [
 ] as const;
 
 export type ProductCategory = (typeof categories)[number];
+
+/** Taxonomia do fornecedor (Osso Skate Shop), usada no menu e nos filtros. */
+export const categoryGroups = [
+  {
+    label: 'Skate',
+    subcategories: [
+      'Shape Maple',
+      'Marfim/Fiberglass',
+      'Trucks',
+      'Rodas',
+      'Acessórios',
+      'Amortecedores',
+      'Lixas',
+      'Parafusos',
+      'Rolamentos',
+      'Tech Deck',
+      'Ferramentas',
+      'Equipamentos de Proteção',
+      'Grabber',
+      'Skate Completo',
+      'Longboard',
+    ],
+  },
+  {
+    label: 'Vestuário',
+    subcategories: [
+      'Bermudas',
+      'Blusas',
+      'Bonés',
+      'Camisetas',
+      'Calças',
+      'Cintos',
+      'Cuecas',
+      'Meias',
+      'Mochilas',
+      'Tênis',
+      'Toucas',
+    ],
+  },
+] as const;
+
+/** Rótulos aceitos em /loja?categoria= (inclui os legados Shapes etc.). */
+export const filterCategories = [
+  'Skate',
+  'Shapes',
+  ...categoryGroups[0].subcategories,
+  'Vestuário',
+  ...categoryGroups[1].subcategories.filter((item) => item !== 'Tênis'),
+  'Tênis',
+] as const;
