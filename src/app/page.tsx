@@ -6,6 +6,7 @@ import { HomeCarousel, type HomeSlide } from '@/components/home-carousel';
 import { ParentKitCard } from '@/components/parent-kit-card';
 import { ProductRail } from '@/components/product-rail';
 import { BrandsSlide } from '@/components/brands-slide';
+import { HowToBuild, type BuildStep } from '@/components/how-to-build';
 import { getProductPrice, products, productsByCategory, rotatingProductByCategory } from '@/data/catalog';
 import type { Product, ProductCategory } from '@/data/catalog-schema';
 import { ageBands, builderPresets, formatBRL, parentKits } from '@/lib/parents';
@@ -82,7 +83,7 @@ const benefits = [
   ['Montado e pronto', 'sem montar em casa'],
   ['Até 6x', 'no cartão de crédito'],
   ['Pix disponível', 'pagamento rápido'],
-  ['Troca de tamanho', 'errou? A gente troca'],
+  ['Troca de tamanho', 'em até 7 dias'],
   ['WhatsApp humano', 'ajuda no tamanho'],
 ] as const;
 
@@ -127,7 +128,24 @@ const brandCounts = new Map<string, number>();
 for (const product of products) {
   if (product.available && product.brand) brandCounts.set(product.brand, (brandCounts.get(product.brand) ?? 0) + 1);
 }
-const homeBrands = [...brandCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 24).map(([brand]) => brand);
+const topBrands = [...brandCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 24).map(([brand]) => brand);
+// Marcas com logo real no banner parceiras entram sempre que a loja vende.
+const logoBrands = ['Baker Skateboards', 'Cisco Skateboard', 'Diamond Suppy', 'Independent Trucks', 'Spitfire Wheels', 'Venture Trucks']
+  .filter((brand) => brandCounts.has(brand));
+const homeBrands = [...new Set([...logoBrands, ...topBrands])].slice(0, 28);
+
+function buildStep(title: string, text: string, href: string, match: RegExp): BuildStep {
+  const product = products.find((item) => item.available && item.images[0] && match.test(item.name));
+  return { title, text, href, image: product?.images[0]?.src, imageAlt: product?.name ?? title };
+}
+const buildSteps: BuildStep[] = [
+  buildStep('1 · O shape', 'A tábua é a base de tudo: o tamanho certo depende da idade, altura e número do pé. Maple dura mais e responde melhor nas manobras.', '/loja?categoria=Shape%20Maple', /^shape/i),
+  buildStep('2 · A lixa', 'Colada no topo do shape, é ela que segura o pé. Sem lixa boa, o tênis escorrega e a manobra não sai.', '/loja?categoria=Lixas', /^lixa/i),
+  buildStep('3 · Os trucks', 'Os eixos que ligam as rodas ao shape e fazem a curva. Precisam casar com a largura do shape para o skate ficar estável.', '/loja?categoria=Trucks', /^truck/i),
+  buildStep('4 · As rodas', 'Tamanho e dureza mudam o rolê: rodas maiores e macias para rua áspera, menores e duras para pista lisa.', '/loja?categoria=Rodas', /^roda/i),
+  buildStep('5 · Os rolamentos', 'Ficam dentro das rodas e decidem o quanto o skate desliza. Rolamento bom é skate que anda longe com pouco impulso.', '/loja?categoria=Rolamentos', /rolamento/i),
+  buildStep('6 · Parafusos e revisão', 'Parafusos prendem os trucks ao shape. Apertou, revisou, testou o giro das rodas: pronto para andar.', '/monte-seu-skate', /^parafuso/i),
+];
 
 function Showcase({ eyebrow, title, text, href, linkLabel, image, imageAlt, tone, items }: {
   eyebrow: string; title: string; text: string; href: string; linkLabel: string;
@@ -286,6 +304,8 @@ export default function Home() {
         tone="light"
         items={partsPicks}
       />
+
+      <HowToBuild steps={buildSteps} />
 
       <BrandsSlide brands={homeBrands} />
 

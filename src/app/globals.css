@@ -44,3 +44,15 @@
 @keyframes brandsScroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
 @media (max-width:640px) { .brands-marquee { overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; -webkit-overflow-scrolling:touch; } .brands-marquee::-webkit-scrollbar { display:none; } .brands-track { animation:none; } .brand-wordmark { min-width:150px; padding:18px 22px; font-size:21px; } }
 @media (prefers-reduced-motion:reduce) { .brands-track { animation:none!important; } }
+.brand-cell { display:flex; align-items:center; justify-content:center; min-width:220px; height:140px; padding:10px 18px; border-right:1px solid rgba(255,255,255,.08); transition:background-color .2s ease; }
+.brand-cell:hover { background:rgba(255,255,255,.06); }
+.brand-logo-sprite { display:block; width:200px; height:130px; background-image:url('/marcas-parceiras.jpg'); background-size:1194px 512px; background-repeat:no-repeat; filter:grayscale(1); opacity:.92; transition:filter .25s ease,opacity .25s ease,transform .25s ease; }
+.brand-cell:hover .brand-logo-sprite { filter:none; opacity:1; transform:scale(1.04); }
+.brand-wordmark-dark { font-family:Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif; font-size:25px; letter-spacing:.03em; text-transform:uppercase; color:rgba(255,255,255,.78); white-space:nowrap; transition:color .2s ease; }
+.brand-cell:hover .brand-wordmark-dark { color:#fff; }
+.build-progress { width:0; animation-name:buildProgress; animation-timing-function:linear; animation-fill-mode:forwards; }
+@keyframes buildProgress { from { width:0; } to { width:100%; } }
+.build-step { animation:buildStepIn .45s ease both; }
+@keyframes buildStepIn { from { opacity:0; transform:translateX(18px); } to { opacity:1; transform:none; } }
+@media (max-width:640px) { .brand-cell { min-width:210px; height:140px; } .brand-wordmark-dark { font-size:20px; } }
+@media (prefers-reduced-motion:reduce) { .build-progress,.build-step { animation:none!important; } }
