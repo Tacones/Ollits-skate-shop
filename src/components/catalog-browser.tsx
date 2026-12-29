@@ -2,10 +2,12 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { ProductCard } from '@/components/product-card';
-import { categories, products } from '@/data/products';
+import { products } from '@/data/products';
+import { filterCategories } from '@/data/catalog-schema';
+import { matchesCategoryLabel } from '@/data/catalog';
 import { matchesParentFilter, parentFilterOptions, type ParentFilter } from '@/lib/parent-filters';
 
-const categoryLabels = ['Todos', ...categories] as const;
+const categoryLabels = ['Todos', ...filterCategories] as const;
 
 export function CatalogBrowser({ initialCategory = 'Todos', showCategoryFilters = true, initialQuery = '' }: { initialCategory?: (typeof categoryLabels)[number]; showCategoryFilters?: boolean; initialQuery?: string }) {
   const [query, setQuery] = useState(initialQuery);
@@ -35,8 +37,8 @@ export function CatalogBrowser({ initialCategory = 'Todos', showCategoryFilters 
   const brands = useMemo(() => ['Todas as marcas', ...Array.from(new Set(products.map((p) => p.brand).filter((value): value is string => Boolean(value))).values()).sort((a, b) => a.localeCompare(b, 'pt-BR'))], []);
 
   const quickBrandOptions = useMemo(() => {
-    if (category !== 'Tênis' && category !== 'Vestuário') return [];
-    return Array.from(new Set(products.filter((product) => product.category === category).map((product) => product.brand).filter((value): value is string => Boolean(value)))).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    if (category !== 'Tênis' && category !== 'Vestuário' && category !== 'Camisetas' && category !== 'Calças') return [];
+    return Array.from(new Set(products.filter((product) => matchesCategoryLabel(product, category)).map((product) => product.brand).filter((value): value is string => Boolean(value)))).sort((a, b) => a.localeCompare(b, 'pt-BR'));
   }, [category]);
 
   const variantOptions = useMemo(() => ['Todos os tamanhos e cores', ...Array.from(new Set(products.flatMap((product) => product.variants.map((variant) => variant.value).filter(Boolean))).values()).sort((a, b) => a.localeCompare(b, 'pt-BR'))], []);
@@ -44,9 +46,7 @@ export function CatalogBrowser({ initialCategory = 'Todos', showCategoryFilters 
   const filteredProducts = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase('pt-BR');
     const result = products.filter((product) => {
-      const matchesCategory = category === 'Todos' || (category === 'Shapes'
-        ? product.category.toLocaleLowerCase('pt-BR').startsWith('shape')
-        : product.category === category);
+      const matchesCategory = matchesCategoryLabel(product, category);
       if (!matchesCategory) return false;
       if (!matchesParentFilter(product, parentFilter)) return false;
       if (brand !== 'Todas as marcas' && product.brand !== brand) return false;
@@ -56,7 +56,7 @@ export function CatalogBrowser({ initialCategory = 'Todos', showCategoryFilters 
       if (maxPrice && productPrice > Number(maxPrice)) return false;
       if (variantValue !== 'Todos os tamanhos e cores' && !product.variants.some((variant) => variant.value === variantValue && variant.available)) return false;
       if (!normalized) return true;
-      return [product.name, product.brand, product.category, product.sku]
+      return [product.name, product.brand, product.category, product.subcategory, product.sku]
         .filter(Boolean)
         .some((value) => String(value).toLocaleLowerCase('pt-BR').includes(normalized));
     });

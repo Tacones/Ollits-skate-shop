@@ -127,6 +127,48 @@ function sanitizeStoreText(value: string) {
     .replace(/Navegue (pela|na) nossa Skate Shop Online/gi, 'Navegue pela nossa loja online');
 }
 
+const apparelSubcategoryPatterns: Array<[RegExp, string]> = [
+  [/\bcamiseta\b/i, 'Camisetas'],
+  [/\bcalca\b/i, 'Calças'],
+  [/\bbermuda\b|\bshorts?\b|\bjorts\b/i, 'Bermudas'],
+  [/\bbone\b|\bbucket\b/i, 'Bonés'],
+  [/\bmeia\b/i, 'Meias'],
+  [/\bmochila\b/i, 'Mochilas'],
+  [/\btouca\b|\bgorro\b/i, 'Toucas'],
+  [/\bblusa\b|\bmoletom\b|\bjaqueta\b/i, 'Blusas'],
+  [/\bcinto\b/i, 'Cintos'],
+  [/\bcueca\b/i, 'Cuecas'],
+];
+
+const accessorySubcategoryPatterns: Array<[RegExp, string]> = [
+  [/\bgrabbers?\b/i, 'Grabber'],
+  [/\bamortecedor/i, 'Amortecedores'],
+  [/\blixa\b/i, 'Lixas'],
+  [/\bparafuso/i, 'Parafusos'],
+  [/\brolamento/i, 'Rolamentos'],
+  [/tech ?deck|fingerboard/i, 'Tech Deck'],
+  [/\bferramenta\b|\bchave\b(?!iro)/i, 'Ferramentas'],
+  [/\bcapacete\b|\bjoelheira\b|\bcotoveleira\b|\bmunhequeira\b|\bprotecao\b/i, 'Equipamentos de Proteção'],
+];
+
+/** Subcategoria idêntica à do fornecedor, a partir da categoria + nome. */
+export function inferSubcategory(name: string, category: string): string {
+  const normalized = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (category === 'Shape Maple') return 'Shape Maple';
+  if (category === 'Shape Marfim / Fiber') return 'Marfim/Fiberglass';
+  if (category === 'Tênis') return 'Tênis';
+  if (category === 'Vestuário') {
+    return apparelSubcategoryPatterns.find(([pattern]) => pattern.test(normalized))?.[1] ?? 'Vestuário';
+  }
+  if (category === 'Acessórios') {
+    // Cintos/mochilas vêm como Acessórios no fornecedor, mas são Vestuário.
+    const apparel = apparelSubcategoryPatterns.find(([pattern]) => pattern.test(normalized))?.[1];
+    if (apparel === 'Cintos' || apparel === 'Mochilas') return apparel;
+    return accessorySubcategoryPatterns.find(([pattern]) => pattern.test(normalized))?.[1] ?? 'Acessórios';
+  }
+  return category;
+}
+
 function normalizeProduct(product: Product): Product {
   const cleanedSpecifications = Object.fromEntries(
     Object.entries(product.specifications).map(([key, value]) => [cleanCatalogText(key), sanitizeStoreText(cleanCatalogText(value))]),
@@ -148,6 +190,7 @@ function normalizeProduct(product: Product): Product {
     : apparelImages;
 
   const category = inferCategory({ ...product, images: normalizedImages });
+  const subcategory = inferSubcategory(product.name, category);
 
   const usedVariantIds = new Set<string>();
   const variants = product.variants.map((variant, index) => {
@@ -186,6 +229,7 @@ function normalizeProduct(product: Product): Product {
     variants,
     images: normalizedImages.map((image) => ({ ...image, alt: image.alt ? cleanCatalogText(image.alt) : image.alt })),
     category,
+    subcategory,
   };
 }
 
@@ -290,4 +334,17 @@ export function productsByBrand(brand: string) {
 
 export function getProductPrice(product: Product) {
   return product.promotionalPrice ?? product.price;
+}
+
+
+const skateCategories = new Set(['Shape Maple', 'Shape Marfim / Fiber', 'Trucks', 'Rodas', 'Rolamentos', 'Acessórios', 'Skate Completo', 'Longboard']);
+
+/** Casa um rótulo de filtro/menu (novo ou legado) com um produto. */
+export function matchesCategoryLabel(product: Product, label: string): boolean {
+  if (label === 'Todos') return true;
+  if (label === 'Shapes') return product.category.startsWith('Shape');
+  if (label === 'Skate') return skateCategories.has(product.category);
+  if (label === 'Vestuário') return product.category === 'Vestuário' || product.category === 'Tênis' || product.subcategory === 'Cintos' || product.subcategory === 'Mochilas';
+  if (label === 'Acessórios') return product.category === 'Acessórios';
+  return product.subcategory === label || product.category === label;
 }
