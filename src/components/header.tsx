@@ -54,7 +54,8 @@ export function Header() {
   const [openGroup, setOpenGroup] = useState<string | null>(null);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/10 bg-white">
+    <>
+    <header className="border-b border-black/10 bg-white lg:sticky lg:top-0 lg:z-50">
       {/* Faixa preta: frete grátis. Faixa vermelha: cupom. */}
       <div className="bg-black text-white">
         <p className="container-ollits py-1.5 text-center text-[11px] font-bold tracking-wide sm:text-xs">
@@ -122,7 +123,11 @@ export function Header() {
         <SearchForm id="header-search-mobile" />
       </div>
 
-      <nav aria-label="Categorias e ajuda para pais" className="border-t border-black/10 bg-[#faf9f6]">
+    </header>
+
+      {/* No mobile só a faixa de categorias fica fixa: o cabeçalho alto
+          (logo + busca) não cobre títulos ao rolar a página. */}
+      <nav aria-label="Categorias e ajuda para pais" className="sticky top-0 z-40 border-b border-black/10 bg-[#faf9f6] lg:static">
         <div className="container-ollits flex items-center gap-1 overflow-x-auto py-2 lg:justify-center">
           {journeyLinks.map(([label, href]) => {
             const base = href.split('?')[0].split('#')[0];
@@ -213,6 +218,6 @@ export function Header() {
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }

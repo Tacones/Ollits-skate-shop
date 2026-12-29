@@ -153,11 +153,11 @@ function Showcase({ eyebrow, title, text, href, linkLabel, image, imageAlt, tone
 }) {
   const banner = tone === 'dark' ? 'bg-[#171614] text-white' : tone === 'red' ? 'bg-[var(--accent)] text-white' : 'bg-[#eeece6] text-black';
   return (
-    <section className="container-ollits py-8 md:py-12" aria-label={title}>
+    <section className="container-ollits scroll-mt-16 py-8 md:py-12" aria-label={title}>
       <div className={`mb-5 grid overflow-hidden rounded-3xl md:grid-cols-[1.2fr_.8fr] ${banner}`}>
         <div className="p-6 md:p-9">
           <p className="eyebrow opacity-60">{eyebrow}</p>
-          <h2 className="display mt-2 text-4xl uppercase leading-[.85] sm:text-5xl">{title}</h2>
+          <h2 className="display mt-2 pt-1 text-4xl uppercase leading-[.95] sm:text-5xl">{title}</h2>
           <p className="mt-3 max-w-md text-sm leading-relaxed opacity-75">{text}</p>
           <Link href={href} className={tone === 'light' ? 'btn-dark mt-5' : 'btn-light mt-5'}>{linkLabel} →</Link>
         </div>
