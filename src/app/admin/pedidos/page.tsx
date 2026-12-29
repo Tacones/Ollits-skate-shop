@@ -1,14 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useSession } from 'next-auth/react';
+import { AdminLogin, AdminLogoutButton, useAdminSession } from '@/components/admin-login';
 import { formatBRL } from '@/lib/checkout-pricing';
 import type { OrderDetails } from '@/lib/reviews';
 
 type Draft = { fulfillmentStatus: string; trackingCode: string; trackingCarrier: string; trackingUrl: string };
 
 export default function AdminPedidosPage() {
-  const { data: session, status } = useSession();
+  const { state, markAuthenticated } = useAdminSession();
   const [orders, setOrders] = useState<OrderDetails[]>([]);
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [error, setError] = useState('');
@@ -29,8 +29,8 @@ export default function AdminPedidosPage() {
   }
 
   useEffect(() => {
-    if (session?.user) load().catch((e: unknown) => setError(e instanceof Error ? e.message : 'Não foi possível carregar os pedidos.'));
-  }, [session]);
+    if (state === 'authenticated') load().catch((e: unknown) => setError(e instanceof Error ? e.message : 'Não foi possível carregar os pedidos.'));
+  }, [state]);
 
   async function save(orderId: string) {
     setError(''); setSavedId('');
@@ -46,12 +46,17 @@ export default function AdminPedidosPage() {
     } catch (e) { setError(e instanceof Error ? e.message : 'Não foi possível atualizar o pedido.'); }
   }
 
-  if (status === 'loading') return <main className="container-ollits py-20"><p>Carregando...</p></main>;
-  if (!session) return <main className="container-ollits py-20"><p className="text-sm font-bold">Entre com a conta administrativa para acessar esta área.</p></main>;
+  if (state === 'loading') return <main className="container-ollits py-20"><p>Carregando...</p></main>;
+  if (state !== 'authenticated') return <AdminLogin blocked={state === 'blocked'} onSuccess={markAuthenticated} />;
 
   return <main className="container-ollits py-14 md:py-24">
-    <p className="eyebrow text-[var(--accent)]">Painel privado</p>
-    <h1 className="display mt-3 text-5xl uppercase leading-[.85] sm:text-6xl">Pedidos.</h1>
+    <div className="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <p className="eyebrow text-[var(--accent)]">Painel privado</p>
+        <h1 className="display mt-3 text-5xl uppercase leading-[.85] sm:text-6xl">Pedidos.</h1>
+      </div>
+      <AdminLogoutButton />
+    </div>
     {error && <p role="alert" className="mt-6 text-sm font-semibold text-[var(--accent)]">{error}</p>}
     <div className="mt-10 grid gap-5">
       {orders.map((order) => {

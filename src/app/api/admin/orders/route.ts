@@ -1,15 +1,10 @@
 import { NextResponse } from 'next/server';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
+import { isAdminRequest } from '@/lib/admin-auth';
 import { listOrdersForAdmin, updateOrderFulfillment } from '@/lib/reviews';
 
 export const runtime = 'nodejs';
 
-async function isAdmin() {
-  const session = await getServerSession(authOptions);
-  const adminEmail = process.env.ADMIN_EMAIL?.toLowerCase();
-  return Boolean(session?.user?.email && adminEmail && session.user.email.toLowerCase() === adminEmail);
-}
+const isAdmin = isAdminRequest;
 
 export async function GET() {
   if (!(await isAdmin())) return NextResponse.json({ error: 'Acesso negado.' }, { status: 403 });
