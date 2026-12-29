@@ -113,7 +113,7 @@ function extractImageUrls(html, jsonLd, productName) {
 }
 
 function extractDiscount(html) {
-  const match = html.match(/(\d{1,3})%\s*OFF/i);
+  const match = html.split(/Produtos relacionados/i)[0].match(/(\d{1,3})%\s*OFF/i);
   if (!match) return undefined;
   const value = Number(match[1]);
   return value > 0 ? value : undefined;
@@ -131,7 +131,10 @@ function extractStructuredPrice(html) {
 }
 
 function extractVisiblePricePair(html, currentPrice) {
-  const compareAt = html.match(/(?:&quot;|")compare_at_price_number(?:&quot;|")\s*:\s*(\d+(?:\.\d+)?)/i);
+  // Only the FIRST compare_at_price_number belongs to the main product;
+  // later ones are related products and must not become this price.
+  const firstCompareAt = html.match(/(?:&quot;|")compare_at_price_number(?:&quot;|")\s*:\s*(null|\d+(?:\.\d+)?)/i);
+  const compareAt = firstCompareAt && firstCompareAt[1] !== 'null' ? firstCompareAt : null;
   if (compareAt) {
     const original = Number(compareAt[1]);
     if (Number.isFinite(original) && currentPrice !== undefined && original > currentPrice) {
@@ -142,7 +145,8 @@ function extractVisiblePricePair(html, currentPrice) {
     }
   }
   const struckPrices = [];
-  for (const match of html.matchAll(/<(?:del|s|strike)\b[^>]*>([\s\S]*?)<\/(?:del|s|strike)>/gi)) {
+  const mainHtml = html.split(/Produtos relacionados/i)[0];
+  for (const match of mainHtml.matchAll(/<(?:del|s|strike)\b[^>]*>([\s\S]*?)<\/(?:del|s|strike)>/gi)) {
     for (const money of match[1].matchAll(/R\$\s*[\d.]+,\d{2}/g)) {
       const parsed = parseMoney(money[0]);
       if (Number.isFinite(parsed) && parsed > (currentPrice ?? 0)) struckPrices.push(parsed);

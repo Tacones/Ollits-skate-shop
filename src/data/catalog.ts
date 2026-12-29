@@ -83,6 +83,28 @@ const brandAliases: Array<[RegExp, string]> = [
   [/vontz/i, 'Vontz'],
 ];
 
+// Marcas vindas do fornecedor com caixa inconsistente (ex.: "black sheep" e
+// "Black Sheep") devem virar uma marca só no filtro. O slug já é minúsculo,
+// então URLs de marca existentes não mudam.
+const canonicalBrandNames: Record<string, string> = {
+  'black sheep': 'Black Sheep',
+  'osso by street': 'Osso By Street',
+  classic: 'Classic',
+  'milk skateboard': 'Milk Skateboards',
+  'milk skateboards': 'Milk Skateboards',
+  lyons: 'Lyons Skateboards',
+  'lyons skateboards': 'Lyons Skateboards',
+};
+
+function canonicalBrand(brand: string) {
+  const key = brand.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase().replace(/\s+/g, ' ');
+  if (canonicalBrandNames[key]) return canonicalBrandNames[key];
+  const known = supplierBrands.find(
+    (candidate) => candidate.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() === key,
+  );
+  return known ?? brand.trim();
+}
+
 function inferBrandFromName(name: string) {
   const alias = brandAliases.find(([pattern]) => pattern.test(name));
   if (alias) return alias[1];
@@ -158,7 +180,7 @@ function normalizeProduct(product: Product): Product {
     ...product,
     ...pricing,
     name: cleanCatalogText(product.name),
-    brand: brand ? cleanCatalogText(brand) : undefined,
+    brand: brand ? canonicalBrand(cleanCatalogText(brand)) : undefined,
     description: product.description ? sanitizeStoreText(cleanCatalogText(product.description)) : undefined,
     specifications: cleanedSpecifications,
     variants,
