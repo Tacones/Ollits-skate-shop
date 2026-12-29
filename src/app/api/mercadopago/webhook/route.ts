@@ -52,7 +52,7 @@ export async function POST(request: Request) {
 
     if (process.env.DATABASE_URL || process.env.POSTGRES_URL) {
       const paymentStatus = result.transactions?.payments?.[0]?.status;
-      await markOrderFromMercadoPago(dataId, result.status || 'pending', paymentStatus);
+      await markOrderFromMercadoPago(dataId, result.status || 'pending', paymentStatus, result.external_reference);
     }
 
     console.info('Mercado Pago order notification processed:', {

@@ -36,6 +36,7 @@ export type CreatePixOrderPayload = {
   processing_mode: 'automatic';
   total_amount: string;
   external_reference: string;
+  items?: MercadoPagoOrderItem[];
   payer: {
     email: string;
     first_name: string;
