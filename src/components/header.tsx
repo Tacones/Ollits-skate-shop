@@ -84,10 +84,10 @@ export function Header() {
           <Image
             src="/ollits-logo.png"
             alt="Ollits Skate Shop"
-            width={160}
-            height={120}
+            width={500}
+            height={308}
             priority
-            className="h-16 w-[85px] object-contain sm:h-[76px] sm:w-[101px] lg:h-[88px] lg:w-[117px]"
+            className="aspect-[500/308] h-auto w-[132px] object-cover object-top mix-blend-multiply sm:w-[156px] lg:w-[178px]"
           />
         </Link>
 
