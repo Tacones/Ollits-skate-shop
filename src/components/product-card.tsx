@@ -43,6 +43,7 @@ export function ProductCard({ product, badge }: { product: Product; badge?: stri
         <div className="p-4">
           {displayBrand ? <BrandMark brand={displayBrand} /> : null}
           <h3 className="product-name mt-2 min-h-10">{product.name}</h3>
+          {product.variants.length > 0 ? <p className="mt-1 text-[11px] font-semibold text-black/50">{Array.from(new Set(product.variants.filter((v) => v.available).map((v) => v.value))).slice(0, 6).join(' · ')}{product.variants.length > 6 ? ' …' : ''}</p> : null}
           {product.promotionalPrice !== undefined ? <p className="mt-3 text-xs text-black/40 line-through">de {formatBRL(product.price)}</p> : null}
           <p className="mt-1 text-lg font-black leading-tight">{formatBRL(price)} <span className="text-xs font-bold text-black/50">no Pix</span></p>
           <p className="mt-0.5 text-xs leading-relaxed text-black/55">ou até 6x de {formatBRL(installment)} no cartão</p>
