@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { ProductCard } from '@/components/product-card';
-import { products } from '@/data/catalog';
+import { matchesCategoryLabel, products } from '@/data/catalog';
 
 type Audience = 'Todos' | 'Masculino' | 'Feminino' | 'Infantil' | 'Unissex';
 type Garment = 'Todas as peças' | 'Camisetas e camisas' | 'Calças' | 'Bermudas e shorts' | 'Moletons e jaquetas' | 'Bonés e gorros' | 'Meias' | 'Conjuntos' | 'Outras peças';
@@ -36,9 +36,9 @@ function garmentOf(productName: string): Garment {
   if (/\b(camiseta|camisa|blusa|regata|polo)\b/.test(name)) return 'Camisetas e camisas';
   if (/\b(calca|jogger)\b/.test(name)) return 'Calças';
   if (/\b(bermuda|short|jorts)\b/.test(name)) return 'Bermudas e shorts';
-  if (/\b(moletom|jaqueta|colete)\b/.test(name)) return 'Moletons e jaquetas';
-  if (/\b(bone|gorro|bucket)\b/.test(name)) return 'Bonés e gorros';
-  if (/\b(meia)\b/.test(name)) return 'Meias';
+  if (/\b(moletom|jaqueta|colete)\b|corta[ -]?vento/.test(name)) return 'Moletons e jaquetas';
+  if (/\b(bone|gorro|touca|bucket)\b/.test(name)) return 'Bonés e gorros';
+  if (/\b(meias?)\b/.test(name)) return 'Meias';
   if (/\b(conjunto)\b/.test(name)) return 'Conjuntos';
   return 'Outras peças';
 }
@@ -49,6 +49,7 @@ export function ApparelBrowser() {
   const [brand, setBrand] = useState('Todas as marcas');
   const [sort, setSort] = useState('relevance');
   const [query, setQuery] = useState('');
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -74,7 +75,7 @@ export function ApparelBrowser() {
     window.history.replaceState(null, '', `${window.location.pathname}${params.toString() ? `?${params}` : ''}`);
   }
 
-  const apparelProducts = useMemo(() => products.filter((product) => product.category === 'Vestuário'), []);
+  const apparelProducts = useMemo(() => products.filter((product) => matchesCategoryLabel(product, 'Vestuário') && product.category !== 'Tênis'), []);
   const brands = useMemo(() => ['Todas as marcas', ...Array.from(new Set(apparelProducts.map((product) => product.brand).filter((value): value is string => Boolean(value)))).sort((a, b) => a.localeCompare(b, 'pt-BR'))], [apparelProducts]);
   const info = audienceInfo[audience];
 
@@ -107,10 +108,11 @@ export function ApparelBrowser() {
 
     <div className="mb-8 border-y border-black py-5"><p className="mb-3 text-[10px] font-black uppercase tracking-widest text-[var(--accent)]">Escolha seu caminho</p><div className="flex gap-2 overflow-x-auto pb-1">{audiences.map((item) => <button key={item} type="button" onClick={() => updateSelection(item)} className={`shrink-0 border border-black px-4 py-3 text-[10px] font-black uppercase transition ${audience === item ? 'bg-[var(--accent)] text-white' : 'bg-white hover:bg-black hover:text-white'}`} aria-pressed={audience === item}>{item}</button>)}</div></div>
 
-    <div className="mb-6 grid gap-3 md:grid-cols-[1fr_220px_190px]"><label className="sr-only" htmlFor="apparel-search">Buscar no vestuário</label><input id="apparel-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar camiseta, calça, marca..." className="min-w-0 border border-black bg-white px-4 py-3 text-sm outline-none placeholder:text-black/40 focus:ring-2 focus:ring-[var(--accent)]" /><label className="sr-only" htmlFor="apparel-brand">Filtrar marca</label><select id="apparel-brand" value={brand} onChange={(event) => setBrand(event.target.value)} className="border border-black bg-white px-3 py-3 text-xs font-bold uppercase outline-none focus:ring-2 focus:ring-[var(--accent)]">{brands.map((item) => <option key={item}>{item}</option>)}</select><label className="sr-only" htmlFor="apparel-sort">Ordenar vestuário</label><select id="apparel-sort" value={sort} onChange={(event) => setSort(event.target.value)} className="border border-black bg-white px-3 py-3 text-xs font-bold uppercase outline-none focus:ring-2 focus:ring-[var(--accent)]"><option value="relevance">Relevância</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome A–Z</option></select></div>
+    <div className="mb-4 flex items-center justify-between gap-3"><p className="text-[11px] font-black uppercase tracking-widest">{filteredProducts.length} produtos</p><button type="button" onClick={() => setFiltersOpen((open) => !open)} aria-expanded={filtersOpen} className={`rounded-full border px-4 py-2 text-[11px] font-black uppercase tracking-widest ${filtersOpen ? 'border-black bg-black text-white' : 'border-black bg-white'}`}>Filtrar</button></div>{filtersOpen ? <><div className="mb-6 grid gap-3 md:grid-cols-[1fr_220px_190px]"><label className="sr-only" htmlFor="apparel-search">Buscar no vestuário</label><input id="apparel-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar camiseta, calça, marca..." className="min-w-0 border border-black bg-white px-4 py-3 text-sm outline-none placeholder:text-black/40 focus:ring-2 focus:ring-[var(--accent)]" /><label className="sr-only" htmlFor="apparel-brand">Filtrar marca</label><select id="apparel-brand" value={brand} onChange={(event) => setBrand(event.target.value)} className="border border-black bg-white px-3 py-3 text-xs font-bold uppercase outline-none focus:ring-2 focus:ring-[var(--accent)]">{brands.map((item) => <option key={item}>{item}</option>)}</select><label className="sr-only" htmlFor="apparel-sort">Ordenar vestuário</label><select id="apparel-sort" value={sort} onChange={(event) => setSort(event.target.value)} className="border border-black bg-white px-3 py-3 text-xs font-bold uppercase outline-none focus:ring-2 focus:ring-[var(--accent)]"><option value="relevance">Relevância</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome A–Z</option></select></div>
 
     <div className="mb-7"><div className="mb-3 flex items-center justify-between gap-3"><p className="text-[10px] font-black uppercase tracking-widest">Navegue por peça</p><span className="text-[9px] font-bold uppercase text-black/45">{filteredProducts.length} resultados</span></div><div className="flex gap-2 overflow-x-auto pb-1">{garments.map((item) => <button key={item} type="button" onClick={() => updateGarment(item)} className={`shrink-0 rounded-full border border-black px-4 py-2 text-[10px] font-black uppercase transition ${garment === item ? 'bg-black text-white' : 'bg-white hover:bg-[var(--accent)] hover:text-white'}`} aria-pressed={garment === item}>{item}</button>)}</div></div>
 
-    {filteredProducts.length === 0 ? <div className="border border-black bg-white p-8"><p className="text-xs font-black uppercase tracking-widest">Nenhuma peça encontrada</p><p className="mt-3 text-sm text-black/65">Tente outro público, tipo de peça, marca ou termo de busca.</p></div> : <div className="catalog-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div>}
+    </> : null}
+    {filteredProducts.length === 0 ? <div className="border border-black bg-white p-8"><p className="text-xs font-black uppercase tracking-widest">Nenhuma peça encontrada</p><p className="mt-3 text-sm text-black/65">Tente outro público, tipo de peça, marca ou termo de busca.</p></div> : <div className="catalog-grid grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div>}
   </section>;
 }

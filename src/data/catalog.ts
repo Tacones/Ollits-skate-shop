@@ -8,7 +8,7 @@ const invalidImageUrls = new Set([
   'https://acdn-us.mitiendanube.com/tmp/stores/004/253/224/products/calca-orange-jeans-detalhe-costa-6381686a3c5afc72c217751394987782.png',
 ]);
 
-const apparelNamePattern = /\b(bermuda|blusa|bone|camiseta|camisa|calca|jaqueta|moletom|meia|chinelo|vestido|saia|shorts|short|gorro|bucket|regata|polo|colete|macacao|cueca|jorts|jogger)\b/i;
+const apparelNamePattern = /\b(bermuda|blusa|bone|camiseta|camisa|calca|jaqueta|moletom|meias?|chinelo|vestido|saia|shorts|short|gorro|touca|bucket|regata|polo|colete|macacao|cueca|jorts|jogger|corta[ -]?vento|shoulder bag)\b/i;
 const footwearNamePattern = /\b(tenis)\b/i;
 const truckAccessoryPattern = /\b(amortecedor|arruela|arruelas|chupeta|parafuso|parafusos|pivot cup|kit truck.*rodas|rodas.*rolamentos)\b/i;
 
@@ -138,14 +138,14 @@ function sanitizeStoreText(value: string) {
 }
 
 const apparelSubcategoryPatterns: Array<[RegExp, string]> = [
-  [/\bcamiseta\b/i, 'Camisetas'],
+  [/\bbone\b|\bbucket\b/i, 'Bonés'],
+  [/\bcamiseta\b|\bcamisa\b|\bregata\b|\bpolo\b/i, 'Camisetas'],
   [/\bcalca\b/i, 'Calças'],
   [/\bbermuda\b|\bshorts?\b|\bjorts\b/i, 'Bermudas'],
-  [/\bbone\b|\bbucket\b/i, 'Bonés'],
-  [/\bmeia\b/i, 'Meias'],
-  [/\bmochila\b/i, 'Mochilas'],
+  [/\bmeias?\b/i, 'Meias'],
+  [/\bmochila\b|shoulder bag/i, 'Mochilas'],
   [/\btouca\b|\bgorro\b/i, 'Toucas'],
-  [/\bblusa\b|\bmoletom\b|\bjaqueta\b/i, 'Blusas'],
+  [/\bblusa\b|\bmoletom\b|\bjaqueta\b|\bcolete\b|corta[ -]?vento/i, 'Blusas'],
   [/\bcinto\b/i, 'Cintos'],
   [/\bcueca\b/i, 'Cuecas'],
 ];
@@ -173,7 +173,7 @@ export function inferSubcategory(name: string, category: string): string {
   if (category === 'Acessórios') {
     // Cintos/mochilas vêm como Acessórios no fornecedor, mas são Vestuário.
     const apparel = apparelSubcategoryPatterns.find(([pattern]) => pattern.test(normalized))?.[1];
-    if (apparel === 'Cintos' || apparel === 'Mochilas') return apparel;
+    if (apparel) return apparel;
     return accessorySubcategoryPatterns.find(([pattern]) => pattern.test(normalized))?.[1] ?? 'Acessórios';
   }
   return category;
@@ -256,6 +256,18 @@ function inferCategory(product: Product) {
 
   if (footwearNamePattern.test(normalizedName)) return 'Tênis';
   if (apparelNamePattern.test(normalizedName) || (name.length < 16 && apparelNamePattern.test(normalizedDescription))) return 'Vestuário';
+  // Longboard é só o board (completo ou shape). Acessório "para longboard"
+  // (amortecedor, lixa, parafuso, pads, chupeta) vai para Acessórios, roda
+  // de longboard para Rodas e truck de longboard para Trucks — nada misturado.
+  if (/\blongboard\b/i.test(normalizedName)) {
+    if (/^(skate\s+)?longboard\b/i.test(normalizedName) || /^shape\s+longboard\b/i.test(normalizedName)) return 'Longboard';
+    if (/\broda/i.test(normalizedName)) return 'Rodas';
+    if (/^truck\b/i.test(normalizedName)) return 'Trucks';
+    return 'Acessórios';
+  }
+  if (/\b(simulador de surf)\b/i.test(normalizedName) && !/^shape\b/i.test(normalizedName)) return 'Skate Completo';
+  if (/^porcas?\b/i.test(normalizedName)) return 'Acessórios';
+  if (/^kit truck\b/i.test(normalizedName)) return 'Acessórios';
   if (product.category === 'Trucks' && truckAccessoryPattern.test(name)) return 'Acessórios';
   if (product.category === 'Acessórios' && /^(truck|trucks)\b/i.test(name) && !truckAccessoryPattern.test(name)) return 'Trucks';
   if (product.category === 'Acessórios' && /\b(skate montado|skate completo|completo infantil)\b/i.test(name)) return 'Skate Completo';

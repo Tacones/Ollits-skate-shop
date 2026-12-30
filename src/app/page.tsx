@@ -140,8 +140,8 @@ function Showcase({ eyebrow, title, text, href, linkLabel, image, imageAlt, tone
           <p className="mt-3 max-w-md text-sm leading-relaxed opacity-75">{text}</p>
           <Link href={href} className={tone === 'light' ? 'btn-dark mt-5' : 'btn-light mt-5'}>{linkLabel} →</Link>
         </div>
-        <div className="relative min-h-[180px] bg-white md:min-h-[240px]">
-          {image ? <ResilientImage src={image} alt={imageAlt} fill sizes="(max-width:768px) 100vw, 40vw" className="object-contain p-6" /> : null}
+        <div className="relative min-h-[180px] md:min-h-[240px]">
+          {image ? <ResilientImage src={image} alt={imageAlt} fill sizes="(max-width:768px) 100vw, 40vw" className="object-contain mix-blend-multiply" /> : null}
         </div>
       </div>
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
