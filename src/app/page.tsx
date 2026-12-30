@@ -6,7 +6,7 @@ import { HomeCarousel, type HomeSlide } from '@/components/home-carousel';
 import { ParentKitCard } from '@/components/parent-kit-card';
 import { ProductRail } from '@/components/product-rail';
 import { HowToBuild } from '@/components/how-to-build';
-import { bannerCriancas57, bannerCriancas811, bannerHomemShape, bannerLongboard, bannerMulherSkate, bannerRodas, bannerTenis, bannerVestuario } from '@/components/banner-images';
+import { bannerCriancas57, bannerCriancas811, bannerFamilia, bannerHomemShape, bannerMulherSkate, bannerRodas, bannerTenis, bannerVestuario } from '@/components/banner-images';
 import { getProductPrice, products } from '@/data/catalog';
 import type { Product } from '@/data/catalog-schema';
 import { ageBands, builderPresets, formatBRL, parentKits } from '@/lib/parents';
@@ -25,8 +25,8 @@ const slides: HomeSlide[] = [
       : 'Tamanho certo, montado e seguro — sem você precisar entender de skate.',
     cta: 'Ver kits para pais',
     href: '#kits',
-    image: bannerLongboard,
-    imageAlt: 'Skatista segurando longboard',
+    image: bannerFamilia,
+    imageAlt: 'Família ajudando criança de capacete e proteções com skate completo',
     tone: 'dark',
   },
   {
