@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { useCart } from '@/components/cart-provider';
+import { CartIcon } from '@/components/cart-icon';
 import { whatsappUrl } from '@/lib/whatsapp';
 import { categoryGroups } from '@/data/catalog-schema';
 
@@ -127,10 +128,14 @@ export function Header() {
           </Link>
           <Link
             href="/carrinho"
-            className="rounded-full bg-black px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[var(--accent)]"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-black px-3.5 py-2.5 text-sm font-bold text-white transition hover:bg-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 sm:px-4"
             aria-label={`Sacola com ${count} ${count === 1 ? 'item' : 'itens'}`}
           >
-            Sacola ({count})
+            <CartIcon className="h-5 w-5 shrink-0" />
+            <span>Sacola</span>
+            <span aria-hidden="true" className="grid min-h-5 min-w-5 place-items-center rounded-full bg-[var(--accent)] px-1 text-[11px] font-black leading-none text-white ring-1 ring-white/70">
+              {count}
+            </span>
           </Link>
         </div>
       </div>
