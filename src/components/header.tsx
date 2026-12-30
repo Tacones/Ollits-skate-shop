@@ -11,6 +11,8 @@ import { categoryGroups } from '@/data/catalog-schema';
 /** Menu pela jornada do pai primeiro, peças depois. */
 const journeyLinks: Array<[string, string]> = [
   ['Primeiro skate', '/#comece-aqui'],
+  // Feminino logo no início: visível na faixa do celular sem rolar.
+  ['Feminino', '/feminino'],
   ['5 a 7 anos', '/primeiro-skate/5-a-7-anos'],
   ['8 a 11 anos', '/primeiro-skate/8-a-11-anos'],
   ['12 anos ou mais', '/primeiro-skate/12-anos-ou-mais'],
@@ -19,7 +21,6 @@ const journeyLinks: Array<[string, string]> = [
   ['Trucks', '/loja?categoria=Trucks'],
   ['Rodas', '/loja?categoria=Rodas'],
   ['Proteção', '/loja?q=capacete'],
-  ['Feminino', '/feminino'],
   ['Monte seu skate', '/monte-seu-skate'],
   ['Guia de tamanho', '/guia'],
 ];
@@ -138,7 +139,7 @@ export function Header() {
                 key={label}
                 href={href}
                 aria-current={active ? 'page' : undefined}
-                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition hover:bg-black hover:text-white ${active ? 'bg-black text-white' : 'text-black/75'}`}
+                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition hover:bg-black hover:text-white ${label === 'Feminino' ? 'bg-[var(--accent)] font-black text-white' : active ? 'bg-black text-white' : 'text-black/75'}`}
               >
                 {label}
               </Link>
@@ -177,7 +178,15 @@ export function Header() {
       {open && (
         <div className="border-t border-black/10 bg-white">
           <nav className="container-ollits grid py-2 lg:grid-cols-2 lg:gap-x-10" aria-label="Menu completo">
-            {journeyLinks.map(([label, href]) => (
+            {/* Feminino em destaque no topo do menu, impossível não ver. */}
+            <Link
+              href="/feminino"
+              onClick={() => setOpen(false)}
+              className="mt-2 flex items-center justify-between rounded-2xl bg-[var(--accent)] px-4 py-4 text-base font-black text-white lg:col-span-2"
+            >
+              Feminino<span aria-hidden>→</span>
+            </Link>
+            {journeyLinks.filter(([label]) => label !== 'Feminino').map(([label, href]) => (
               <Link
                 key={label}
                 href={href}
