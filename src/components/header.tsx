@@ -9,18 +9,20 @@ import { whatsappUrl } from '@/lib/whatsapp';
 import { categoryGroups } from '@/data/catalog-schema';
 
 /** Menu pela jornada do pai primeiro, peças depois. */
+// Ordem padronizada (fornecedor Osso + concorrentes), didática p/ pais:
+// jornada por idade na frente, Feminino visível, depois as categorias
+// principais Skate/Vestuário (com subcategorias) e ajuda no fim.
+// Shapes/Trucks/Rodas vivem dentro de Skate — sem duplicar no topo.
 const journeyLinks: Array<[string, string]> = [
   ['Primeiro skate', '/#comece-aqui'],
-  // Feminino logo no início: visível na faixa do celular sem rolar.
   ['Feminino', '/feminino'],
   ['5 a 7 anos', '/primeiro-skate/5-a-7-anos'],
   ['8 a 11 anos', '/primeiro-skate/8-a-11-anos'],
   ['12 anos ou mais', '/primeiro-skate/12-anos-ou-mais'],
   ['Kits', '/#kits'],
-  ['Shapes', '/loja?categoria=Shapes'],
-  ['Trucks', '/loja?categoria=Trucks'],
-  ['Rodas', '/loja?categoria=Rodas'],
   ['Proteção', '/loja?q=capacete'],
+];
+const helpLinks: Array<[string, string]> = [
   ['Monte seu skate', '/monte-seu-skate'],
   ['Guia de tamanho', '/guia'],
 ];
@@ -131,7 +133,7 @@ export function Header() {
           (logo + busca) não cobre títulos ao rolar a página. */}
       <nav aria-label="Categorias e ajuda para pais" className="sticky top-0 z-40 border-b border-black/10 bg-[#faf9f6] lg:static">
         <div className="container-ollits flex items-center gap-1 overflow-x-auto py-2 lg:justify-center">
-          {journeyLinks.map(([label, href]) => {
+          {journeyLinks.slice(0, 2).map(([label, href]) => {
             const base = href.split('?')[0].split('#')[0];
             const active = pathname === base && !href.includes('#') && !href.includes('?');
             return (
@@ -155,6 +157,16 @@ export function Header() {
             >
               {group.label} <span aria-hidden>{openGroup === group.label ? '▴' : '▾'}</span>
             </button>
+          ))}
+          {journeyLinks.slice(2).map(([label, href]) => (
+            <Link key={label} href={href} className="whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold text-black/75 transition hover:bg-black hover:text-white">
+              {label}
+            </Link>
+          ))}
+          {helpLinks.map(([label, href]) => (
+            <Link key={label} href={href} className="whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold text-black/75 transition hover:bg-black hover:text-white">
+              {label}
+            </Link>
           ))}
         </div>
         {openGroup && (
@@ -186,7 +198,7 @@ export function Header() {
             >
               Feminino<span aria-hidden>→</span>
             </Link>
-            {journeyLinks.filter(([label]) => label !== 'Feminino').map(([label, href]) => (
+            {[...journeyLinks, ...helpLinks].filter(([label]) => label !== 'Feminino').map(([label, href]) => (
               <Link
                 key={label}
                 href={href}

@@ -8,6 +8,7 @@ import { productWhatsAppUrl } from '@/lib/whatsapp';
 import { ResilientImage } from './resilient-image';
 import { BrandMark } from './brand-mark';
 import { WhatsAppMark } from './whatsapp-mark';
+import { PixMark } from './pix-mark';
 import { TrackedWhatsAppLink } from './tracked-whatsapp-link';
 import { useCart } from './cart-provider';
 
@@ -45,7 +46,7 @@ export function ProductCard({ product, badge }: { product: Product; badge?: stri
           <h3 className="product-name mt-1 min-h-8 text-[13px]">{product.name}</h3>
           {product.variants.length > 0 ? <p className="mt-0.5 truncate text-[10px] font-semibold text-black/50">{Array.from(new Set(product.variants.filter((v) => v.available).map((v) => v.value))).slice(0, 6).join(' · ')}{product.variants.length > 6 ? ' …' : ''}</p> : null}
           {product.promotionalPrice !== undefined ? <p className="mt-1.5 text-[11px] leading-none text-black/40 line-through">de {formatBRL(product.price)}</p> : null}
-          <p className="mt-1 text-base font-black leading-none">{formatBRL(price)} <span className="text-xs font-bold text-black/50">no Pix</span></p>
+          <p className="mt-1 flex items-center gap-1 text-base font-black leading-none">{formatBRL(price)} <PixMark /> <span className="text-xs font-bold text-black/50">no Pix</span></p>
           <p className="mt-1 truncate text-[11px] leading-none text-black/55">ou até 6x de {formatBRL(installment)} no cartão</p>
           {product.stock !== undefined ? (
             <p className="mt-1.5 text-[9px] font-bold uppercase tracking-widest text-black/55">{product.stock > 0 ? `${product.stock} disponíveis` : 'Indisponível'}</p>

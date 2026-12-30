@@ -1,5 +1,6 @@
 'use client';
 
+import { PixMark } from './pix-mark';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/components/cart-provider';
@@ -38,7 +39,7 @@ export function ParentKitCard({ kit, featured = false }: { kit: ParentKit; featu
         {kit.missingNote && <p className="mt-2 text-[11px] font-semibold text-[var(--accent)]">{kit.missingNote}</p>}
         <div className="mt-auto pt-3">
           {kit.discount > 0 && <p className={`text-[11px] leading-none line-through ${featured ? 'text-white/45' : 'text-black/40'}`}>{formatBRL(kit.subtotal)} avulso</p>}
-          <p className="mt-1 text-xl font-black leading-none">{formatBRL(kit.total)} <span className={`text-[11px] font-bold ${featured ? 'text-white/55' : 'text-black/50'}`}>no Pix</span></p>
+          <p className="mt-1 text-xl font-black leading-none">{formatBRL(kit.total)} <PixMark size={16} /> <span className={`text-[11px] font-bold ${featured ? 'text-white/55' : 'text-black/50'}`}>no Pix</span></p>
           <p className={`mt-1 text-[11px] leading-none ${featured ? 'text-white/55' : 'text-black/50'}`}>ou até 6x de {formatBRL(Math.ceil((kit.total * 100) / 6) / 100)} no cartão{kit.total >= 299 ? ' · frete grátis' : ''}</p>
           <div className="mt-3 flex items-stretch gap-1.5">
             <button type="button" onClick={addKitToCart} className="min-w-0 flex-1 rounded-full bg-[var(--accent)] px-3 py-2.5 text-xs font-black uppercase tracking-wide text-white transition hover:bg-black">
