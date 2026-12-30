@@ -7,6 +7,7 @@ import { ParentKitCard } from '@/components/parent-kit-card';
 import { ProductRail } from '@/components/product-rail';
 import { HowToBuild } from '@/components/how-to-build';
 import { BrandCarousel } from '@/components/brand-carousel';
+import { SecureSeal } from '@/components/secure-seal';
 import { bannerCriancas57, bannerCriancas811, bannerFamilia, bannerHomemShape, bannerMulherSkate, bannerRodas, bannerTenis, bannerVestuario } from '@/components/banner-images';
 import { getProductPrice, products } from '@/data/catalog';
 import type { Product } from '@/data/catalog-schema';
@@ -182,6 +183,7 @@ export default function Home() {
   return (
     <>
       <HomeCarousel slides={slides} />
+      <div className="container-ollits flex justify-center pt-4"><SecureSeal /></div>
 
       <section aria-label="Benefícios da Ollits" className="border-b border-black/10 bg-white">
         <div className="container-ollits grid grid-cols-2 gap-x-4 gap-y-3 py-4 sm:grid-cols-3 lg:grid-cols-6">
