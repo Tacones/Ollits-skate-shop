@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { bannerAdultoPecas, bannerHomemShape, bannerJovemProtecao, bannerLongboard, bannerMulherSkate, bannerRodas, bannerTenis, bannerVestuario } from './banner-images';
+import { bannerAdultoPecas, bannerCriancas12, bannerFeminino, bannerCriancas57, bannerCriancas811, bannerHomemShape, bannerJovemProtecao, bannerLongboard, bannerMulherSkate, bannerPrimeiroSkate, bannerRodas, bannerTenis, bannerVestuario } from './banner-images';
 
 // Banner com pessoa segurando produto da categoria (grupos por categoria-mãe
 // para subcategorias pequenas) + boas-vindas leves logo abaixo da imagem.
@@ -34,13 +34,14 @@ const bannerByLabel: Record<string, { image: string; welcome: string }> = {
   Cuecas: { image: bannerVestuario, welcome: 'Bem-vindo às cuecas boxer: conforto para o dia todo.' },
   Skate: { image: bannerMulherSkate, welcome: 'Bem-vindo ao skate: completos, peças e proteção num só lugar.' },
   'A loja': { image: bannerMulherSkate, welcome: 'Bem-vindo à Ollits: completos, peças, proteção, tênis e vestuário num só lugar.' },
-  'Primeiro skate': { image: bannerJovemProtecao, welcome: 'Bem-vindo ao primeiro skate: tamanho certo por idade, montado e com proteção.' },
-  '5 a 7 anos': { image: bannerJovemProtecao, welcome: 'Bem-vindo! Skates no tamanho certo para 5 a 7 anos, montados e prontos para andar.' },
-  '8 a 11 anos': { image: bannerMulherSkate, welcome: 'Bem-vindo! Skates no tamanho certo para 8 a 11 anos, montados e prontos para andar.' },
-  '12 anos ou mais': { image: bannerHomemShape, welcome: 'Bem-vindo! Skates para 12 anos ou mais, do primeiro rolê à evolução nas manobras.' },
+  'Primeiro skate': { image: bannerPrimeiroSkate, welcome: 'Bem-vindo ao primeiro skate: tamanho certo por idade, montado e com proteção.' },
+  '5 a 7 anos': { image: bannerCriancas57, welcome: 'Bem-vindo! Skates no tamanho certo para 5 a 7 anos, montados e prontos para andar.' },
+  '8 a 11 anos': { image: bannerCriancas811, welcome: 'Bem-vindo! Skates no tamanho certo para 8 a 11 anos, montados e prontos para andar.' },
+  '12 anos ou mais': { image: bannerCriancas12, welcome: 'Bem-vindo! Skates para 12 anos ou mais, do primeiro rolê à evolução nas manobras.' },
   'Monte seu skate': { image: bannerAdultoPecas, welcome: 'Bem-vindo ao monte seu skate: escolha peça por peça e a gente monta para você.' },
   'Guia de tamanho': { image: bannerJovemProtecao, welcome: 'Bem-vindo ao guia de tamanho: idade e altura viram o skate certo, sem jargão.' },
-  Kits: { image: bannerJovemProtecao, welcome: 'Bem-vindo aos kits: skate, capacete e proteção juntos, sem faltar nada.' },
+  Feminino: { image: bannerFeminino, welcome: 'Bem-vinda ao feminino: tênis, roupas e acessórios para o seu rolê, do seu jeito.' },
+  Kits: { image: bannerCriancas57, welcome: 'Bem-vindo aos kits: skate, capacete e proteção juntos, sem faltar nada.' },
 };
 
 // Padrão único Ollits: banner comprido horizontal, pessoa com produto,

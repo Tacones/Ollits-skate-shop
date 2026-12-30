@@ -6,7 +6,7 @@ import { HomeCarousel, type HomeSlide } from '@/components/home-carousel';
 import { ParentKitCard } from '@/components/parent-kit-card';
 import { ProductRail } from '@/components/product-rail';
 import { HowToBuild } from '@/components/how-to-build';
-import { bannerHomemShape, bannerJovemProtecao, bannerLongboard, bannerMulherSkate, bannerRodas, bannerTenis, bannerVestuario } from '@/components/banner-images';
+import { bannerCriancas57, bannerCriancas811, bannerHomemShape, bannerLongboard, bannerMulherSkate, bannerRodas, bannerTenis, bannerVestuario } from '@/components/banner-images';
 import { getProductPrice, products } from '@/data/catalog';
 import type { Product } from '@/data/catalog-schema';
 import { ageBands, builderPresets, formatBRL, parentKits } from '@/lib/parents';
@@ -66,21 +66,32 @@ const slides: HomeSlide[] = [
 // Nenhum produto se repete na home: cada seção reserva o que já mostrou
 // (kits, destaques, promoções, vitrines e tiles de categoria).
 const usedOnHome = new Set<string>(kits.flatMap((kit) => kit.items.map((item) => item.id)));
+const usedNamesOnHome = new Set<string>();
+const usedImagesOnHome = new Set<string>();
+const normName = (name: string) => name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+function reserveOnHome(product: Product) {
+  usedOnHome.add(product.id);
+  usedNamesOnHome.add(normName(product.name));
+  if (product.images[0]) usedImagesOnHome.add(product.images[0].src);
+}
+const freshOnHome = (product: Product) =>
+  !usedOnHome.has(product.id) && !usedNamesOnHome.has(normName(product.name)) &&
+  !(product.images[0] && usedImagesOnHome.has(product.images[0].src));
 
 function pickOne(filter: (product: Product) => boolean) {
   const candidates = products
-    .filter((product) => product.available && product.images[0] && !usedOnHome.has(product.id) && filter(product))
+    .filter((product) => product.available && product.images[0] && freshOnHome(product) && filter(product))
     .sort((a, b) => getProductPrice(a) - getProductPrice(b));
   const pick = candidates[Math.min(candidates.length - 1, Math.floor(candidates.length * 0.35))];
-  if (pick) usedOnHome.add(pick.id);
+  if (pick) reserveOnHome(pick);
   return pick;
 }
 function pickMany(filter: (product: Product) => boolean, limit = 4, sort?: (a: Product, b: Product) => number) {
   const picks = products
-    .filter((product) => product.available && product.images[0] && !usedOnHome.has(product.id) && filter(product))
+    .filter((product) => product.available && product.images[0] && freshOnHome(product) && filter(product))
     .sort(sort ?? ((a, b) => getProductPrice(a) - getProductPrice(b)))
     .slice(0, limit);
-  picks.forEach((product) => usedOnHome.add(product.id));
+  picks.forEach(reserveOnHome);
   return picks;
 }
 const byName = (pattern: RegExp) => (product: Product) => pattern.test(product.name);
@@ -220,7 +231,7 @@ export default function Home() {
       <section id="kits" className="container-ollits scroll-mt-24 py-6 md:py-10" aria-labelledby="kits-title">
         <div className="mb-5">
           <div className="relative aspect-[21/9] overflow-hidden rounded-3xl sm:aspect-[3/1]">
-            <ResilientImage src={bannerJovemProtecao} alt="Jovem com capacete e proteções segurando o kit de skate" fill sizes="(max-width:768px) 100vw, 1200px" quality={90} className="object-cover object-center" />
+            <ResilientImage src={bannerCriancas811} alt="Duas crianças de capacete e proteções com skates" fill sizes="(max-width:768px) 100vw, 1200px" quality={90} className="object-cover object-center" />
           </div>
           <p className="eyebrow mt-4 text-[var(--accent)]">Kits fechados, preço fechado</p>
           <h2 id="kits-title" className="display mt-1.5 text-3xl uppercase leading-[.9] sm:text-4xl">Bem-vindo aos kits</h2>
@@ -256,8 +267,8 @@ export default function Home() {
         text="Antes da primeira manobra, proteção: capacete e kit de joelheira/cotoveleira no tamanho da criança."
         href="/loja?para=seguranca"
         linkLabel="Ver proteção"
-        image={bannerJovemProtecao}
-        imageAlt="Jovem skatista segurando capacete e proteções"
+        image={bannerCriancas57}
+        imageAlt="Duas crianças pequenas de capacete e proteções com skates infantis"
         items={protectionPicks}
       />
 

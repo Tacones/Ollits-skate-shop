@@ -138,6 +138,8 @@ function pricedKit(items: Product[], withSafeKitDiscount = false) {
 export function parentKits(): ParentKit[] {
   const completes = completeSkates();
   const first = completes.find((p) => /infantil|iniciante/i.test(p.name)) ?? completes[0];
+  // Primeiro Rolê usa outro completo: nenhum skate igual repetido entre kits.
+  const firstRole = completes.find((p) => p.id !== first?.id && /infantil|iniciante/i.test(p.name) && p.images[0]?.src !== first?.images[0]?.src) ?? first;
   const helmet = helmets().find((p) => /infantil/i.test(p.name)) ?? helmets()[0];
   const protection = protectionKits().find((p) => /infantil/i.test(p.name)) ?? protectionKits()[0];
   // Evolução: completo um degrau acima da entrada, sem estourar o orçamento
@@ -148,14 +150,14 @@ export function parentKits(): ParentKit[] {
   const teenHelmet = helmets().find((p) => !/infantil/i.test(p.name)) ?? helmet;
 
   const kits: ParentKit[] = [];
-  if (first) {
+  if (firstRole) {
     kits.push({
       slug: 'primeiro-role',
       name: 'Primeiro Rolê',
       tagline: 'O skate completo para começar sem montar nada.',
       forWho: 'Para quem vai andar pela primeira vez e quer abrir a caixa e sair andando.',
-      items: [first],
-      ...pricedKit([first]),
+      items: [firstRole],
+      ...pricedKit([firstRole]),
     });
   }
   if (first && (helmet || protection)) {
