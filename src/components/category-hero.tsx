@@ -1,6 +1,5 @@
-import { products } from '@/data/catalog';
 import Image from 'next/image';
-import { ResilientImage } from './resilient-image';
+import { bannerAdultoPecas, bannerHomemShape, bannerJovemProtecao, bannerLongboard, bannerMulherSkate, bannerRodas, bannerTenis, bannerVestuario } from './banner-images';
 
 export type CategoryHeroCategory = 'Shapes' | 'Skate Completo' | 'Trucks' | 'Rodas' | 'Rolamentos' | 'Acessórios' | 'Vestuário' | 'Tênis' | 'Longboard';
 
@@ -12,9 +11,30 @@ type CategoryHeroProps = {
   detail: string;
 };
 
-export function CategoryHero({ category, eyebrow, title, description, detail }: CategoryHeroProps) {
-  const product = products.find((item) => item.available && item.images[0] && (category === 'Shapes' ? item.category.startsWith('Shape') : item.category === category));
-  const image = product?.images[0];
+// Mesmo padrão dos banners de categoria: pessoa segurando o produto,
+// imagem preenchendo sem moldura, título leve logo abaixo.
+const bannerByCategory: Record<CategoryHeroCategory, string> = {
+  Shapes: bannerHomemShape,
+  'Skate Completo': bannerMulherSkate,
+  Trucks: bannerAdultoPecas,
+  Rodas: bannerRodas,
+  Rolamentos: bannerRodas,
+  Acessórios: bannerJovemProtecao,
+  Vestuário: bannerVestuario,
+  Tênis: bannerTenis,
+  Longboard: bannerLongboard,
+};
 
-  return <section className="category-hero mb-10 overflow-hidden border border-black bg-white md:mb-14"><div className="grid md:grid-cols-[.9fr_1.1fr]"><div className="category-hero-copy flex flex-col justify-between bg-[#242321] p-7 text-white md:p-10"><div><p className="eyebrow text-[var(--acid)]">{eyebrow}</p><div className="category-hero-title-row"><Image src="/ollits-skater.png" alt="" width={44} height={48} className="category-hero-skater" aria-hidden="true" /><h1 className="display text-6xl uppercase leading-[.76] sm:text-7xl md:text-8xl">{title}</h1></div><p className="mt-6 max-w-md text-sm leading-relaxed text-white/70">{description}</p></div><p className="mt-8 border-t border-white/20 pt-4 text-[10px] font-black uppercase tracking-[.12em] text-white/60">{detail}</p></div><div className="category-hero-visual relative min-h-[245px] bg-white md:min-h-[365px]">{image ? <ResilientImage src={image.src} alt={image.alt || `${title} Ollits Skate Shop`} fill sizes="(max-width:768px) 100vw,55vw" className="category-hero-image object-contain p-8 mix-blend-multiply md:p-14" /> : <div className="flex h-full items-center justify-center p-10 text-center text-xs font-black uppercase tracking-widest text-black/45">Curadoria Ollits<br/>{title}</div>}<span className="absolute bottom-4 right-5 text-[9px] font-black uppercase tracking-widest text-black/45">Ollits / {title}</span></div></div></section>;
+export function CategoryHero({ category, eyebrow, title, description, detail }: CategoryHeroProps) {
+  return (
+    <section className="mb-8 md:mb-10">
+      <div className="relative aspect-[21/9] overflow-hidden rounded-3xl sm:aspect-[3/1]">
+        <Image src={bannerByCategory[category]} alt={`Pessoa com produto de ${category} na Ollits`} fill sizes="(max-width:768px) 100vw, 1200px" quality={90} className="object-cover" priority />
+      </div>
+      <p className="eyebrow mt-4 text-[var(--accent)]">{eyebrow}</p>
+      <h1 className="display mt-1.5 text-4xl uppercase leading-[.9] sm:text-5xl">{title}</h1>
+      <p className="mt-2 max-w-xl text-sm leading-relaxed text-black/60">{description}</p>
+      <p className="mt-2 text-[10px] font-black uppercase tracking-[.12em] text-black/45">{detail}</p>
+    </section>
+  );
 }
