@@ -16,7 +16,7 @@ export function ProductCard({ product, badge }: { product: Product; badge?: stri
   const [added, setAdded] = useState(false);
   const price = productPrice(product);
   const image = product.images[0];
-  const displayBrand = product.brand || product.category;
+  const displayBrand = product.brand;
   const installment = Math.ceil((price * 100) / 6) / 100;
 
   function addToCart() {
@@ -30,7 +30,7 @@ export function ProductCard({ product, badge }: { product: Product; badge?: stri
       <Link href={`/produto/${product.id}`} className="block">
         <div className="product-card-stage relative flex aspect-square items-center justify-center overflow-hidden bg-white">
           {image ? (
-            <ResilientImage src={image.src} alt={image.alt || product.name} fill sizes="(max-width:640px) 72vw, (max-width:1024px) 42vw, 320px" quality={90} className="product-card-image object-contain p-4 sm:p-5" />
+            <ResilientImage src={image.src} alt={image.alt || product.name} fill sizes="(max-width:640px) 72vw, (max-width:1024px) 42vw, 320px" quality={90} className="product-card-image object-contain" />
           ) : (
             <div className="px-6 text-center text-[10px] font-bold uppercase tracking-widest text-black/40">Imagem indisponível</div>
           )}
@@ -41,7 +41,7 @@ export function ProductCard({ product, badge }: { product: Product; badge?: stri
           ) : null}
         </div>
         <div className="p-4">
-          <BrandMark brand={displayBrand} />
+          {displayBrand ? <BrandMark brand={displayBrand} /> : null}
           <h3 className="product-name mt-2 min-h-10">{product.name}</h3>
           {product.promotionalPrice !== undefined ? <p className="mt-3 text-xs text-black/40 line-through">de {formatBRL(product.price)}</p> : null}
           <p className="mt-1 text-lg font-black leading-tight">{formatBRL(price)} <span className="text-xs font-bold text-black/50">no Pix</span></p>
