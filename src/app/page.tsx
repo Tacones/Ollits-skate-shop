@@ -132,15 +132,15 @@ function Showcase({ eyebrow, title, text, href, linkLabel, image, imageAlt, tone
 }) {
   const banner = tone === 'dark' ? 'bg-[#171614] text-white' : tone === 'red' ? 'bg-[var(--accent)] text-white' : 'bg-[#eeece6] text-black';
   return (
-    <section className="container-ollits scroll-mt-16 py-8 md:py-12" aria-label={title}>
+    <section className="container-ollits scroll-mt-16 py-6 md:py-10" aria-label={title}>
       <div className={`mb-5 grid overflow-hidden rounded-3xl md:grid-cols-[1.2fr_.8fr] ${banner}`}>
-        <div className="p-6 md:p-9">
+        <div className="p-5 md:p-7">
           <p className="eyebrow opacity-60">{eyebrow}</p>
-          <h2 className="display mt-2 pt-1 text-4xl uppercase leading-[.95] sm:text-5xl">{title}</h2>
+          <h2 className="display mt-1.5 pt-1 text-3xl uppercase leading-[.95] sm:text-4xl">{title}</h2>
           <p className="mt-3 max-w-md text-sm leading-relaxed opacity-75">{text}</p>
           <Link href={href} className={tone === 'light' ? 'btn-dark mt-5' : 'btn-light mt-5'}>{linkLabel} →</Link>
         </div>
-        <div className="relative min-h-[180px] md:min-h-[240px]">
+        <div className="relative min-h-[130px] md:min-h-[190px]">
           {image ? <ResilientImage src={image} alt={imageAlt} fill sizes="(max-width:768px) 100vw, 40vw" className="object-contain mix-blend-multiply" /> : null}
         </div>
       </div>
@@ -153,10 +153,10 @@ function Showcase({ eyebrow, title, text, href, linkLabel, image, imageAlt, tone
 
 function SectionTitle({ eyebrow, title, href, linkLabel }: { eyebrow: string; title: string; href?: string; linkLabel?: string }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
       <div>
         <p className="eyebrow text-[var(--accent)]">{eyebrow}</p>
-        <h2 className="display mt-2 text-4xl uppercase leading-[.85] sm:text-5xl md:text-6xl">{title}</h2>
+        <h2 className="display mt-1.5 text-3xl uppercase leading-[.85] sm:text-4xl">{title}</h2>
       </div>
       {href && linkLabel ? <Link href={href} className="text-[10px] font-black uppercase underline underline-offset-4">{linkLabel} ↗</Link> : null}
     </div>
@@ -185,12 +185,12 @@ export default function Home() {
         <ProductRail eyebrow={topPromo ? `Até ${topPromo.discountPercent}% OFF em itens selecionados` : 'Preço menor, mesmo rolê'} title="Promoções" href="/loja" linkLabel="Ver ofertas" items={promoPicks} dark />
       </div>
 
-      <section id="comece-aqui" className="scroll-mt-40 border-y border-black/10 bg-[#242321] py-8 text-white md:py-12" aria-labelledby="idade-title">
+      <section id="comece-aqui" className="scroll-mt-40 border-y border-black/10 bg-[#242321] py-6 text-white md:py-10" aria-labelledby="idade-title">
         <div className="container-ollits">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="eyebrow text-white/60">Comece aqui · primeiro skate sem errar o tamanho</p>
-              <h2 id="idade-title" className="display mt-2 text-4xl uppercase leading-[.85] sm:text-5xl md:text-6xl">Escolha pela idade</h2>
+              <h2 id="idade-title" className="display mt-1.5 text-3xl uppercase leading-[.85] sm:text-4xl">Escolha pela idade</h2>
             </div>
             <Link href="/guia" className="text-[10px] font-black uppercase underline underline-offset-4">Guia de tamanho ↗</Link>
           </div>
@@ -214,20 +214,23 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="kits" className="container-ollits scroll-mt-24 py-10 md:py-14" aria-labelledby="kits-title">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="eyebrow text-[var(--accent)]">Kits fechados, preço fechado</p>
-            <h2 id="kits-title" className="display mt-2 text-4xl uppercase leading-[.85] sm:text-5xl md:text-6xl">Compre sem errar</h2>
+      <section id="kits" className="container-ollits scroll-mt-24 py-6 md:py-10" aria-labelledby="kits-title">
+        <div className="relative mb-4 overflow-hidden rounded-3xl bg-[#171614] text-white">
+          <div className="relative h-36 sm:h-44 md:h-52">
+            <ResilientImage src={bannerJovemProtecao} alt="Jovem com capacete e proteções segurando o kit de skate" fill sizes="(max-width:768px) 100vw, 1200px" className="object-cover object-center" />
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-black/60">Três kits com produtos reais da loja. Sem adivinhar peça e sem faltar nada para começar.</p>
+          <div className="p-5 md:p-6">
+            <p className="eyebrow text-white/60">Kits fechados, preço fechado</p>
+            <h2 id="kits-title" className="display mt-1.5 text-3xl uppercase leading-[.85] sm:text-4xl">Bem-vindo aos kits</h2>
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-white/70">Skate, capacete e proteção juntos, sem adivinhar peça e sem faltar nada para começar.</p>
+          </div>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {kits.map((kit) => <ParentKitCard key={kit.slug} kit={kit} featured={kit.slug === 'kit-seguro'} />)}
         </div>
       </section>
 
-      <section className="container-ollits py-8 md:py-12" aria-labelledby="categorias-title">
+      <section className="container-ollits py-6 md:py-10" aria-labelledby="categorias-title">
         <SectionTitle eyebrow="Navegue por categoria" title="Categorias" href="/loja" linkLabel="Ver tudo" />
         <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-6">
           {categories.map((category) => (
@@ -291,15 +294,15 @@ export default function Home() {
 
       <section className="container-ollits pb-10 md:pb-14">
         <div className="grid gap-3 md:grid-cols-2">
-          <Link href="/guia" className="group bg-[#242321] p-6 text-white transition hover:bg-black md:p-8">
+          <Link href="/guia" className="group bg-[#242321] p-5 text-white transition hover:bg-black md:p-6">
             <p className="eyebrow text-white/55">Guia para pais</p>
-            <h2 className="display mt-3 text-4xl uppercase leading-[.85] sm:text-5xl">Qual tamanho<br />comprar?</h2>
+            <h2 className="display mt-2 text-3xl uppercase leading-[.85] sm:text-4xl">Qual tamanho comprar?</h2>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">Idade, altura e número do pé viram tamanho de shape, truck e roda — em linguagem simples.</p>
             <span className="btn-light mt-5">Abrir o guia ↗</span>
           </Link>
-          <Link href="/noticias" className="group bg-[var(--accent)] p-6 text-white transition hover:bg-black md:p-8">
+          <Link href="/noticias" className="group bg-[var(--accent)] p-5 text-white transition hover:bg-black md:p-6">
             <p className="eyebrow text-white/65">Cultura e notícias</p>
-            <h2 className="display mt-3 text-4xl uppercase leading-[.85] sm:text-5xl">O skate em<br />movimento</h2>
+            <h2 className="display mt-2 text-3xl uppercase leading-[.85] sm:text-4xl">O skate em movimento</h2>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/75">Atletas, campeonatos, estilo e histórias da cena, com redação própria e fonte indicada.</p>
             <span className="btn-light mt-5">Ler notícias ↗</span>
           </Link>
