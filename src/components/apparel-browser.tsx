@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import Image from 'next/image';
 import { ProductCard } from '@/components/product-card';
+import { PageBanner } from '@/components/category-banner';
+import { bannerVestuario } from '@/components/banner-images';
 import { matchesCategoryLabel, products } from '@/data/catalog';
 
 type Audience = 'Todos' | 'Masculino' | 'Feminino' | 'Infantil' | 'Unissex';
@@ -95,16 +96,7 @@ export function ApparelBrowser() {
   }, [apparelProducts, audience, brand, garment, query, sort]);
 
   return <section aria-label="Catálogo de vestuário">
-    <section className="category-hero mb-10 overflow-hidden border border-black bg-white md:mb-14">
-      <div className="relative min-h-[360px] overflow-hidden bg-[#242321] md:min-h-[450px]">
-        <Image src={info.image} alt={`Editorial Ollits — ${audience}`} fill sizes="(max-width: 768px) 100vw, 1200px" className="object-cover opacity-75" priority={audience === 'Todos'} />
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/60 to-black/10" />
-        <div className="relative z-10 flex min-h-[360px] max-w-2xl flex-col justify-between p-7 text-white md:min-h-[450px] md:p-12">
-          <div><p className="eyebrow text-[var(--acid)]">{info.eyebrow}</p><h1 className="display mt-4 text-6xl uppercase leading-[.76] sm:text-7xl md:text-9xl">{info.title}</h1><p className="mt-6 max-w-lg text-sm leading-relaxed text-white/75">{info.description}</p></div>
-          <p className="mt-8 border-t border-white/25 pt-4 text-[10px] font-black uppercase tracking-[.12em] text-white/65">{info.detail} / Ollits Skate Shop</p>
-        </div>
-      </div>
-    </section>
+    <PageBanner image={bannerVestuario} title={info.title.replace(/\.$/, '')} welcome={info.description} alt="Pessoa vestindo peça de vestuário de skate na Ollits" />
 
     <div className="mb-8 border-y border-black py-5"><p className="mb-3 text-[10px] font-black uppercase tracking-widest text-[var(--accent)]">Escolha seu caminho</p><div className="flex gap-2 overflow-x-auto pb-1">{audiences.map((item) => <button key={item} type="button" onClick={() => updateSelection(item)} className={`shrink-0 border border-black px-4 py-3 text-[10px] font-black uppercase transition ${audience === item ? 'bg-[var(--accent)] text-white' : 'bg-white hover:bg-black hover:text-white'}`} aria-pressed={audience === item}>{item}</button>)}</div></div>
 

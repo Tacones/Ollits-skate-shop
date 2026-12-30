@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ageBands } from '@/lib/parents';
+import { CategoryBanner } from '@/components/category-banner';
 import { whatsappUrl } from '@/lib/whatsapp';
 
 export const metadata: Metadata = {
@@ -19,10 +20,9 @@ const faq = [
 
 export default function GuiaPage() {
   return (
-    <div className="container-ollits py-12 md:py-20">
-      <p className="eyebrow text-[var(--accent)]">Guia para pais e mães</p>
-      <h1 className="display mt-3 max-w-3xl text-5xl uppercase leading-[.85] md:text-7xl">Qual tamanho de skate para meu filho?</h1>
-      <p className="mt-5 max-w-2xl text-base leading-relaxed text-black/65">
+    <div className="container-ollits py-8 md:py-12">
+      <CategoryBanner label="Guia de tamanho" title="Qual tamanho de skate para meu filho?" />
+      <p className="max-w-2xl text-base leading-relaxed text-black/65">
         Sem jargão: o que manda é a <strong>altura</strong> da criança, depois a idade e o número do pé.
         Shape é a tábua do skate; a largura dela (em polegadas, o número tipo 8.0&quot;) é o tamanho que você escolhe.
       </p>

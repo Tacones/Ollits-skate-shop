@@ -6,16 +6,15 @@ import { HomeCarousel, type HomeSlide } from '@/components/home-carousel';
 import { ParentKitCard } from '@/components/parent-kit-card';
 import { ProductRail } from '@/components/product-rail';
 import { HowToBuild } from '@/components/how-to-build';
-import { bannerAdultoPecas, bannerHomemShape, bannerJovemProtecao, bannerMulherSkate, bannerRodas } from '@/components/banner-images';
-import { getProductPrice, products, productsByCategory, rotatingProductByCategory } from '@/data/catalog';
-import type { Product, ProductCategory } from '@/data/catalog-schema';
+import { bannerHomemShape, bannerJovemProtecao, bannerLongboard, bannerMulherSkate, bannerRodas, bannerTenis, bannerVestuario } from '@/components/banner-images';
+import { getProductPrice, products } from '@/data/catalog';
+import type { Product } from '@/data/catalog-schema';
 import { ageBands, builderPresets, formatBRL, parentKits } from '@/lib/parents';
 import { whatsappUrl } from '@/lib/whatsapp';
 
 const kits = parentKits();
 const safeKit = kits.find((kit) => kit.slug === 'kit-seguro') ?? kits[0];
 const builderPreset = builderPresets()[0];
-const complete = rotatingProductByCategory('Skate Completo');
 
 const slides: HomeSlide[] = [
   {
@@ -26,8 +25,8 @@ const slides: HomeSlide[] = [
       : 'Tamanho certo, montado e seguro — sem você precisar entender de skate.',
     cta: 'Ver kits para pais',
     href: '#kits',
-    image: bannerJovemProtecao,
-    imageAlt: 'Jovem skatista segurando capacete e proteções',
+    image: bannerLongboard,
+    imageAlt: 'Skatista segurando longboard',
     tone: 'dark',
   },
   {
@@ -38,8 +37,8 @@ const slides: HomeSlide[] = [
       : 'Peças compatíveis, lixa e parafusos inclusos, revisado antes do envio.',
     cta: 'Montar meu skate',
     href: '/monte-seu-skate',
-    image: bannerAdultoPecas,
-    imageAlt: 'Skatista segurando rodas e trucks do skate',
+    image: bannerHomemShape,
+    imageAlt: 'Skatista segurando shape de skate',
     tone: 'red',
   },
   {
@@ -48,8 +47,8 @@ const slides: HomeSlide[] = [
     text: 'Use o cupom na sacola e aproveite frete grátis em pedidos a partir de R$ 299, Pix e até 6x no cartão.',
     cta: 'Ver skates completos',
     href: '/loja?categoria=Skate%20Completo',
-    image: bannerMulherSkate,
-    imageAlt: 'Mulher skatista segurando skate completo e capacete',
+    image: bannerVestuario,
+    imageAlt: 'Pessoa vestindo camiseta e boné de skate',
     tone: 'light',
   },
   {
@@ -58,24 +57,70 @@ const slides: HomeSlide[] = [
     text: 'Pagamento rápido no Pix ou parcelado no cartão, com envio para todo o Brasil e rastreio do pedido.',
     cta: 'Ver promoções',
     href: '#promocoes',
-    image: bannerHomemShape,
-    imageAlt: 'Skatista segurando shape com arte vermelha',
+    image: bannerTenis,
+    imageAlt: 'Skatista segurando tênis de skate',
     tone: 'dark',
   },
 ];
 
+// Nenhum produto se repete na home: cada seção reserva o que já mostrou
+// (kits, destaques, promoções, vitrines e tiles de categoria).
+const usedOnHome = new Set<string>(kits.flatMap((kit) => kit.items.map((item) => item.id)));
+
+function pickOne(filter: (product: Product) => boolean) {
+  const candidates = products
+    .filter((product) => product.available && product.images[0] && !usedOnHome.has(product.id) && filter(product))
+    .sort((a, b) => getProductPrice(a) - getProductPrice(b));
+  const pick = candidates[Math.min(candidates.length - 1, Math.floor(candidates.length * 0.35))];
+  if (pick) usedOnHome.add(pick.id);
+  return pick;
+}
+function pickMany(filter: (product: Product) => boolean, limit = 4, sort?: (a: Product, b: Product) => number) {
+  const picks = products
+    .filter((product) => product.available && product.images[0] && !usedOnHome.has(product.id) && filter(product))
+    .sort(sort ?? ((a, b) => getProductPrice(a) - getProductPrice(b)))
+    .slice(0, limit);
+  picks.forEach((product) => usedOnHome.add(product.id));
+  return picks;
+}
+const byName = (pattern: RegExp) => (product: Product) => pattern.test(product.name);
+
+// Destaques = o que o cliente mais procura: tênis, camiseta/regata, shape,
+// truck, boné, skate completo, capacete e roda (produtos reais, preço real).
+const highlights = [
+  pickOne((product) => product.category === 'Tênis'),
+  pickOne(byName(/camiseta|regata/i)),
+  pickOne((product) => product.category.startsWith('Shape ')),
+  pickOne((product) => product.category === 'Trucks'),
+  pickOne(byName(/bon[eé]/i)),
+  pickOne((product) => product.category === 'Skate Completo'),
+  pickOne(byName(/capacete/i)),
+  pickOne((product) => product.category === 'Rodas'),
+].filter((product): product is Product => Boolean(product));
+
+const promoPicks = pickMany(
+  (product) => product.promotionalPrice !== undefined && Boolean(product.discountPercent),
+  12,
+  (a, b) => (b.discountPercent ?? 0) - (a.discountPercent ?? 0),
+);
+const topPromo = promoPicks[0];
+
+const protectionPicks = pickMany(byName(/capacete|kit prote/i));
+const completePicks = pickMany((product) => product.category === 'Skate Completo');
+const partsPicks = [
+  pickOne((product) => product.category.startsWith('Shape ')),
+  pickOne((product) => product.category === 'Trucks'),
+  pickOne((product) => product.category === 'Rodas'),
+  pickOne((product) => product.category === 'Rolamentos'),
+].filter((product): product is Product => Boolean(product));
+
 const categories: Array<{ name: string; label: string; href: string; product?: Product }> = [
-  { name: 'Completos', label: 'Pronto para andar', href: '/loja?categoria=Skate%20Completo', product: rotatingProductByCategory('Skate Completo') },
-  { name: 'Shapes', label: 'A tábua do skate', href: '/loja?categoria=Shapes', product: rotatingProductByCategory('Shapes') },
-  { name: 'Trucks', label: 'Controle e estabilidade', href: '/loja?categoria=Trucks', product: rotatingProductByCategory('Trucks') },
-  { name: 'Rodas', label: 'Velocidade e aderência', href: '/loja?categoria=Rodas', product: rotatingProductByCategory('Rodas') },
-  {
-    name: 'Proteção',
-    label: 'Capacete e proteções',
-    href: '/loja?categoria=Acess%C3%B3rios',
-    product: products.find((product) => product.available && product.images[0] && /capacete/i.test(product.name)),
-  },
-  { name: 'Tênis e roupas', label: 'Estilo para o rolê', href: '/tenis', product: rotatingProductByCategory('Tênis') },
+  { name: 'Completos', label: 'Pronto para andar', href: '/loja?categoria=Skate%20Completo', product: pickOne((product) => product.category === 'Skate Completo') },
+  { name: 'Shapes', label: 'A tábua do skate', href: '/loja?categoria=Shapes', product: pickOne((product) => product.category.startsWith('Shape ')) },
+  { name: 'Trucks', label: 'Controle e estabilidade', href: '/loja?categoria=Trucks', product: pickOne((product) => product.category === 'Trucks') },
+  { name: 'Rodas', label: 'Velocidade e aderência', href: '/loja?categoria=Rodas', product: pickOne((product) => product.category === 'Rodas') },
+  { name: 'Proteção', label: 'Capacete e proteções', href: '/loja?categoria=Equipamentos%20de%20Prote%C3%A7%C3%A3o', product: pickOne(byName(/capacete/i)) },
+  { name: 'Tênis e roupas', label: 'Estilo para o rolê', href: '/tenis', product: pickOne((product) => product.category === 'Tênis') },
 ];
 
 const benefits = [
@@ -86,57 +131,6 @@ const benefits = [
   ['Troca de tamanho', 'em até 7 dias'],
   ['WhatsApp humano', 'ajuda no tamanho'],
 ] as const;
-
-function highlightFrom(category: ProductCategory, used: Set<string>) {
-  const candidates = productsByCategory(category)
-    .filter((product) => product.available && product.images[0] && !used.has(product.id))
-    .sort((a, b) => getProductPrice(a) - getProductPrice(b));
-  // Nem o mais barato nem o mais caro: destaque com preço de família.
-  const pick = candidates[Math.min(candidates.length - 1, Math.floor(candidates.length * 0.35))];
-  if (pick) used.add(pick.id);
-  return pick;
-}
-
-const usedHighlights = new Set<string>(kits.flatMap((kit) => kit.items.map((item) => item.id)));
-const highlights = ([
-  'Skate Completo', 'Shapes', 'Trucks', 'Rodas', 'Tênis', 'Vestuário', 'Acessórios', 'Rolamentos',
-] as ProductCategory[])
-  .map((category) => highlightFrom(category, usedHighlights))
-  .filter((product): product is Product => Boolean(product));
-
-// Em alta nas buscas de pais: kit completo (skate + capacete + proteções),
-// skate infantil temático/colorido e capacete ajustável de cor forte.
-function trendScore(product: Product) {
-  const name = product.name.toLowerCase();
-  let score = 0;
-  if (/kit/.test(name)) score += 3;
-  if (/infantil|criança|kids/.test(name)) score += 3;
-  if (/aranha|dinossauro|tigre|colorid|rosa|azul|vermelho|amarelo/.test(name)) score += 2;
-  if (/capacete/.test(name)) score += 2;
-  if (/completo|montado/.test(name)) score += 1;
-  return score;
-}
-function pickProducts(filter: (product: Product) => boolean, limit = 4) {
-  return products
-    .filter((product) => product.available && product.images[0] && filter(product))
-    .sort((a, b) => trendScore(b) - trendScore(a) || getProductPrice(a) - getProductPrice(b))
-    .slice(0, limit);
-}
-const protectionPicks = pickProducts((product) => /capacete|kit prote/i.test(product.name));
-const completePicks = pickProducts((product) => product.category === 'Skate Completo');
-const partsPicks = [
-  highlightFrom('Shapes', usedHighlights),
-  highlightFrom('Trucks', usedHighlights),
-  highlightFrom('Rodas', usedHighlights),
-  highlightFrom('Rolamentos', usedHighlights),
-].filter((product): product is Product => Boolean(product));
-
-const promoPicks = products
-  .filter((product) => product.available && product.images[0] && product.promotionalPrice !== undefined && product.discountPercent)
-  .sort((a, b) => (b.discountPercent ?? 0) - (a.discountPercent ?? 0))
-  .slice(0, 12);
-const topPromo = promoPicks[0];
-
 
 function Showcase({ eyebrow, title, text, href, linkLabel, image, imageAlt, items }: {
   eyebrow: string; title: string; text: string; href: string; linkLabel: string;

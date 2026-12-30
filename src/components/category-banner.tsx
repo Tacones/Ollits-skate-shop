@@ -33,18 +33,31 @@ const bannerByLabel: Record<string, { image: string; welcome: string }> = {
   Cintos: { image: bannerVestuario, welcome: 'Bem-vindo aos cintos: ajuste firme para andar sem preocupação.' },
   Cuecas: { image: bannerVestuario, welcome: 'Bem-vindo às cuecas boxer: conforto para o dia todo.' },
   Skate: { image: bannerMulherSkate, welcome: 'Bem-vindo ao skate: completos, peças e proteção num só lugar.' },
+  'A loja': { image: bannerMulherSkate, welcome: 'Bem-vindo à Ollits: completos, peças, proteção, tênis e vestuário num só lugar.' },
+  'Primeiro skate': { image: bannerJovemProtecao, welcome: 'Bem-vindo ao primeiro skate: tamanho certo por idade, montado e com proteção.' },
+  '5 a 7 anos': { image: bannerJovemProtecao, welcome: 'Bem-vindo! Skates no tamanho certo para 5 a 7 anos, montados e prontos para andar.' },
+  '8 a 11 anos': { image: bannerMulherSkate, welcome: 'Bem-vindo! Skates no tamanho certo para 8 a 11 anos, montados e prontos para andar.' },
+  '12 anos ou mais': { image: bannerHomemShape, welcome: 'Bem-vindo! Skates para 12 anos ou mais, do primeiro rolê à evolução nas manobras.' },
+  'Monte seu skate': { image: bannerAdultoPecas, welcome: 'Bem-vindo ao monte seu skate: escolha peça por peça e a gente monta para você.' },
+  'Guia de tamanho': { image: bannerJovemProtecao, welcome: 'Bem-vindo ao guia de tamanho: idade e altura viram o skate certo, sem jargão.' },
+  Kits: { image: bannerJovemProtecao, welcome: 'Bem-vindo aos kits: skate, capacete e proteção juntos, sem faltar nada.' },
 };
 
-export function CategoryBanner({ label }: { label: string }) {
-  const banner = bannerByLabel[label];
-  if (!banner) return null;
+// Padrão único Ollits: banner comprido horizontal, pessoa com produto,
+// título leve logo abaixo da imagem e boas-vindas curtas.
+export function PageBanner({ image, title, welcome, alt }: { image: string; title: string; welcome: string; alt?: string }) {
   return (
     <div className="mb-6">
       <div className="relative aspect-[21/9] overflow-hidden rounded-3xl bg-[#e8e5dc] sm:aspect-[3/1]">
-        <Image src={banner.image} alt={`Pessoa com produto de ${label} na Ollits`} fill sizes="(max-width:768px) 100vw, 1200px" className="object-cover" priority />
+        <Image src={image} alt={alt ?? `Pessoa com produto de ${title} na Ollits`} fill sizes="(max-width:768px) 100vw, 1200px" className="object-cover" priority />
       </div>
-      <h1 className="display mt-4 text-4xl uppercase leading-[.9] sm:text-5xl">{label}</h1>
-      <p className="mt-2 max-w-xl text-sm leading-relaxed text-black/60">{banner.welcome}</p>
+      <h1 className="display mt-4 text-4xl uppercase leading-[.9] sm:text-5xl">{title}</h1>
+      <p className="mt-2 max-w-xl text-sm leading-relaxed text-black/60">{welcome}</p>
     </div>
   );
+}
+
+export function CategoryBanner({ label, title }: { label: string; title?: string }) {
+  const banner = bannerByLabel[label] ?? { image: bannerMulherSkate, welcome: `Bem-vindo a ${label}: produtos selecionados da Ollits para você.` };
+  return <PageBanner image={banner.image} title={title ?? label} welcome={banner.welcome} />;
 }
