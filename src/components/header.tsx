@@ -28,6 +28,17 @@ const helpLinks: Array<[string, string]> = [
   ['Guia de tamanho', '/guia'],
 ];
 
+function SkaterMark() {
+  return (
+    <svg className="cat-skater" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="13.5" cy="4" r="2" fill="currentColor" />
+      <path d="M12.5 6.5 9 11l3.5 2 1 4M9 11l-4 1.5M12.5 8l4-1.5M12.5 13l5 2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M4 20.5h16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="8" cy="22" r="1" fill="currentColor" /><circle cx="16" cy="22" r="1" fill="currentColor" />
+    </svg>
+  );
+}
+
 function SearchForm({ id, className = '' }: { id: string; className?: string }) {
   return (
     <form action="/loja" method="get" role="search" className={className}>
@@ -142,9 +153,9 @@ export function Header() {
                 key={label}
                 href={href}
                 aria-current={active ? 'page' : undefined}
-                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition hover:bg-black hover:text-white ${label === 'Feminino' ? 'bg-[var(--accent)] font-black text-white' : label === 'Masculino' ? 'bg-black font-black text-white' : active ? 'bg-black text-white' : 'text-black/75'}`}
+                className={`cat-link group whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition hover:bg-[var(--accent)] hover:text-white active:bg-[var(--accent)] active:text-white ${active ? 'bg-[var(--accent)] text-white' : 'text-black/75'}`}
               >
-                {label}
+                <SkaterMark />{label}
               </Link>
             );
           })}
@@ -154,19 +165,19 @@ export function Header() {
               type="button"
               aria-expanded={openGroup === group.label}
               onClick={() => setOpenGroup(openGroup === group.label ? null : group.label)}
-              className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-black transition hover:bg-black hover:text-white ${openGroup === group.label ? 'bg-[var(--accent)] text-white' : 'text-black'}`}
+              className={`cat-link group whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition hover:bg-[var(--accent)] hover:text-white active:bg-[var(--accent)] active:text-white ${openGroup === group.label ? 'bg-[var(--accent)] text-white' : 'text-black/75'}`}
             >
-              {group.label} <span aria-hidden>{openGroup === group.label ? '▴' : '▾'}</span>
+              <SkaterMark />{group.label} <span aria-hidden>{openGroup === group.label ? '▴' : '▾'}</span>
             </button>
           ))}
           {journeyLinks.slice(3).map(([label, href]) => (
-            <Link key={label} href={href} className="whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold text-black/75 transition hover:bg-black hover:text-white">
-              {label}
+            <Link key={label} href={href} className="cat-link group whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold text-black/75 transition hover:bg-[var(--accent)] hover:text-white active:bg-[var(--accent)] active:text-white">
+              <SkaterMark />{label}
             </Link>
           ))}
           {helpLinks.map(([label, href]) => (
-            <Link key={label} href={href} className="whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold text-black/75 transition hover:bg-black hover:text-white">
-              {label}
+            <Link key={label} href={href} className="cat-link group whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold text-black/75 transition hover:bg-[var(--accent)] hover:text-white active:bg-[var(--accent)] active:text-white">
+              <SkaterMark />{label}
             </Link>
           ))}
         </div>
@@ -191,23 +202,14 @@ export function Header() {
       {open && (
         <div className="border-t border-black/10 bg-white">
           <nav className="container-ollits grid py-2 lg:grid-cols-2 lg:gap-x-10" aria-label="Menu completo">
-            {/* Feminino e Masculino em destaque no topo do menu. */}
-            <div className="mt-2 grid grid-cols-2 gap-2 lg:col-span-2">
-              <Link href="/feminino" onClick={() => setOpen(false)} className="flex items-center justify-between rounded-2xl bg-[var(--accent)] px-4 py-4 text-base font-black text-white">
-                Feminino<span aria-hidden>→</span>
-              </Link>
-              <Link href="/masculino" onClick={() => setOpen(false)} className="flex items-center justify-between rounded-2xl bg-black px-4 py-4 text-base font-black text-white">
-                Masculino<span aria-hidden>→</span>
-              </Link>
-            </div>
-            {[...journeyLinks, ...helpLinks].filter(([label]) => label !== 'Feminino' && label !== 'Masculino').map(([label, href]) => (
+            {[...journeyLinks, ...helpLinks].map(([label, href]) => (
               <Link
                 key={label}
                 href={href}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between border-b border-black/10 py-3.5 text-sm font-bold"
+                className="cat-link group flex items-center justify-between border-b border-black/10 px-2 py-3.5 text-sm font-bold transition hover:bg-[var(--accent)] hover:text-white active:bg-[var(--accent)] active:text-white"
               >
-                {label}<span aria-hidden>→</span>
+                <span className="inline-flex items-center"><SkaterMark />{label}</span><span aria-hidden>→</span>
               </Link>
             ))}
             {categoryGroups.map((group) => (

@@ -59,3 +59,10 @@
 .brand-marquee:hover .brand-marquee-track { animation-play-state: paused; }
 @keyframes brand-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .brand-marquee-track { animation: none; } .brand-marquee { overflow-x: auto; } }
+
+/* Categorias: padrão igual para todas; vermelho só na interação/ativo,
+   com skatistinha dando um pulinho (ollie) ao passar/clicar. */
+.cat-skater { width:0; height:16px; flex:none; opacity:0; overflow:visible; transform:translateY(5px) rotate(-10deg); transition:width .18s ease,opacity .18s ease,margin .18s ease; }
+.cat-link:hover .cat-skater,.cat-link:focus-visible .cat-skater,.cat-link:active .cat-skater,.cat-link[aria-current="page"] .cat-skater { width:16px; margin-right:4px; opacity:1; animation:catSkaterJump .48s cubic-bezier(.2,.85,.3,1) both; }
+@keyframes catSkaterJump { 0% { transform:translateY(6px) rotate(-12deg); } 45% { transform:translateY(-7px) rotate(7deg); } 72% { transform:translateY(1px) rotate(-3deg); } 100% { transform:translateY(0) rotate(0deg); } }
+@media (prefers-reduced-motion:reduce) { .cat-skater { transition:none; } .cat-link:hover .cat-skater,.cat-link:focus-visible .cat-skater,.cat-link:active .cat-skater,.cat-link[aria-current="page"] .cat-skater { animation:none; transform:none; } }
