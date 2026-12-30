@@ -144,7 +144,7 @@ function Showcase({ eyebrow, title, text, href, linkLabel, image, imageAlt, tone
           {image ? <ResilientImage src={image} alt={imageAlt} fill sizes="(max-width:768px) 100vw, 40vw" className="object-contain mix-blend-multiply" /> : null}
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4 xl:grid-cols-5">
         {items.map((product) => <ProductCard key={product.id} product={product} />)}
       </div>
     </section>
