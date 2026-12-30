@@ -1,20 +1,20 @@
 import Image from 'next/image';
-import { bannerAdultoPecas, bannerCriancas12, bannerFeminino, bannerCriancas57, bannerCriancas811, bannerHomemShape, bannerJovemProtecao, bannerLongboard, bannerMulherSkate, bannerPrimeiroSkate, bannerRodas, bannerTenis, bannerVestuario } from './banner-images';
+import { bannerAdultoPecas, bannerCriancas12, bannerFeminino, bannerMasculino, bannerShapeDeck, bannerShapeMaple, bannerShapeMarfim, bannerCriancas57, bannerCriancas811, bannerHomemShape, bannerJovemProtecao, bannerLongboard, bannerMulherSkate, bannerPrimeiroSkate, bannerRodas, bannerTenis, bannerVestuario } from './banner-images';
 
 // Banner com pessoa segurando produto da categoria (grupos por categoria-mãe
 // para subcategorias pequenas) + boas-vindas leves logo abaixo da imagem.
 const bannerByLabel: Record<string, { image: string; welcome: string }> = {
   Longboard: { image: bannerLongboard, welcome: 'Bem-vindo aos longboards: só boards completos e shapes de longboard, sem mistura.' },
   'Skate Completo': { image: bannerMulherSkate, welcome: 'Bem-vindo aos skates completos: montados, revisados e prontos para andar.' },
-  Shapes: { image: bannerHomemShape, welcome: 'Bem-vindo aos shapes: escolha a largura certa para o seu tamanho.' },
-  'Shape Maple': { image: bannerHomemShape, welcome: 'Bem-vindo aos shapes maple: leveza e resposta para evoluir nas manobras.' },
-  'Marfim/Fiberglass': { image: bannerHomemShape, welcome: 'Bem-vindo aos shapes marfim e fiberglass: ótimo custo para começar e treinar.' },
+  Shapes: { image: bannerShapeDeck, welcome: 'Bem-vindo aos shapes: escolha a largura certa para o seu tamanho.' },
+  'Shape Maple': { image: bannerShapeMaple, welcome: 'Bem-vindo aos shapes maple: leveza e resposta para evoluir nas manobras.' },
+  'Marfim/Fiberglass': { image: bannerShapeMarfim, welcome: 'Bem-vindo aos shapes marfim e fiberglass: ótimo custo para começar e treinar.' },
   Trucks: { image: bannerAdultoPecas, welcome: 'Bem-vindo aos trucks: a medida certa deixa o skate estável e fácil de virar.' },
   Rodas: { image: bannerRodas, welcome: 'Bem-vindo às rodas: diâmetro e dureza mudam a velocidade e o conforto.' },
   Rolamentos: { image: bannerRodas, welcome: 'Bem-vindo aos rolamentos: rolagem lisa para o skate render mais.' },
   Acessórios: { image: bannerAdultoPecas, welcome: 'Bem-vindo às peças e acessórios: tudo para montar e cuidar do seu skate.' },
   Amortecedores: { image: bannerAdultoPecas, welcome: 'Bem-vindo aos amortecedores: ajuste a maciez da curva do seu skate.' },
-  Lixas: { image: bannerHomemShape, welcome: 'Bem-vindo às lixas: aderência para o pé não escorregar.' },
+  Lixas: { image: bannerAdultoPecas, welcome: 'Bem-vindo às lixas: aderência para o pé não escorregar.' },
   Parafusos: { image: bannerAdultoPecas, welcome: 'Bem-vindo aos parafusos: fixação firme do truck no shape.' },
   'Equipamentos de Proteção': { image: bannerJovemProtecao, welcome: 'Bem-vindo à proteção: capacete e kits para andar com segurança.' },
   Ferramentas: { image: bannerAdultoPecas, welcome: 'Bem-vindo às ferramentas: monte e ajuste seu skate em casa.' },
@@ -41,6 +41,7 @@ const bannerByLabel: Record<string, { image: string; welcome: string }> = {
   'Monte seu skate': { image: bannerAdultoPecas, welcome: 'Bem-vindo ao monte seu skate: escolha peça por peça e a gente monta para você.' },
   'Guia de tamanho': { image: bannerJovemProtecao, welcome: 'Bem-vindo ao guia de tamanho: idade e altura viram o skate certo, sem jargão.' },
   Feminino: { image: bannerFeminino, welcome: 'Bem-vinda ao feminino: tênis, roupas e acessórios para o seu rolê, do seu jeito.' },
+  Masculino: { image: bannerMasculino, welcome: 'Bem-vindo ao masculino: tênis, roupas e acessórios para a sessão e para a rua.' },
   Kits: { image: bannerCriancas57, welcome: 'Bem-vindo aos kits: skate, capacete e proteção juntos, sem faltar nada.' },
 };
 

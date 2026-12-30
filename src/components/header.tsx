@@ -16,6 +16,7 @@ import { categoryGroups } from '@/data/catalog-schema';
 const journeyLinks: Array<[string, string]> = [
   ['Primeiro skate', '/#comece-aqui'],
   ['Feminino', '/feminino'],
+  ['Masculino', '/masculino'],
   ['5 a 7 anos', '/primeiro-skate/5-a-7-anos'],
   ['8 a 11 anos', '/primeiro-skate/8-a-11-anos'],
   ['12 anos ou mais', '/primeiro-skate/12-anos-ou-mais'],
@@ -133,7 +134,7 @@ export function Header() {
           (logo + busca) não cobre títulos ao rolar a página. */}
       <nav aria-label="Categorias e ajuda para pais" className="sticky top-0 z-40 border-b border-black/10 bg-[#faf9f6] lg:static">
         <div className="container-ollits flex items-center gap-1 overflow-x-auto py-2 lg:justify-center">
-          {journeyLinks.slice(0, 2).map(([label, href]) => {
+          {journeyLinks.slice(0, 3).map(([label, href]) => {
             const base = href.split('?')[0].split('#')[0];
             const active = pathname === base && !href.includes('#') && !href.includes('?');
             return (
@@ -141,7 +142,7 @@ export function Header() {
                 key={label}
                 href={href}
                 aria-current={active ? 'page' : undefined}
-                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition hover:bg-black hover:text-white ${label === 'Feminino' ? 'bg-[var(--accent)] font-black text-white' : active ? 'bg-black text-white' : 'text-black/75'}`}
+                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition hover:bg-black hover:text-white ${label === 'Feminino' ? 'bg-[var(--accent)] font-black text-white' : label === 'Masculino' ? 'bg-black font-black text-white' : active ? 'bg-black text-white' : 'text-black/75'}`}
               >
                 {label}
               </Link>
@@ -158,7 +159,7 @@ export function Header() {
               {group.label} <span aria-hidden>{openGroup === group.label ? '▴' : '▾'}</span>
             </button>
           ))}
-          {journeyLinks.slice(2).map(([label, href]) => (
+          {journeyLinks.slice(3).map(([label, href]) => (
             <Link key={label} href={href} className="whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold text-black/75 transition hover:bg-black hover:text-white">
               {label}
             </Link>
@@ -190,15 +191,16 @@ export function Header() {
       {open && (
         <div className="border-t border-black/10 bg-white">
           <nav className="container-ollits grid py-2 lg:grid-cols-2 lg:gap-x-10" aria-label="Menu completo">
-            {/* Feminino em destaque no topo do menu, impossível não ver. */}
-            <Link
-              href="/feminino"
-              onClick={() => setOpen(false)}
-              className="mt-2 flex items-center justify-between rounded-2xl bg-[var(--accent)] px-4 py-4 text-base font-black text-white lg:col-span-2"
-            >
-              Feminino<span aria-hidden>→</span>
-            </Link>
-            {[...journeyLinks, ...helpLinks].filter(([label]) => label !== 'Feminino').map(([label, href]) => (
+            {/* Feminino e Masculino em destaque no topo do menu. */}
+            <div className="mt-2 grid grid-cols-2 gap-2 lg:col-span-2">
+              <Link href="/feminino" onClick={() => setOpen(false)} className="flex items-center justify-between rounded-2xl bg-[var(--accent)] px-4 py-4 text-base font-black text-white">
+                Feminino<span aria-hidden>→</span>
+              </Link>
+              <Link href="/masculino" onClick={() => setOpen(false)} className="flex items-center justify-between rounded-2xl bg-black px-4 py-4 text-base font-black text-white">
+                Masculino<span aria-hidden>→</span>
+              </Link>
+            </div>
+            {[...journeyLinks, ...helpLinks].filter(([label]) => label !== 'Feminino' && label !== 'Masculino').map(([label, href]) => (
               <Link
                 key={label}
                 href={href}
