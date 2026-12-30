@@ -6,6 +6,7 @@ import { HomeCarousel, type HomeSlide } from '@/components/home-carousel';
 import { ParentKitCard } from '@/components/parent-kit-card';
 import { ProductRail } from '@/components/product-rail';
 import { HowToBuild } from '@/components/how-to-build';
+import { BrandCarousel } from '@/components/brand-carousel';
 import { bannerCriancas57, bannerCriancas811, bannerFamilia, bannerHomemShape, bannerMulherSkate, bannerRodas, bannerTenis, bannerVestuario } from '@/components/banner-images';
 import { getProductPrice, products } from '@/data/catalog';
 import type { Product } from '@/data/catalog-schema';
@@ -198,6 +199,8 @@ export default function Home() {
       <div id="promocoes" className="scroll-mt-32">
         <ProductRail eyebrow={topPromo ? `Até ${topPromo.discountPercent}% OFF em itens selecionados` : 'Preço menor, mesmo rolê'} title="Promoções" href="/loja" linkLabel="Ver ofertas" items={promoPicks} dark />
       </div>
+
+      <BrandCarousel />
 
       <section id="comece-aqui" className="scroll-mt-40 border-y border-black/10 bg-[#242321] py-6 text-white md:py-10" aria-labelledby="idade-title">
         <div className="container-ollits">
