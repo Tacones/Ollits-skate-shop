@@ -19,15 +19,15 @@ const builderPreset = builderPresets()[0];
 
 const slides: HomeSlide[] = [
   {
-    eyebrow: 'Para pais e mães · sem entender de skate',
-    title: 'O primeiro skate certo para seu filho',
+    eyebrow: 'Bem-vindo à Ollits · para pais e mães',
+    title: 'Movimento, confiança e família',
     text: safeKit
-      ? `${safeKit.name}: skate montado, capacete e proteções por ${formatBRL(safeKit.total)}, com frete grátis. Tamanho certo, sem adivinhar peça.`
-      : 'Tamanho certo, montado e seguro — sem você precisar entender de skate.',
+      ? `O esporte ajuda seu filho a crescer ativo e confiante, no ritmo dele e com segurança. ${safeKit.name} por ${formatBRL(safeKit.total)}, com frete grátis.`
+      : 'O esporte ajuda seu filho a crescer ativo e confiante, no ritmo dele e com segurança.',
     cta: 'Ver kits para pais',
     href: '#kits',
     image: bannerFamilia,
-    imageAlt: 'Família ajudando criança de capacete e proteções com skate completo',
+    imageAlt: 'Menino de capacete e proteções segurando skate completo colorido, com mãe e pai ao lado',
     tone: 'dark',
   },
   {
