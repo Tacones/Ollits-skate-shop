@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { useCart } from '@/components/cart-provider';
 import { CartIcon } from '@/components/cart-icon';
+import { ollitsLogoSrc } from '@/components/logo-data';
 import { whatsappUrl } from '@/lib/whatsapp';
 import { categoryGroups } from '@/data/catalog-schema';
 
@@ -102,7 +103,7 @@ export function Header() {
 
         <Link href="/" aria-label="Ollits Skate Shop - início" className="justify-self-center">
           <Image
-            src="/ollits-logo.png"
+            src={ollitsLogoSrc}
             alt="Ollits Skate Shop"
             width={500}
             height={308}
