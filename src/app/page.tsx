@@ -6,7 +6,7 @@ import { HomeCarousel, type HomeSlide } from '@/components/home-carousel';
 import { ParentKitCard } from '@/components/parent-kit-card';
 import { ProductRail } from '@/components/product-rail';
 import { HowToBuild } from '@/components/how-to-build';
-import { bannerAdultoPecas, bannerHomemShape, bannerJovemProtecao, bannerMulherSkate } from '@/components/banner-images';
+import { bannerAdultoPecas, bannerHomemShape, bannerJovemProtecao, bannerMulherSkate, bannerRodas } from '@/components/banner-images';
 import { getProductPrice, products, productsByCategory, rotatingProductByCategory } from '@/data/catalog';
 import type { Product, ProductCategory } from '@/data/catalog-schema';
 import { ageBands, builderPresets, formatBRL, parentKits } from '@/lib/parents';
@@ -104,10 +104,22 @@ const highlights = ([
   .map((category) => highlightFrom(category, usedHighlights))
   .filter((product): product is Product => Boolean(product));
 
+// Em alta nas buscas de pais: kit completo (skate + capacete + proteções),
+// skate infantil temático/colorido e capacete ajustável de cor forte.
+function trendScore(product: Product) {
+  const name = product.name.toLowerCase();
+  let score = 0;
+  if (/kit/.test(name)) score += 3;
+  if (/infantil|criança|kids/.test(name)) score += 3;
+  if (/aranha|dinossauro|tigre|colorid|rosa|azul|vermelho|amarelo/.test(name)) score += 2;
+  if (/capacete/.test(name)) score += 2;
+  if (/completo|montado/.test(name)) score += 1;
+  return score;
+}
 function pickProducts(filter: (product: Product) => boolean, limit = 4) {
   return products
     .filter((product) => product.available && product.images[0] && filter(product))
-    .sort((a, b) => getProductPrice(a) - getProductPrice(b))
+    .sort((a, b) => trendScore(b) - trendScore(a) || getProductPrice(a) - getProductPrice(b))
     .slice(0, limit);
 }
 const protectionPicks = pickProducts((product) => /capacete|kit prote/i.test(product.name));
@@ -126,23 +138,20 @@ const promoPicks = products
 const topPromo = promoPicks[0];
 
 
-function Showcase({ eyebrow, title, text, href, linkLabel, image, imageAlt, tone, items }: {
+function Showcase({ eyebrow, title, text, href, linkLabel, image, imageAlt, items }: {
   eyebrow: string; title: string; text: string; href: string; linkLabel: string;
-  image?: string; imageAlt: string; tone: 'dark' | 'red' | 'light'; items: Product[];
+  image: string; imageAlt: string; items: Product[];
 }) {
-  const banner = tone === 'dark' ? 'bg-[#171614] text-white' : tone === 'red' ? 'bg-[var(--accent)] text-white' : 'bg-[#eeece6] text-black';
   return (
     <section className="container-ollits scroll-mt-16 py-6 md:py-10" aria-label={title}>
-      <div className={`mb-5 grid overflow-hidden rounded-3xl md:grid-cols-[1.2fr_.8fr] ${banner}`}>
-        <div className="p-5 md:p-7">
-          <p className="eyebrow opacity-60">{eyebrow}</p>
-          <h2 className="display mt-1.5 pt-1 text-3xl uppercase leading-[.95] sm:text-4xl">{title}</h2>
-          <p className="mt-3 max-w-md text-sm leading-relaxed opacity-75">{text}</p>
-          <Link href={href} className={tone === 'light' ? 'btn-dark mt-5' : 'btn-light mt-5'}>{linkLabel} →</Link>
+      <div className="mb-5">
+        <div className="relative aspect-[21/9] overflow-hidden rounded-3xl sm:aspect-[3/1]">
+          <ResilientImage src={image} alt={imageAlt} fill sizes="(max-width:768px) 100vw, 1200px" quality={90} className="object-cover" />
         </div>
-        <div className="relative min-h-[130px] md:min-h-[190px]">
-          {image ? <ResilientImage src={image} alt={imageAlt} fill sizes="(max-width:768px) 100vw, 40vw" className="object-contain mix-blend-multiply" /> : null}
-        </div>
+        <p className="eyebrow mt-4 text-[var(--accent)]">{eyebrow}</p>
+        <h2 className="display mt-1.5 text-3xl uppercase leading-[.9] sm:text-4xl">{title}</h2>
+        <p className="mt-2 max-w-xl text-sm leading-relaxed text-black/60">{text}</p>
+        <Link href={href} className="btn-dark mt-4">{linkLabel} →</Link>
       </div>
       <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4 xl:grid-cols-5">
         {items.map((product) => <ProductCard key={product.id} product={product} />)}
@@ -215,15 +224,13 @@ export default function Home() {
       </section>
 
       <section id="kits" className="container-ollits scroll-mt-24 py-6 md:py-10" aria-labelledby="kits-title">
-        <div className="relative mb-4 overflow-hidden rounded-3xl bg-[#171614] text-white">
-          <div className="relative h-36 sm:h-44 md:h-52">
-            <ResilientImage src={bannerJovemProtecao} alt="Jovem com capacete e proteções segurando o kit de skate" fill sizes="(max-width:768px) 100vw, 1200px" className="object-cover object-center" />
+        <div className="mb-5">
+          <div className="relative aspect-[21/9] overflow-hidden rounded-3xl sm:aspect-[3/1]">
+            <ResilientImage src={bannerJovemProtecao} alt="Jovem com capacete e proteções segurando o kit de skate" fill sizes="(max-width:768px) 100vw, 1200px" quality={90} className="object-cover object-center" />
           </div>
-          <div className="p-5 md:p-6">
-            <p className="eyebrow text-white/60">Kits fechados, preço fechado</p>
-            <h2 id="kits-title" className="display mt-1.5 text-3xl uppercase leading-[.85] sm:text-4xl">Bem-vindo aos kits</h2>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-white/70">Skate, capacete e proteção juntos, sem adivinhar peça e sem faltar nada para começar.</p>
-          </div>
+          <p className="eyebrow mt-4 text-[var(--accent)]">Kits fechados, preço fechado</p>
+          <h2 id="kits-title" className="display mt-1.5 text-3xl uppercase leading-[.9] sm:text-4xl">Bem-vindo aos kits</h2>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-black/60">Skate, capacete e proteção juntos, sem adivinhar peça e sem faltar nada para começar.</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {kits.map((kit) => <ParentKitCard key={kit.slug} kit={kit} featured={kit.slug === 'kit-seguro'} />)}
@@ -255,9 +262,8 @@ export default function Home() {
         text="Antes da primeira manobra, proteção: capacete e kit de joelheira/cotoveleira no tamanho da criança."
         href="/loja?para=seguranca"
         linkLabel="Ver proteção"
-        image={protectionPicks[0]?.images[0]?.src}
-        imageAlt={protectionPicks[0]?.name ?? 'Proteção para skate'}
-        tone="red"
+        image={bannerJovemProtecao}
+        imageAlt="Jovem skatista segurando capacete e proteções"
         items={protectionPicks}
       />
 
@@ -268,9 +274,8 @@ export default function Home() {
           text="Montado, revisado e pronto para abrir a caixa e sair andando — sem escolher peça por peça."
           href="/loja?categoria=Skate%20Completo"
           linkLabel="Ver completos"
-          image={completePicks[0]?.images[0]?.src}
-          imageAlt={completePicks[0]?.name ?? 'Skate completo'}
-          tone="dark"
+          image={bannerMulherSkate}
+          imageAlt="Mulher skatista segurando skate completo e capacete"
           items={completePicks}
         />
       </div>
@@ -281,9 +286,8 @@ export default function Home() {
         text="Shape, truck, roda e rolamento com ajuda de compatibilidade no guia e no Monte seu Skate."
         href="/monte-seu-skate"
         linkLabel="Montar guiado"
-        image={partsPicks[0]?.images[0]?.src}
-        imageAlt={partsPicks[0]?.name ?? 'Peças de skate'}
-        tone="light"
+        image={bannerRodas}
+        imageAlt="Skatista segurando rodas de skate"
         items={partsPicks}
       />
 
