@@ -31,10 +31,10 @@ export function ProductRail({ eyebrow, title, href, linkLabel, items, dark = fal
         </div>
         <div
           ref={track}
-          className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4"
+          className="flex items-stretch snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4"
         >
           {items.map((product) => (
-            <div key={product.id} className="w-[46vw] max-w-[210px] shrink-0 snap-start sm:w-[30vw] lg:w-[calc(20%-13px)] lg:max-w-none">
+            <div key={product.id} className="flex w-[46vw] max-w-[210px] shrink-0 snap-start sm:w-[30vw] lg:w-[calc(20%-13px)] lg:max-w-none">
               <ProductCard product={product} />
             </div>
           ))}

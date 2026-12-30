@@ -27,8 +27,8 @@ export function ProductCard({ product, badge }: { product: Product; badge?: stri
   }
 
   return (
-    <article className="card-hover product-card-3d group flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white">
-      <Link href={`/produto/${product.id}`} className="block">
+    <article className="card-hover product-card-3d group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-white">
+      <Link href={`/produto/${product.id}`} className="flex flex-1 flex-col">
         <div className="product-card-stage relative flex aspect-square items-center justify-center overflow-hidden bg-white">
           {image ? (
             <ResilientImage src={image.src} alt={image.alt || product.name} fill sizes="(max-width:640px) 46vw, (max-width:1024px) 30vw, 240px" quality={90} className="product-card-image object-contain" />
@@ -39,20 +39,20 @@ export function ProductCard({ product, badge }: { product: Product; badge?: stri
             <span className="absolute left-3 top-3 rounded-full bg-[#171614] px-2 py-0.5 text-[10px] font-bold text-white">{badge}</span>
           ) : product.discountPercent ? (
             <span className="absolute left-3 top-3 rounded-full bg-[var(--accent)] px-2 py-0.5 text-[10px] font-bold text-white">{product.discountPercent}% OFF</span>
-          ) : null}
+          ) : <p className="mt-1.5 h-[11px]" aria-hidden="true" />}
         </div>
-        <div className="px-2.5 pb-1 pt-2">
-          {displayBrand ? <BrandMark brand={displayBrand} /> : null}
-          <h3 className="product-name mt-1 min-h-8 text-[13px]">{product.name}</h3>
-          {product.variants.length > 0 ? <p className="mt-0.5 truncate text-[10px] font-semibold text-black/50">{Array.from(new Set(product.variants.filter((v) => v.available).map((v) => v.value))).slice(0, 6).join(' · ')}{product.variants.length > 6 ? ' …' : ''}</p> : null}
-          {product.promotionalPrice !== undefined ? <p className="mt-1.5 text-[11px] leading-none text-black/40 line-through">de {formatBRL(product.price)}</p> : null}
+        <div className="flex flex-1 flex-col px-2.5 pb-1 pt-2">
+          <div className="flex h-4 items-center">{displayBrand ? <BrandMark brand={displayBrand} /> : null}</div>
+          <h3 className="product-name mt-1 h-9 text-[13px]">{product.name}</h3>
+          <p className="mt-0.5 h-3.5 truncate text-[10px] font-semibold leading-[14px] text-black/50">{product.variants.length > 0 ? <>{Array.from(new Set(product.variants.filter((v) => v.available).map((v) => v.value))).slice(0, 6).join(' · ')}{product.variants.length > 6 ? ' …' : ''}</> : null}</p>
+          <p className="mt-1.5 h-[11px] text-[11px] leading-none text-black/40 line-through">{product.promotionalPrice !== undefined ? `de ${formatBRL(product.price)}` : '\u00a0'}</p>
           <p className="mt-1 flex items-center gap-1 text-base font-black leading-none">{formatBRL(price)} <PixMark /> <span className="text-xs font-bold text-black/50">no Pix</span></p>
           <p className="mt-1 truncate text-[11px] leading-none text-black/55">ou até 6x de {formatBRL(installment)} no cartão</p>
           {product.stock !== undefined ? (
-            <p className="mt-1.5 text-[9px] font-bold uppercase tracking-widest text-black/55">{product.stock > 0 ? `${product.stock} disponíveis` : 'Indisponível'}</p>
+            <p className="mt-1.5 h-[11px] text-[9px] font-bold uppercase leading-[11px] tracking-widest text-black/55">{product.stock > 0 ? `${product.stock} disponíveis` : 'Indisponível'}</p>
           ) : !product.available ? (
-            <p className="mt-1.5 text-[9px] font-bold uppercase tracking-widest text-black/55">Indisponível</p>
-          ) : null}
+            <p className="mt-1.5 h-[11px] text-[9px] font-bold uppercase leading-[11px] tracking-widest text-black/55">Indisponível</p>
+          ) : <p className="mt-1.5 h-[11px]" aria-hidden="true" />}
         </div>
       </Link>
       <div className="mt-auto flex items-stretch gap-1.5 px-2.5 pb-2.5 pt-1.5">
