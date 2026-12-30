@@ -12,7 +12,6 @@ import type { Product } from '@/data/catalog-schema';
 import { ageBands, builderPresets, formatBRL, parentKits } from '@/lib/parents';
 import { whatsappUrl } from '@/lib/whatsapp';
 
-const partnerBrands = Array.from(new Set(products.filter((p) => p.available && p.brand).map((p) => p.brand as string))).sort((a, b) => a.localeCompare(b, 'pt-BR'));
 const kits = parentKits();
 const safeKit = kits.find((kit) => kit.slug === 'kit-seguro') ?? kits[0];
 const builderPreset = builderPresets()[0];
@@ -300,19 +299,6 @@ export default function Home() {
       <HowToBuild />
 
 
-      {/* Marcas parceiras: só marcas com produto disponível no catálogo. */}
-      <section className="container-ollits py-10 md:py-14" aria-label="Marcas parceiras">
-        <p className="eyebrow text-[var(--accent)]">Marcas parceiras</p>
-        <h2 className="display mt-2 text-3xl uppercase leading-[.9] sm:text-4xl">Marcas que você encontra na Ollits</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-black/60">Toque numa marca para ver os produtos dela na loja.</p>
-        <div className="mt-6 flex flex-wrap gap-2">
-          {partnerBrands.map((brand) => (
-            <Link key={brand} href={`/loja?marca=${encodeURIComponent(brand)}`} className="rounded-full border border-black/15 bg-white px-4 py-2 text-sm font-bold text-black/80 transition hover:border-black hover:bg-black hover:text-white">
-              {brand}
-            </Link>
-          ))}
-        </div>
-      </section>
 
       <CustomerTestimonials />
 

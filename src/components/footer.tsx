@@ -1,8 +1,29 @@
 import Link from 'next/link';
 import { whatsappUrl } from '@/lib/whatsapp';
+import { brandLogos } from './brand-logos';
 
 export function Footer() {
   return <footer className="mt-16 border-t border-black/10 bg-white">
+    <div className="border-b border-black/10 bg-white py-8">
+      <div className="container-ollits">
+        <p className="eyebrow text-[var(--accent)]">Marcas parceiras</p>
+        <h2 className="display mt-2 text-3xl uppercase leading-[.9]">Marcas que você encontra na Ollits</h2>
+      </div>
+      <div className="brand-marquee mt-6" aria-label="Logotipos das marcas parceiras">
+        <div className="brand-marquee-track">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex shrink-0" aria-hidden={copy === 1 || undefined}>
+              {brandLogos.map(({ brand, logo }) => (
+                <Link key={`${copy}-${brand}`} href={`/loja?marca=${encodeURIComponent(brand)}`} tabIndex={copy === 1 ? -1 : undefined} className="mx-2 block w-[180px] shrink-0 overflow-hidden rounded-2xl border border-black/10 bg-white" aria-label={`Ver produtos ${brand}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={logo} alt={`Logotipo ${brand}`} width={360} height={180} loading="lazy" className="h-auto w-full" />
+                </Link>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
     <div className="border-b border-black/10 bg-[#efede7]"><div className="container-ollits grid gap-6 py-8 text-sm md:grid-cols-4">
       <div><p className="eyebrow">Institucional</p><div className="mt-4 grid gap-2 text-black/65"><Link href="/quem-somos">Quem somos</Link><Link href="/culture">Nossa cultura</Link><Link href="/como-comprar">Como comprar</Link><Link href="/envio">Envio</Link></div></div>
       <div><p className="eyebrow">Ajuda</p><div className="mt-4 grid gap-2 text-black/65"><Link href="/trocas-e-devolucoes">Trocas e devoluções</Link><Link href="/privacidade">Política de privacidade</Link><Link href="/termos-de-uso">Termos de uso</Link><Link href="/carrinho">Minha sacola</Link></div></div>

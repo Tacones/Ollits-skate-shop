@@ -52,3 +52,10 @@
   .product-card-3d:hover { transform:none; }
   .product-card-3d:hover .product-card-image { transform:none; }
 }
+
+/* Carrossel lento de marcas no rodapé */
+.brand-marquee { overflow: hidden; }
+.brand-marquee-track { display: flex; width: max-content; animation: brand-marquee 70s linear infinite; }
+.brand-marquee:hover .brand-marquee-track { animation-play-state: paused; }
+@keyframes brand-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .brand-marquee-track { animation: none; } .brand-marquee { overflow-x: auto; } }
