@@ -45,7 +45,7 @@ export default async function PrimeiroSkatePage({ params }: { params: Promise<{ 
       <section className="mt-10" aria-labelledby="completos-title">
         <h2 id="completos-title" className="display text-4xl uppercase leading-[.85] md:text-6xl">Completos indicados</h2>
         <p className="mt-3 max-w-xl text-sm text-black/60">Curadoria da Ollits para essa faixa etária, a partir do catálogo real da loja. Todos vêm montados.</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="catalog-grid-compact mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
           {completes.map((product) => <ProductCard key={product.id} product={product} />)}
         </div>
       </section>
@@ -53,7 +53,7 @@ export default async function PrimeiroSkatePage({ params }: { params: Promise<{ 
       <section className="mt-14" aria-labelledby="seguranca-title">
         <h2 id="seguranca-title" className="display text-4xl uppercase leading-[.85] md:text-6xl">Segurança junto</h2>
         <p className="mt-3 max-w-xl text-sm text-black/60">Capacete e proteções do tamanho da criança. Quem aprende protegido, aprende por mais tempo.</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="catalog-grid-compact mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
           {safety.map((product) => <ProductCard key={product.id} product={product} />)}
         </div>
       </section>

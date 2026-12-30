@@ -62,7 +62,7 @@ export default function MasculinoPage() {
       {sections.map((section) => (
         <section key={section.title} className="mt-10" aria-label={section.title}>
           <h2 className="display text-3xl uppercase leading-[.9] sm:text-4xl">{section.title}</h2>
-          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="catalog-grid-compact mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 xl:grid-cols-5">
             {section.items.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
