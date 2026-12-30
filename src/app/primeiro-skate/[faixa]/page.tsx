@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ParentKitCard } from '@/components/parent-kit-card';
+import { CategoryBanner } from '@/components/category-banner';
 import { ProductCard } from '@/components/product-card';
 import { ageBandBySlug, ageBands, completesForAgeBand, helmets, parentKits, protectionKits } from '@/lib/parents';
 import { whatsappUrl } from '@/lib/whatsapp';
@@ -30,11 +31,10 @@ export default async function PrimeiroSkatePage({ params }: { params: Promise<{ 
   const kits = parentKits();
 
   return (
-    <div className="container-ollits py-12 md:py-20">
-      <Link href="/guia" className="text-[10px] font-black uppercase underline">← Guia de tamanho</Link>
-      <p className="eyebrow mt-8 text-[var(--accent)]">Primeiro skate · {band.label}</p>
-      <h1 className="display mt-3 max-w-3xl text-5xl uppercase leading-[.85] md:text-7xl">Skate certo para {band.ages}</h1>
-      <p className="mt-5 max-w-2xl text-base leading-relaxed text-black/65">{band.summary}</p>
+    <div className="container-ollits py-8 md:py-12">
+      <Link href="/guia" className="mb-4 inline-block text-[10px] font-black uppercase underline">← Guia de tamanho</Link>
+      <CategoryBanner label={band.label} title={`Skate certo para ${band.ages}`} />
+      <p className="max-w-2xl text-base leading-relaxed text-black/65">{band.summary}</p>
       <div className="mt-6 flex flex-wrap gap-2 text-[11px] font-black uppercase tracking-widest">
         <span className="border border-black bg-white px-3 py-2">Altura {band.height}</span>
         <span className="border border-black bg-white px-3 py-2">Pé {band.shoe}</span>
@@ -42,7 +42,7 @@ export default async function PrimeiroSkatePage({ params }: { params: Promise<{ 
         <span className="border border-black bg-white px-3 py-2">Montado e pronto para andar</span>
       </div>
 
-      <section className="mt-12" aria-labelledby="completos-title">
+      <section className="mt-10" aria-labelledby="completos-title">
         <h2 id="completos-title" className="display text-4xl uppercase leading-[.85] md:text-6xl">Completos indicados</h2>
         <p className="mt-3 max-w-xl text-sm text-black/60">Curadoria da Ollits para essa faixa etária, a partir do catálogo real da loja. Todos vêm montados.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
