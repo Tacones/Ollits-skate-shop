@@ -19,6 +19,7 @@ const journeyLinks: Array<[string, string]> = [
   ['Trucks', '/loja?categoria=Trucks'],
   ['Rodas', '/loja?categoria=Rodas'],
   ['Proteção', '/loja?q=capacete'],
+  ['Feminino', '/feminino'],
   ['Monte seu skate', '/monte-seu-skate'],
   ['Guia de tamanho', '/guia'],
 ];
