@@ -247,3 +247,16 @@ test('categorias do fornecedor: toda subcategoria do menu tem produto e soma fec
   assert.ok(products.filter((p) => matchesCategoryLabel(p, 'Shapes')).length > 0);
   assert.ok(products.filter((p) => matchesCategoryLabel(p, 'Camisetas')).every((p) => p.subcategory === 'Camisetas'));
 });
+
+test('sem produtos repetidos (mesmo nome + mesmo preço) e imagens em alta resolução', () => {
+  const seen = new Set<string>();
+  for (const product of products) {
+    const name = product.name.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
+    const key = `${name}|${(product.promotionalPrice ?? product.price).toFixed(2)}`;
+    assert.ok(!seen.has(key), `produto repetido: ${product.name}`);
+    seen.add(key);
+    for (const image of product.images) {
+      assert.ok(!/-(50|480|640)-0\.(webp|png|jpe?g)$/i.test(image.src), `imagem pequena: ${image.src}`);
+    }
+  }
+});

@@ -57,11 +57,21 @@ const verifiedFootwearImages: Record<string, string> = {
   'Tênis Tesla Fusion Black White': 'https://acdn-us.mitiendanube.com/stores/004/253/224/products/011-tesla_1600x1600fill_ffffff-2c01a89d8a8bdf5f4a17537155933238-480-0.webp',
 };
 
-function normalizeImage(image: ProductImage): ProductImage | null {
-  if (!image.src || invalidImageUrls.has(image.src) || /empty-placeholder|(?:^|[-_])50-0\.webp(?:$|[?#])/i.test(image.src)) return null;
+/**
+ * O snapshot do fornecedor guarda variantes pequenas do CDN Nuvemshop
+ * (-50-0/-480-0/-640-0), que desfocam em cards grandes e na página do
+ * produto. O mesmo arquivo existe em -1024-1024 (conferido no CDN),
+ * então sempre pedimos a maior resolução da mesma imagem.
+ */
+export function upgradeImageSrc(src: string): string {
+  const https = src.replace(/^http:\/\//, 'https://');
+  if (!https.includes('mitiendanube.com')) return https;
+  return https.replace(/-(?:50|480|640)-0\.(webp|png|jpe?g)(?=($|[?#]))/i, '-1024-1024.$1');
+}
 
-  const src = image.src.replace(/^http:\/\//, 'https://').replace(/-50-0\.webp$/, '-480-0.webp');
-  return { ...image, src };
+function normalizeImage(image: ProductImage): ProductImage | null {
+  if (!image.src || invalidImageUrls.has(image.src) || /empty-placeholder/i.test(image.src)) return null;
+  return { ...image, src: upgradeImageSrc(image.src) };
 }
 
 const brandAliases: Array<[RegExp, string]> = [
@@ -186,7 +196,7 @@ function normalizeProduct(product: Product): Product {
     ? images.every((image) => image.src.startsWith('/products/')) ? images : [images[images.length - 1]]
     : images;
   const normalizedImages = verifiedImage
-    ? [{ src: verifiedImage, alt: product.name, position: 0 }]
+    ? [{ src: upgradeImageSrc(verifiedImage), alt: product.name, position: 0 }]
     : apparelImages;
 
   const category = inferCategory({ ...product, images: normalizedImages });
@@ -256,13 +266,27 @@ function inferCategory(product: Product) {
 }
 
 function deduplicateProducts(catalog: Product[]) {
-  const seen = new Set<string>();
-  return catalog.filter((product) => {
-    const key = [product.name.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR'), product.brand?.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR') || '', product.category].join('|');
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+  // O fornecedor tem cadastros duplicados do mesmo produto (ids diferentes,
+  // marca/categoria divergentes no snapshot). Mesmo nome normalizado + mesmo
+  // preço de venda = mesmo produto; variantes legítimas têm nome ou preço
+  // diferentes (cor/tamanho no nome) e são preservadas. Fica o melhor
+  // cadastro: disponível primeiro, depois o com mais fotos.
+  const bestByKey = new Map<string, Product>();
+  const order: string[] = [];
+  for (const product of catalog) {
+    const name = product.name.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').replace(/\s+/g, ' ');
+    const price = product.promotionalPrice ?? product.price;
+    const key = `${name}|${price.toFixed(2)}`;
+    const current = bestByKey.get(key);
+    if (!current) {
+      bestByKey.set(key, product);
+      order.push(key);
+      continue;
+    }
+    const score = (item: Product) => (item.available ? 100 : 0) + item.images.length;
+    if (score(product) > score(current)) bestByKey.set(key, product);
+  }
+  return order.map((key) => bestByKey.get(key) as Product);
 }
 
 function prioritizeDistinctCoverImages(catalog: Product[]) {

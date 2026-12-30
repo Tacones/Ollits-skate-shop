@@ -79,7 +79,7 @@ export function HomeCarousel({ slides }: { slides: HomeSlide[] }) {
                     alt={slide.imageAlt}
                     fill
                     priority={slideIndex === 0}
-                    sizes="(max-width:768px) 100vw, 46vw"
+                    sizes="(max-width:768px) 100vw, 46vw" quality={90}
                     className="object-contain p-4 mix-blend-multiply sm:p-6"
                   />
                 </div>
