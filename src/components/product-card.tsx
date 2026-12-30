@@ -28,7 +28,7 @@ export function ProductCard({ product, badge }: { product: Product; badge?: stri
   return (
     <article className="card-hover product-card-3d group flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white">
       <Link href={`/produto/${product.id}`} className="block">
-        <div className="product-card-stage relative flex aspect-square items-center justify-center overflow-hidden bg-[#ebe9e2]">
+        <div className="product-card-stage relative flex aspect-square items-center justify-center overflow-hidden bg-white">
           {image ? (
             <ResilientImage src={image.src} alt={image.alt || product.name} fill sizes="(max-width:640px) 72vw, (max-width:1024px) 42vw, 320px" quality={90} className="product-card-image object-contain p-4 sm:p-5" />
           ) : (

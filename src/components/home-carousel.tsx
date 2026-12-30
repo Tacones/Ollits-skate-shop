@@ -73,14 +73,14 @@ export function HomeCarousel({ slides }: { slides: HomeSlide[] }) {
                     {slide.cta} ↗
                   </Link>
                 </div>
-                <div className="relative order-1 h-44 overflow-hidden bg-[#ebe9e2] sm:h-56 md:order-2 md:h-80">
+                <div className="relative order-1 h-52 overflow-hidden rounded-3xl sm:h-64 md:order-2 md:h-80">
                   <ResilientImage
                     src={slide.image}
                     alt={slide.imageAlt}
                     fill
                     priority={slideIndex === 0}
                     sizes="(max-width:768px) 100vw, 46vw" quality={90}
-                    className="object-contain p-4 mix-blend-multiply sm:p-6"
+                    className="object-cover"
                   />
                 </div>
               </div>

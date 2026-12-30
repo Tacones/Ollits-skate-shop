@@ -6,6 +6,7 @@ import { HomeCarousel, type HomeSlide } from '@/components/home-carousel';
 import { ParentKitCard } from '@/components/parent-kit-card';
 import { ProductRail } from '@/components/product-rail';
 import { HowToBuild } from '@/components/how-to-build';
+import { bannerAdultoPecas, bannerHomemShape, bannerJovemProtecao, bannerMulherSkate } from '@/components/banner-images';
 import { getProductPrice, products, productsByCategory, rotatingProductByCategory } from '@/data/catalog';
 import type { Product, ProductCategory } from '@/data/catalog-schema';
 import { ageBands, builderPresets, formatBRL, parentKits } from '@/lib/parents';
@@ -25,8 +26,8 @@ const slides: HomeSlide[] = [
       : 'Tamanho certo, montado e seguro — sem você precisar entender de skate.',
     cta: 'Ver kits para pais',
     href: '#kits',
-    image: safeKit?.items[0]?.images[0]?.src ?? '/ollits-logo.png',
-    imageAlt: safeKit?.items[0]?.name ?? 'Ollits Skate Shop',
+    image: bannerJovemProtecao,
+    imageAlt: 'Jovem skatista segurando capacete e proteções',
     tone: 'dark',
   },
   {
@@ -37,8 +38,8 @@ const slides: HomeSlide[] = [
       : 'Peças compatíveis, lixa e parafusos inclusos, revisado antes do envio.',
     cta: 'Montar meu skate',
     href: '/monte-seu-skate',
-    image: builderPreset?.items[0]?.images[0]?.src ?? complete?.images[0]?.src ?? '/ollits-logo.png',
-    imageAlt: builderPreset?.items[0]?.name ?? 'Monte seu skate na Ollits',
+    image: bannerAdultoPecas,
+    imageAlt: 'Skatista segurando rodas e trucks do skate',
     tone: 'red',
   },
   {
@@ -47,8 +48,8 @@ const slides: HomeSlide[] = [
     text: 'Use o cupom na sacola e aproveite frete grátis em pedidos a partir de R$ 299, Pix e até 6x no cartão.',
     cta: 'Ver skates completos',
     href: '/loja?categoria=Skate%20Completo',
-    image: complete?.images[0]?.src ?? '/ollits-logo.png',
-    imageAlt: complete?.name ?? 'Skates completos Ollits',
+    image: bannerMulherSkate,
+    imageAlt: 'Mulher skatista segurando skate completo e capacete',
     tone: 'light',
   },
   {
@@ -57,8 +58,8 @@ const slides: HomeSlide[] = [
     text: 'Pagamento rápido no Pix ou parcelado no cartão, com envio para todo o Brasil e rastreio do pedido.',
     cta: 'Ver promoções',
     href: '#promocoes',
-    image: complete?.images[0]?.src ?? '/ollits-logo.png',
-    imageAlt: complete?.name ?? 'Promoções Ollits',
+    image: bannerHomemShape,
+    imageAlt: 'Skatista segurando shape com arte vermelha',
     tone: 'dark',
   },
 ];
@@ -139,7 +140,7 @@ function Showcase({ eyebrow, title, text, href, linkLabel, image, imageAlt, tone
           <p className="mt-3 max-w-md text-sm leading-relaxed opacity-75">{text}</p>
           <Link href={href} className={tone === 'light' ? 'btn-dark mt-5' : 'btn-light mt-5'}>{linkLabel} →</Link>
         </div>
-        <div className="relative min-h-[180px] bg-[#ebe9e2] md:min-h-[240px]">
+        <div className="relative min-h-[180px] bg-white md:min-h-[240px]">
           {image ? <ResilientImage src={image} alt={imageAlt} fill sizes="(max-width:768px) 100vw, 40vw" className="object-contain p-6" /> : null}
         </div>
       </div>
@@ -231,7 +232,7 @@ export default function Home() {
         <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-6">
           {categories.map((category) => (
             <Link key={category.name} href={category.href} className="group overflow-hidden border border-black/10 bg-white transition hover:border-black">
-              <div className="relative aspect-square bg-[#ebe9e2]">
+              <div className="relative aspect-square bg-white">
                 {category.product?.images[0] ? (
                   <ResilientImage src={category.product.images[0].src} alt={category.label} fill sizes="(max-width:640px) 33vw, (max-width:1024px) 33vw, 16vw" className="object-contain p-3 transition duration-300 group-hover:scale-105 sm:p-4" />
                 ) : null}

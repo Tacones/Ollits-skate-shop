@@ -20,7 +20,7 @@ export function ParentKitCard({ kit, featured = false }: { kit: ParentKit; featu
 
   return (
     <article className={`flex flex-col border border-black ${featured ? 'bg-[#242321] text-white' : 'bg-white'}`}>
-      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#ebe9e2]">
+      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-white">
         {cover && <ResilientImage src={cover.src} alt={kit.items[0].name} fill sizes="(max-width:768px) 100vw,33vw" className="object-contain p-6" />}
         {featured && <span className="absolute left-3 top-3 bg-[var(--accent)] px-2 py-1 text-[9px] font-black uppercase tracking-widest text-white">Recomendado para começar</span>}
       </div>
