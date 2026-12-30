@@ -4,6 +4,9 @@ import { ProductCard } from '@/components/product-card';
 import { CustomerTestimonials } from '@/components/customer-testimonials';
 import { HomeCarousel, type HomeSlide } from '@/components/home-carousel';
 import { ParentKitCard } from '@/components/parent-kit-card';
+import { ProductRail } from '@/components/product-rail';
+import { HowToBuild } from '@/components/how-to-build';
+import { bannerAdultoPecas, bannerHomemShape, bannerJovemProtecao, bannerMulherSkate } from '@/components/banner-images';
 import { getProductPrice, products, productsByCategory, rotatingProductByCategory } from '@/data/catalog';
 import type { Product, ProductCategory } from '@/data/catalog-schema';
 import { ageBands, builderPresets, formatBRL, parentKits } from '@/lib/parents';
@@ -23,8 +26,8 @@ const slides: HomeSlide[] = [
       : 'Tamanho certo, montado e seguro — sem você precisar entender de skate.',
     cta: 'Ver kits para pais',
     href: '#kits',
-    image: safeKit?.items[0]?.images[0]?.src ?? '/ollits-logo.png',
-    imageAlt: safeKit?.items[0]?.name ?? 'Ollits Skate Shop',
+    image: bannerJovemProtecao,
+    imageAlt: 'Jovem skatista segurando capacete e proteções',
     tone: 'dark',
   },
   {
@@ -35,8 +38,8 @@ const slides: HomeSlide[] = [
       : 'Peças compatíveis, lixa e parafusos inclusos, revisado antes do envio.',
     cta: 'Montar meu skate',
     href: '/monte-seu-skate',
-    image: builderPreset?.items[0]?.images[0]?.src ?? complete?.images[0]?.src ?? '/ollits-logo.png',
-    imageAlt: builderPreset?.items[0]?.name ?? 'Monte seu skate na Ollits',
+    image: bannerAdultoPecas,
+    imageAlt: 'Skatista segurando rodas e trucks do skate',
     tone: 'red',
   },
   {
@@ -45,9 +48,19 @@ const slides: HomeSlide[] = [
     text: 'Use o cupom na sacola e aproveite frete grátis em pedidos a partir de R$ 299, Pix e até 6x no cartão.',
     cta: 'Ver skates completos',
     href: '/loja?categoria=Skate%20Completo',
-    image: complete?.images[0]?.src ?? '/ollits-logo.png',
-    imageAlt: complete?.name ?? 'Skates completos Ollits',
+    image: bannerMulherSkate,
+    imageAlt: 'Mulher skatista segurando skate completo e capacete',
     tone: 'light',
+  },
+  {
+    eyebrow: 'Frete grátis acima de R$ 299',
+    title: 'Pix ou até 6x no cartão',
+    text: 'Pagamento rápido no Pix ou parcelado no cartão, com envio para todo o Brasil e rastreio do pedido.',
+    cta: 'Ver promoções',
+    href: '#promocoes',
+    image: bannerHomemShape,
+    imageAlt: 'Skatista segurando shape com arte vermelha',
+    tone: 'dark',
   },
 ];
 
@@ -70,7 +83,7 @@ const benefits = [
   ['Montado e pronto', 'sem montar em casa'],
   ['Até 6x', 'no cartão de crédito'],
   ['Pix disponível', 'pagamento rápido'],
-  ['Troca de tamanho', 'errou? A gente troca'],
+  ['Troca de tamanho', 'em até 7 dias'],
   ['WhatsApp humano', 'ajuda no tamanho'],
 ] as const;
 
@@ -106,21 +119,28 @@ const partsPicks = [
   highlightFrom('Rolamentos', usedHighlights),
 ].filter((product): product is Product => Boolean(product));
 
+const promoPicks = products
+  .filter((product) => product.available && product.images[0] && product.promotionalPrice !== undefined && product.discountPercent)
+  .sort((a, b) => (b.discountPercent ?? 0) - (a.discountPercent ?? 0))
+  .slice(0, 12);
+const topPromo = promoPicks[0];
+
+
 function Showcase({ eyebrow, title, text, href, linkLabel, image, imageAlt, tone, items }: {
   eyebrow: string; title: string; text: string; href: string; linkLabel: string;
   image?: string; imageAlt: string; tone: 'dark' | 'red' | 'light'; items: Product[];
 }) {
   const banner = tone === 'dark' ? 'bg-[#171614] text-white' : tone === 'red' ? 'bg-[var(--accent)] text-white' : 'bg-[#eeece6] text-black';
   return (
-    <section className="container-ollits py-8 md:py-12" aria-label={title}>
+    <section className="container-ollits scroll-mt-16 py-8 md:py-12" aria-label={title}>
       <div className={`mb-5 grid overflow-hidden rounded-3xl md:grid-cols-[1.2fr_.8fr] ${banner}`}>
         <div className="p-6 md:p-9">
           <p className="eyebrow opacity-60">{eyebrow}</p>
-          <h2 className="display mt-2 text-4xl uppercase leading-[.85] sm:text-5xl">{title}</h2>
+          <h2 className="display mt-2 pt-1 text-4xl uppercase leading-[.95] sm:text-5xl">{title}</h2>
           <p className="mt-3 max-w-md text-sm leading-relaxed opacity-75">{text}</p>
           <Link href={href} className={tone === 'light' ? 'btn-dark mt-5' : 'btn-light mt-5'}>{linkLabel} →</Link>
         </div>
-        <div className="relative min-h-[180px] bg-[#ebe9e2] md:min-h-[240px]">
+        <div className="relative min-h-[180px] bg-white md:min-h-[240px]">
           {image ? <ResilientImage src={image} alt={imageAlt} fill sizes="(max-width:768px) 100vw, 40vw" className="object-contain p-6" /> : null}
         </div>
       </div>
@@ -158,6 +178,12 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <ProductRail eyebrow="Selecionados da loja" title="Destaques" href="/loja" linkLabel="Ver tudo" items={highlights} />
+
+      <div id="promocoes" className="scroll-mt-32">
+        <ProductRail eyebrow={topPromo ? `Até ${topPromo.discountPercent}% OFF em itens selecionados` : 'Preço menor, mesmo rolê'} title="Promoções" href="/loja" linkLabel="Ver ofertas" items={promoPicks} dark />
+      </div>
 
       <section id="comece-aqui" className="scroll-mt-40 border-y border-black/10 bg-[#242321] py-8 text-white md:py-12" aria-labelledby="idade-title">
         <div className="container-ollits">
@@ -206,7 +232,7 @@ export default function Home() {
         <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-6">
           {categories.map((category) => (
             <Link key={category.name} href={category.href} className="group overflow-hidden border border-black/10 bg-white transition hover:border-black">
-              <div className="relative aspect-square bg-[#ebe9e2]">
+              <div className="relative aspect-square bg-white">
                 {category.product?.images[0] ? (
                   <ResilientImage src={category.product.images[0].src} alt={category.label} fill sizes="(max-width:640px) 33vw, (max-width:1024px) 33vw, 16vw" className="object-contain p-3 transition duration-300 group-hover:scale-105 sm:p-4" />
                 ) : null}
@@ -257,6 +283,9 @@ export default function Home() {
         tone="light"
         items={partsPicks}
       />
+
+      <HowToBuild />
+
 
       <CustomerTestimonials />
 

@@ -37,3 +37,18 @@
 .category-hero-title-row { display:flex; align-items:flex-end; gap:8px; overflow:visible; }
 .category-hero-skater { width:44px; height:48px; flex:none; animation:categoryOllie .8s cubic-bezier(.2,.85,.25,1) both; animation-delay:.18s; }
 @keyframes categoryOllie { 0% { opacity:0; transform:translateX(-42px) translateY(18px) rotate(-18deg); } 38% { opacity:1; transform:translateX(-12px) translateY(-22px) rotate(8deg); } 70% { opacity:1; transform:translateX(0) translateY(-4px) rotate(-3deg); } 100% { opacity:1; transform:translateX(0) translateY(0) rotate(0deg); } }
+
+/* Cards 3D: profundidade elegante, imagem "saltando" do card. */
+.product-card-3d { transform-style:preserve-3d; box-shadow:0 10px 24px rgba(23,22,20,.10),0 2px 6px rgba(23,22,20,.08); }
+.product-card-stage { perspective:900px; background:#fff; }
+.product-card-stage::after { content:""; position:absolute; left:18%; right:18%; bottom:7%; height:14px; border-radius:999px; background:radial-gradient(50% 100% at 50% 50%,rgba(23,22,20,.32),transparent 70%); filter:blur(4px); pointer-events:none; }
+.product-card-image { filter:drop-shadow(0 16px 14px rgba(23,22,20,.28)); transform:translateZ(0); transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s ease; }
+@media (hover:hover) and (pointer:fine) {
+  .product-card-3d:hover { transform:perspective(1100px) rotateX(2.2deg) rotateY(-2.2deg) translateY(-6px); box-shadow:14px 18px 34px rgba(23,22,20,.20),4px 4px 0 rgba(181,43,50,.45); }
+  .product-card-3d:hover .product-card-image { transform:translateZ(46px) scale(1.07) rotate(-1deg); filter:drop-shadow(0 26px 20px rgba(23,22,20,.34)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .product-card-3d,.product-card-image { transition:none!important; }
+  .product-card-3d:hover { transform:none; }
+  .product-card-3d:hover .product-card-image { transform:none; }
+}
