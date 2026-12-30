@@ -30,42 +30,42 @@ export function ProductCard({ product, badge }: { product: Product; badge?: stri
       <Link href={`/produto/${product.id}`} className="block">
         <div className="product-card-stage relative flex aspect-square items-center justify-center overflow-hidden bg-white">
           {image ? (
-            <ResilientImage src={image.src} alt={image.alt || product.name} fill sizes="(max-width:640px) 72vw, (max-width:1024px) 42vw, 320px" quality={90} className="product-card-image object-contain" />
+            <ResilientImage src={image.src} alt={image.alt || product.name} fill sizes="(max-width:640px) 46vw, (max-width:1024px) 30vw, 240px" quality={90} className="product-card-image object-contain" />
           ) : (
             <div className="px-6 text-center text-[10px] font-bold uppercase tracking-widest text-black/40">Imagem indisponível</div>
           )}
           {badge ? (
-            <span className="absolute left-3 top-3 rounded-full bg-[#171614] px-2.5 py-1 text-[11px] font-bold text-white">{badge}</span>
+            <span className="absolute left-3 top-3 rounded-full bg-[#171614] px-2 py-0.5 text-[10px] font-bold text-white">{badge}</span>
           ) : product.discountPercent ? (
-            <span className="absolute left-3 top-3 rounded-full bg-[var(--accent)] px-2.5 py-1 text-[11px] font-bold text-white">{product.discountPercent}% OFF</span>
+            <span className="absolute left-3 top-3 rounded-full bg-[var(--accent)] px-2 py-0.5 text-[10px] font-bold text-white">{product.discountPercent}% OFF</span>
           ) : null}
         </div>
-        <div className="p-4">
+        <div className="px-2.5 pb-1 pt-2">
           {displayBrand ? <BrandMark brand={displayBrand} /> : null}
-          <h3 className="product-name mt-2 min-h-10">{product.name}</h3>
-          {product.variants.length > 0 ? <p className="mt-1 text-[11px] font-semibold text-black/50">{Array.from(new Set(product.variants.filter((v) => v.available).map((v) => v.value))).slice(0, 6).join(' · ')}{product.variants.length > 6 ? ' …' : ''}</p> : null}
-          {product.promotionalPrice !== undefined ? <p className="mt-3 text-xs text-black/40 line-through">de {formatBRL(product.price)}</p> : null}
-          <p className="mt-1 text-lg font-black leading-tight">{formatBRL(price)} <span className="text-xs font-bold text-black/50">no Pix</span></p>
-          <p className="mt-0.5 text-xs leading-relaxed text-black/55">ou até 6x de {formatBRL(installment)} no cartão</p>
+          <h3 className="product-name mt-1 min-h-8 text-[13px]">{product.name}</h3>
+          {product.variants.length > 0 ? <p className="mt-0.5 truncate text-[10px] font-semibold text-black/50">{Array.from(new Set(product.variants.filter((v) => v.available).map((v) => v.value))).slice(0, 6).join(' · ')}{product.variants.length > 6 ? ' …' : ''}</p> : null}
+          {product.promotionalPrice !== undefined ? <p className="mt-1.5 text-[11px] leading-none text-black/40 line-through">de {formatBRL(product.price)}</p> : null}
+          <p className="mt-1 text-base font-black leading-none">{formatBRL(price)} <span className="text-xs font-bold text-black/50">no Pix</span></p>
+          <p className="mt-1 truncate text-[11px] leading-none text-black/55">ou até 6x de {formatBRL(installment)} no cartão</p>
           {product.stock !== undefined ? (
-            <p className="mt-2 text-[10px] font-bold uppercase tracking-widest text-black/55">{product.stock > 0 ? `${product.stock} disponíveis` : 'Indisponível'}</p>
+            <p className="mt-1.5 text-[9px] font-bold uppercase tracking-widest text-black/55">{product.stock > 0 ? `${product.stock} disponíveis` : 'Indisponível'}</p>
           ) : !product.available ? (
-            <p className="mt-2 text-[10px] font-bold uppercase tracking-widest text-black/55">Indisponível</p>
+            <p className="mt-1.5 text-[9px] font-bold uppercase tracking-widest text-black/55">Indisponível</p>
           ) : null}
         </div>
       </Link>
-      <div className="mt-auto grid gap-2 px-4 pb-4">
+      <div className="mt-auto flex items-stretch gap-1.5 px-2.5 pb-2.5 pt-1.5">
         <button
           type="button"
           onClick={addToCart}
           disabled={!product.available}
-          className="btn-primary w-full disabled:cursor-not-allowed disabled:bg-black/30 disabled:text-white"
+          className="btn-primary min-w-0 flex-1 px-2 py-2 text-xs disabled:cursor-not-allowed disabled:bg-black/30 disabled:text-white"
           aria-label={`Adicionar ${product.name} à sacola`}
         >
           {added ? 'Adicionado ✓' : product.available ? 'Adicionar' : 'Indisponível'}
         </button>
-        <TrackedWhatsAppLink href={productWhatsAppUrl(product)} source="product_card" productId={product.id} productName={product.name} className="whatsapp-button inline-flex items-center justify-center gap-2 rounded-full px-3 py-2 text-[9px] font-black uppercase tracking-widest" ariaLabel={`Tirar dúvida sobre ${product.name} no WhatsApp`}>
-          <WhatsAppMark size={14} /> Dúvida no WhatsApp
+        <TrackedWhatsAppLink href={productWhatsAppUrl(product)} source="product_card" productId={product.id} productName={product.name} className="whatsapp-button inline-flex w-9 shrink-0 items-center justify-center rounded-full" ariaLabel={`Tirar dúvida sobre ${product.name} no WhatsApp`}>
+          <WhatsAppMark size={16} />
         </TrackedWhatsAppLink>
       </div>
     </article>
