@@ -65,8 +65,8 @@ export function HomeCarousel({ slides }: { slides: HomeSlide[] }) {
               <div className="container-ollits grid items-center gap-5 py-7 sm:py-10 md:grid-cols-[1.05fr_.95fr] md:py-14">
                 <div className="order-2 md:order-1">
                   {slideIndex === 0 && (
-                    <div className="mb-4 inline-block rounded-2xl bg-white px-3 py-2 shadow-sm">
-                      <Image src={ollitsLogoSrc} alt="Ollits Skate Shop — skateboard streetwear" width={800} height={329} priority className="h-auto w-40 object-contain sm:w-48" />
+                    <div className="mb-4 inline-block rounded-full bg-white p-1 shadow-sm">
+                      <Image src={ollitsLogoSrc} alt="Ollits Skate Shop — skateboard streetwear" width={540} height={540} priority className="h-auto w-24 object-contain sm:w-28" />
                     </div>
                   )}
                   <p className={`eyebrow ${slide.tone === 'light' ? 'text-[var(--accent)]' : 'text-white/70'}`}>{slide.eyebrow}</p>
