@@ -105,10 +105,10 @@ export function Header() {
           <Image
             src={ollitsLogoSrc}
             alt="Ollits Skate Shop"
-            width={500}
-            height={308}
+            width={800}
+            height={329}
             priority
-            className="aspect-[500/308] h-auto w-[132px] object-cover object-top mix-blend-multiply sm:w-[156px] lg:w-[178px]"
+            className="h-auto w-[186px] object-contain mix-blend-multiply sm:w-[220px] lg:w-[252px]"
           />
         </Link>
 

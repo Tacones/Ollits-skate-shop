@@ -20,10 +20,10 @@ const builderPreset = builderPresets()[0];
 
 const slides: HomeSlide[] = [
   {
-    eyebrow: 'Bem-vindo à Ollits · para pais e mães',
+    eyebrow: 'Bem-vindo à Ollits · família e quem já anda',
     title: 'Movimento, confiança e família',
     text: safeKit
-      ? `O esporte ajuda seu filho a crescer ativo e confiante, no ritmo dele e com segurança. ${safeKit.name} por ${formatBRL(safeKit.total)}, com frete grátis.`
+      ? `O esporte ajuda seu filho a crescer ativo e confiante, no ritmo dele e com segurança. ${safeKit.name} por ${formatBRL(safeKit.total)}, com frete grátis. Para pais começando e para quem já conhece skate.`
       : 'O esporte ajuda seu filho a crescer ativo e confiante, no ritmo dele e com segurança.',
     cta: 'Ver kits para pais',
     href: '#kits',

@@ -1,8 +1,10 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ResilientImage } from './resilient-image';
+import { ollitsLogoSrc } from './logo-data';
 
 export type HomeSlide = {
   eyebrow: string;
@@ -62,6 +64,11 @@ export function HomeCarousel({ slides }: { slides: HomeSlide[] }) {
             <article key={slide.title} aria-hidden={slideIndex !== index} className={`w-full shrink-0 ${tones[slide.tone]}`}>
               <div className="container-ollits grid items-center gap-5 py-7 sm:py-10 md:grid-cols-[1.05fr_.95fr] md:py-14">
                 <div className="order-2 md:order-1">
+                  {slideIndex === 0 && (
+                    <div className="mb-4 inline-block rounded-2xl bg-white px-3 py-2 shadow-sm">
+                      <Image src={ollitsLogoSrc} alt="Ollits Skate Shop — skateboard streetwear" width={800} height={329} priority className="h-auto w-40 object-contain sm:w-48" />
+                    </div>
+                  )}
                   <p className={`eyebrow ${slide.tone === 'light' ? 'text-[var(--accent)]' : 'text-white/70'}`}>{slide.eyebrow}</p>
                   <Title className="display mt-3 max-w-xl text-4xl uppercase leading-[.88] sm:text-6xl md:text-7xl">{slide.title}</Title>
                   <p className={`mt-4 max-w-md text-sm leading-relaxed ${slide.tone === 'light' ? 'text-black/65' : 'text-white/75'}`}>{slide.text}</p>
