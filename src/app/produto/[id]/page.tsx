@@ -14,10 +14,11 @@ import { SecureSeal } from '@/components/secure-seal';
 import { TrackedWhatsAppLink } from '@/components/tracked-whatsapp-link';
 import { ProductReviews } from '@/components/product-reviews';
 import type { ProductVariant } from '@/data/catalog-schema';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { completeTheSetup, defaultVariants, formatBRL, productGuidance } from '@/lib/parents';
 import { formatBRL as formatCents, isValidCep, quoteShipping } from '@/lib/checkout-pricing';
 import { getProductPrice as priceOf } from '@/data/catalog';
+import { trackMetaViewContent } from '@/lib/analytics';
 
 export default function ProductPage() {
   const { id } = useParams<{ id: string }>(); const router = useRouter(); const product = products.find((item) => item.id === id); const { add } = useCart();
@@ -25,6 +26,10 @@ export default function ProductPage() {
   const [quantity, setQuantity] = useState(1);
   const [cep, setCep] = useState('');
   const groups = useMemo(() => Array.from(new Set((product?.variants ?? []).map((variant) => variant.name))), [product]);
+  useEffect(() => {
+    if (!product) return;
+    trackMetaViewContent({ id: product.id, quantity: 1, itemPrice: getProductPrice(product), name: product.name, category: product.category });
+  }, [product]);
   if (!product) { notFound(); return null; }
   const currentProduct = product;
   const price = getProductPrice(product);

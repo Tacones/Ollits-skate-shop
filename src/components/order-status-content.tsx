@@ -7,6 +7,7 @@ import { formatBRL } from '@/lib/checkout-pricing';
 import type { OrderDetails } from '@/lib/reviews';
 import { OrderReviewPanel } from '@/components/order-review-panel';
 import { whatsappUrl } from '@/lib/whatsapp';
+import { trackMetaPurchase } from '@/lib/analytics';
 
 // Horário de atendimento exibido ao cliente — ajuste aqui quando definir o definitivo.
 const SUPPORT_HOURS = 'Segunda a sexta · 9h às 18h';
@@ -47,6 +48,29 @@ export function OrderStatusContent({ orderId }: { orderId: string }) {
     load();
     return () => { cancelled = true; if (timer) clearTimeout(timer); };
   }, [orderId, token]);
+
+  // Purchase do Meta Pixel: só com pagamento confirmado e uma vez por pedido
+  // neste navegador (eventID também deduplica no lado da Meta).
+  useEffect(() => {
+    if (!order || order.status !== 'paid') return;
+    const storageKey = `ollits-meta-purchase-${order.id}`;
+    try {
+      if (window.localStorage.getItem(storageKey)) return;
+    } catch {}
+    const sent = trackMetaPurchase(
+      order.id,
+      order.items.map((item) => ({
+        id: item.productId,
+        quantity: item.quantity,
+        itemPrice: (item.unitPriceCents ?? 0) / 100,
+        name: item.productName || item.productId,
+      })),
+      (order.totalCents ?? 0) / 100,
+    );
+    if (sent) {
+      try { window.localStorage.setItem(storageKey, '1'); } catch {}
+    }
+  }, [order]);
 
   if (error && !order) return <div className="mx-auto w-full max-w-2xl border border-black bg-white p-5 sm:p-8"><h1 className="display text-5xl uppercase">Pedido</h1><p role="alert" className="mt-4 text-sm font-semibold text-[var(--accent)]">{error}</p><Link href="/loja" className="mt-6 inline-block text-[10px] font-bold uppercase underline">Voltar para a loja</Link></div>;
   if (!order) return <div className="mx-auto w-full max-w-2xl border border-black bg-white p-5 sm:p-8"><p className="text-sm text-black/55">Carregando seu pedido...</p></div>;

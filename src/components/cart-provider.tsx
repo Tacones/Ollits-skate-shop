@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { Product, ProductVariant } from "@/data/catalog-schema";
 import { productPrice } from "@/lib/money";
+import { trackMetaAddToCart } from "@/lib/analytics";
 
 type CartLine = { product: Product; quantity: number; variantSelections?: ProductVariant[]; variant?: ProductVariant };
 type CartContextValue = { lines: CartLine[]; count: number; total: number; add: (product: Product, variants?: ProductVariant | ProductVariant[], quantity?: number) => void; remove: (productId: string, variantIds?: string[]) => void; clear: () => void };
@@ -29,6 +30,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       if (existing) return current.map((line) => line.product.id === product.id && selectionIds(line) === key ? { ...line, quantity: Math.min(safeLimit, line.quantity + quantity) } : line);
       return [...current, { product, variantSelections: selections, quantity: Math.min(safeLimit, quantity) }];
     });
+    trackMetaAddToCart({ id: product.id, quantity, itemPrice: productPrice(product), name: product.name, category: product.category });
   };
 
   const remove = (productId: string, variantIds: string[] = []) => {
