@@ -5,7 +5,7 @@ const gaId = process.env.NEXT_PUBLIC_GA_ID;
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 // Dataset/Pixel Meta da Ollits (ID público, fixo: não depender de variável
 // de ambiente, que poderia apontar para um Pixel antigo e zerar os eventos).
-const META_PIXEL_ID = '3291654167804732';
+const META_PIXEL_ID = '1171132035672719';
 
 // Script inline executado no parse do HTML (não depende da hidratação do
 // React nem do next/script afterInteractive): cria a fila do fbq, carrega o

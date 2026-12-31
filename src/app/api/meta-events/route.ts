@@ -4,7 +4,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 // Dataset/Pixel Meta da Ollits (ID público, mesmo do navegador).
-const META_DATASET_ID = '3291654167804732';
+const META_DATASET_ID = '1171132035672719';
 
 const ALLOWED_EVENTS = new Set([
   'PageView',
