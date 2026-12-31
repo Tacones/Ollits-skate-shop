@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', locale: 'pt_BR', url: siteUrl, siteName: 'Ollits Skate Shop', title: siteTitle, description: siteDescription, images: [{ url: '/ollits-logo.png', alt: 'Ollits Skate Shop' }] },
   twitter: { card: 'summary', title: siteTitle, description: siteDescription, images: ['/ollits-logo.png'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
-  other: { 'facebook-domain-verification': '3p1m46px9w0d8l3y1w2x4k5w8l5t5q' },
+  other: { 'facebook-domain-verification': '3p1m42h0pucejmtnmvegnzk0qa5yks' },
 };
 
 const structuredData = {
