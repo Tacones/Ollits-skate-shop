@@ -129,12 +129,12 @@ export function Header() {
           </Link>
           <Link
             href="/carrinho"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-black px-3.5 py-2.5 text-sm font-bold text-white transition hover:bg-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 sm:px-4"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-black px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 sm:gap-2 sm:px-3 sm:py-2 sm:text-sm"
             aria-label={`Sacola com ${count} ${count === 1 ? 'item' : 'itens'}`}
           >
-            <CartIcon className="h-5 w-5 shrink-0" />
+            <CartIcon className="h-4 w-4 shrink-0 sm:h-[18px] sm:w-[18px]" />
             <span>Sacola</span>
-            <span aria-hidden="true" className="grid min-h-5 min-w-5 place-items-center rounded-full bg-[var(--accent)] px-1 text-[11px] font-black leading-none text-white ring-1 ring-white/70">
+            <span aria-hidden="true" className="grid min-h-4 min-w-4 place-items-center rounded-full bg-[var(--accent)] px-1 text-[10px] font-black leading-none text-white ring-1 ring-white/70 sm:min-h-5 sm:min-w-5 sm:text-[11px]">
               {count}
             </span>
           </Link>
