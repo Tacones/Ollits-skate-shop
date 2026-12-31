@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'Ollits Skate Shop' }],
   creator: 'Ollits Skate Shop',
   alternates: { canonical: '/' },
-  icons: { icon: '/ollits-logo.png' },
+  icons: { icon: [{url:'/favicon.svg', type:'image/svg+xml'}], apple: '/favicon.svg' },
   openGraph: { type: 'website', locale: 'pt_BR', url: siteUrl, siteName: 'Ollits Skate Shop', title: siteTitle, description: siteDescription, images: [{ url: '/ollits-logo.png', alt: 'Ollits Skate Shop' }] },
   twitter: { card: 'summary', title: siteTitle, description: siteDescription, images: ['/ollits-logo.png'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
