@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { useCart } from '@/components/cart-provider';
-import { trackMetaEvent, trackMetaInitiateCheckout } from '@/lib/analytics';
+import { mirrorMetaEvent, trackMetaEvent, trackMetaInitiateCheckout } from '@/lib/analytics';
 import { productPrice } from '@/lib/money';
 
 /** PageView nas trocas de rota (o PageView inicial sai no script do Pixel). */
@@ -14,6 +14,11 @@ export function MetaRouteTracker() {
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
+      // PageView inicial já saiu no script inline; espelha no servidor
+      // (CAPI) com o mesmo event_id para deduplicação na Meta.
+      const pageViewId = (window as Window & { __ollitsPageViewId?: string })
+        .__ollitsPageViewId;
+      if (pageViewId) mirrorMetaEvent('PageView', {}, pageViewId);
       return;
     }
     trackMetaEvent('PageView');

@@ -10,7 +10,59 @@ type AnalyticsWindow = Window & {
   dataLayer?: Array<Record<string, unknown>>;
   gtag?: (...args: unknown[]) => void;
   fbq?: (...args: unknown[]) => void;
+  __ollitsPageViewId?: string;
 };
+
+function newEventId(event: string) {
+  try {
+    return `${event.toLowerCase()}-${crypto.randomUUID()}`;
+  } catch {
+    return `${event.toLowerCase()}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  }
+}
+
+function cookieValue(name: string) {
+  try {
+    const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
+    return match ? decodeURIComponent(match[1]) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Espelha o evento no servidor (Conversions API via /api/meta-events) com o
+ * mesmo event_id do navegador, para a Meta deduplicar. Sem token CAPI na
+ * Vercel o endpoint responde 204 e nada acontece. Nunca quebra a navegação.
+ */
+export function mirrorMetaEvent(
+  event: string,
+  params: Record<string, unknown>,
+  eventId: string,
+) {
+  if (typeof window === 'undefined') return;
+  try {
+    const payload = JSON.stringify({
+      event,
+      eventId,
+      eventSourceUrl: window.location.href,
+      params,
+      fbp: cookieValue('_fbp'),
+      fbc: cookieValue('_fbc'),
+    });
+    if (navigator.sendBeacon?.('/api/meta-events', new Blob([payload], { type: 'application/json' }))) {
+      return;
+    }
+    void fetch('/api/meta-events', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: payload,
+      keepalive: true,
+    }).catch(() => undefined);
+  } catch {
+    // Analytics nunca pode interromper compra/navegação.
+  }
+}
 
 export type MetaContent = {
   id: string;
@@ -36,15 +88,20 @@ export function trackMetaEvent(
   attempt = 0,
 ): boolean {
   if (typeof window === 'undefined') return false;
+  const eventID = options?.eventID ?? newEventId(event);
+  // Espelho servidor uma única vez (não nas tentativas de retry do fbq).
+  if (attempt === 0) mirrorMetaEvent(event, params, eventID);
   try {
     const analyticsWindow = window as AnalyticsWindow;
     if (typeof analyticsWindow.fbq === 'function') {
-      if (options?.eventID) analyticsWindow.fbq('track', event, params, options);
-      else analyticsWindow.fbq('track', event, params);
+      analyticsWindow.fbq('track', event, params, { eventID });
       return true;
     }
     if (attempt < 10) {
-      window.setTimeout(() => trackMetaEvent(event, params, options, attempt + 1), 500);
+      window.setTimeout(
+        () => trackMetaEvent(event, params, { eventID }, attempt + 1),
+        500,
+      );
       return true;
     }
   } catch {
